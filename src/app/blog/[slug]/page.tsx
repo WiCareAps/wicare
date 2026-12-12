@@ -35,6 +35,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getPost(slug);
   if (!post) notFound();
   const c = post.da;
+  // Sections whose heading is a question become FAQPage structured data (e.g. the price guide).
+  const faq = c.sections.filter((x): x is { h: string; p: string } => !!x.h && x.h.trim().endsWith('?'));
 
   return (
     <>
@@ -75,6 +77,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           }),
         }}
       />
+      {faq.length >= 2 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              inLanguage: 'da',
+              mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.h, acceptedAnswer: { '@type': 'Answer', text: f.p } })),
+            }),
+          }}
+        />
+      )}
       <BlogArticle slug={slug} />
     </>
   );
