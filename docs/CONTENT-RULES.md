@@ -5,7 +5,7 @@ What the website may say, how it looks, and what must never change. Last updated
 ## Positioning
 - The site sells **private chef & catering**: private dinners at home, corporate catering, parties & celebrations, Christmas lunch.
 - Cleaning (homes & businesses) and garden & construction are **"Øvrige services"** – shown, but never first.
-- Area: the northern suburbs of Copenhagen – the 20 towns from Hellerup to Allerød. Not Humlebæk/Espergærde/Snekkersten.
+- Area: the northern suburbs of Copenhagen – the 22 towns from Hellerup to Allerød. Not Humlebæk/Espergærde/Snekkersten.
 
 ## Claims – only what's true and confirmed
 - Chef: **Wiktoria R.** – "13+ years of experience, including Michelin-starred restaurants and the Danish Parliament (sous-chef)". Say "our chef", never "Michelin-star chef".
