@@ -2,6 +2,7 @@ import { services } from '@/lib/services';
 import { hreflang } from '@/lib/i18n/routes';
 import ServiceDetail from '@/components/ServiceDetail';
 import { areas } from '@/lib/areas';
+import { privatKokFaqSchema } from '@/lib/privatKok';
 
 // Flagship page (Nov 2026): the private-dining service lives at the Danish keyword URL /privat-kok/.
 // The old /services/the-table/ was never indexed by Google and now redirects here (see services/[slug]).
@@ -10,7 +11,7 @@ const url = `${siteUrl}/privat-kok/`;
 // Kept distinct from the homepage title so the two pages don't compete: this page = the private dinner at home.
 const title = 'Privat kok til middagen derhjemme | Private middage | WiCare';
 const description =
-  'Privat kok til middagen hjemme hos dig i Hellerup, Gentofte og omegn. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Ring +45 52 72 11 02.';
+  'Privat kok til middagen derhjemme nord for København. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.';
 
 export const metadata = {
   title,
@@ -50,6 +51,7 @@ export default function Page() {
       provider: { '@id': `${siteUrl}/#business` },
       areaServed: areas.map((a) => ({ '@type': 'City', name: a.name, postalCode: a.postal, addressCountry: 'DK' })),
     },
+    privatKokFaqSchema('da'),
   ];
   return (
     <>
