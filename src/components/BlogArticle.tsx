@@ -8,6 +8,21 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { categoryDa } from '@/lib/blog';
 import { getPost } from '@/lib/blog';
 
+// Turn "wicare.vip/<path>/" mentions in post text into internal links (posts are plain text).
+function linkify(text: string) {
+  const parts = text.split(/(wicare\.vip\/[a-z0-9\-\/]*)/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^wicare\.vip(\/[a-z0-9\-\/]*)$/);
+    if (!m) return part;
+    const href = m[1].endsWith('/') ? m[1] : `${m[1]}/`;
+    return (
+      <Link key={i} href={href} className="text-accent-dark underline underline-offset-2 hover:text-primary">
+        {part}
+      </Link>
+    );
+  });
+}
+
 export default function BlogArticle({ slug }: { slug: string }) {
   const { t, locale } = useLanguage();
   const post = getPost(slug);
@@ -32,16 +47,16 @@ export default function BlogArticle({ slug }: { slug: string }) {
           </header>
 
           <div className="max-w-3xl mx-auto px-6 lg:px-8 py-14">
-            <p className="text-xl text-gray-700 leading-relaxed mb-10 font-light">{c.intro}</p>
+            <p className="text-xl text-gray-700 leading-relaxed mb-10 font-light">{linkify(c.intro)}</p>
             {c.sections.map((s, i) => (
               <div key={i} className="mb-9">
                 {s.h && <h2 className="font-serif text-2xl text-primary font-semibold mb-3 break-words">{s.h}</h2>}
-                <p className="text-gray-700 text-lg leading-relaxed break-words">{s.p}</p>
+                <p className="text-gray-700 text-lg leading-relaxed break-words">{linkify(s.p)}</p>
               </div>
             ))}
 
             <div className="mt-12 bg-light rounded-2xl p-8 text-center">
-              <p className="text-gray-700 text-lg mb-6 leading-relaxed">{c.cta}</p>
+              <p className="text-gray-700 text-lg mb-6 leading-relaxed">{linkify(c.cta)}</p>
               <a href="tel:+4552721102" className="inline-flex items-center gap-2 bg-accent hover:bg-accent-deep text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-300 text-sm tracking-wide uppercase shadow-lg">
                 <Phone size={18} />+45 52 72 11 02
               </a>

@@ -8,6 +8,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import ChefIntro from '@/components/ChefIntro';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { waEnquiry } from '@/lib/whatsapp';
+import { privatKok } from '@/lib/privatKok';
 
 // Extra links shown on the private dining page (flagship) to the catering landing pages.
 const diningLinks = {
@@ -50,6 +51,8 @@ export default function ServiceDetail({ slug }: { slug: Slug }) {
   const Icon = iconMap[slug];
   const img = imgMap[slug];
   const detailImgs = detailImgMap[slug] || [];
+  // Flagship page gets its own H1 + intro, steps and FAQ (Dec 2026).
+  const pk = slug === 'the-table' ? privatKok[locale === 'da' ? 'da' : 'en'] : null;
 
   return (
     <div className="min-h-screen bg-white">
@@ -63,7 +66,7 @@ export default function ServiceDetail({ slug }: { slug: Slug }) {
               </div>
             )}
             <div className="flex items-baseline justify-center gap-3 mb-4 flex-wrap">
-              <h1 className="font-serif text-4xl md:text-5xl text-white font-semibold">{service.name}</h1>
+              <h1 className="font-serif text-4xl md:text-5xl text-white font-semibold">{pk ? pk.h1 : service.name}</h1>
             </div>
             <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
               {service.longDescription}
@@ -76,6 +79,17 @@ export default function ServiceDetail({ slug }: { slug: Slug }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img} alt={service.name} className="w-full h-64 md:h-96 object-cover rounded-2xl shadow-2xl" width={1200} height={700} />
           </div>
+        )}
+
+        {pk && (
+          <section className="pt-20">
+            <div className="max-w-3xl mx-auto px-6 lg:px-8">
+              <h2 className="font-serif text-3xl text-primary font-semibold mb-6">{pk.introHeading}</h2>
+              {pk.intro.map((p) => (
+                <p key={p.slice(0, 24)} className="text-gray-700 text-lg leading-relaxed mb-5">{p}</p>
+              ))}
+            </div>
+          </section>
         )}
 
         <section className="py-20">
@@ -92,7 +106,44 @@ export default function ServiceDetail({ slug }: { slug: Slug }) {
           </div>
         </section>
 
+        {pk && (
+          <section className="pb-20">
+            <div className="max-w-5xl mx-auto px-6 lg:px-8">
+              <h2 className="font-serif text-3xl text-primary font-semibold mb-10 text-center">{pk.stepsHeading}</h2>
+              <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {pk.steps.map((st, i) => (
+                  <li key={st.t} className="rounded-2xl border border-primary/10 p-6">
+                    <span className="inline-flex w-9 h-9 rounded-full bg-primary text-white font-semibold items-center justify-center mb-4">{i + 1}</span>
+                    <h3 className="font-serif text-xl text-primary font-semibold mb-2">{st.t}</h3>
+                    <p className="text-gray-600 leading-relaxed">{st.d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
         {slug === 'the-table' && <ChefIntro />}
+
+        {pk && (
+          <section className="py-16">
+            <div className="max-w-3xl mx-auto px-6 lg:px-8">
+              <h2 className="font-serif text-3xl text-primary font-semibold mb-8">{pk.faqHeading}</h2>
+              <div className="divide-y divide-primary/10 border-y border-primary/10">
+                {pk.faq.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="cursor-pointer list-none flex justify-between gap-4 font-semibold text-primary text-lg">
+                      {f.q}
+                      <span className="text-accent-dark transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="mt-3 text-gray-700 leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+              <Link href={pk.guide.href} className="inline-block mt-6 text-accent-dark font-medium hover:underline">{pk.guide.label} →</Link>
+            </div>
+          </section>
+        )}
 
         {detailImgs.length > 0 && (
           <section className="pb-8">
