@@ -4,6 +4,7 @@ import ServiceDetail from '@/components/ServiceDetail';
 import { landingSchemas } from '@/lib/landingMeta';
 import { areas } from '@/lib/areas';
 import type { LandingKey } from '@/lib/landings';
+import { privatKokFaqSchema } from '@/lib/privatKok';
 
 // Crawlable English twins of the main Danish pages (Nov 2026). The page components are the same as
 // the Danish ones; the LanguageProvider locks /en/ paths to English. Pairs live in src/lib/i18n/routes.ts.
@@ -24,7 +25,7 @@ const pages: Record<string, Cfg> = {
     da: '/privat-kok/',
     title: 'Private Chef for Dinner at Home in Copenhagen North | WiCare',
     description:
-      'Hire a private chef for dinner at home in Hellerup, Gentofte, Lyngby and Rudersdal. Our chef has 13+ years of experience, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. Call +45 52 72 11 02.',
+      'Hire a private chef for dinner at home north of Copenhagen. 13+ years of experience, incl. Michelin-starred restaurants and sous-chef at the Danish Parliament.',
     keywords: ['private chef Copenhagen', 'private chef at home', 'private chef Hellerup', 'private chef Gentofte', 'hire a chef Copenhagen', 'private dinner chef', 'fine dining at home Copenhagen'],
     serviceName: 'Private chef for dinner at home',
     serviceType: 'Private chef',
@@ -33,7 +34,7 @@ const pages: Record<string, Cfg> = {
     da: '/firmacatering/',
     title: 'Corporate Catering North of Copenhagen | WiCare',
     description:
-      'Corporate catering in Lyngby, Gentofte, Hellerup, Holte and Hørsholm – meeting lunches, receptions and client dinners cooked and served at your place. Price agreed with you. Call +45 52 72 11 02.',
+      'Corporate catering north of Copenhagen – meeting lunches, receptions and client dinners cooked and served at your place. Price agreed with you.',
     keywords: ['corporate catering Copenhagen', 'office catering Lyngby', 'company lunch catering', 'reception catering Copenhagen', 'client dinner catering'],
     serviceName: 'Corporate catering',
     serviceType: 'Corporate catering',
@@ -43,7 +44,7 @@ const pages: Record<string, Cfg> = {
     da: '/selskaber/',
     title: 'Private Chef for Parties & Celebrations | WiCare',
     description:
-      'A private chef for birthdays, anniversaries, confirmations, weddings and garden parties north of Copenhagen – at your home or a venue. Menu and price agreed with you. Call +45 52 72 11 02.',
+      'A private chef for birthdays, confirmations, weddings and garden parties north of Copenhagen – at your home or a venue. Menu and price agreed with you.',
     keywords: ['party catering Copenhagen', 'private chef for a party', 'birthday catering Copenhagen', 'wedding catering Copenhagen', 'garden party catering'],
     serviceName: 'Private chef for parties and celebrations',
     serviceType: 'Event catering',
@@ -53,7 +54,7 @@ const pages: Record<string, Cfg> = {
     da: '/julefrokost/',
     title: 'Danish Christmas Lunch (Julefrokost) with a Private Chef | WiCare',
     description:
-      'A company or family julefrokost north of Copenhagen, cooked at your place by our private chef. Menu and price agreed with you. December gets busy – call +45 52 72 11 02.',
+      'A company or family julefrokost north of Copenhagen, cooked at your place by our private chef. Menu and price agreed with you. Call +45 52 72 11 02.',
     keywords: ['julefrokost catering', 'Danish Christmas lunch', 'company Christmas party Copenhagen', 'Christmas lunch catering Copenhagen', 'private chef Christmas'],
     serviceName: 'Danish Christmas lunch with a private chef',
     serviceType: 'Christmas lunch catering',
@@ -109,6 +110,7 @@ export default async function EnPage({ params }: { params: Promise<{ slug: strin
           provider: { '@id': `${siteUrl}/#business` },
           areaServed: areas.map((a) => ({ '@type': 'City', name: a.name, postalCode: a.postal, addressCountry: 'DK' })),
         },
+        privatKokFaqSchema('en'),
       ];
   return (
     <>

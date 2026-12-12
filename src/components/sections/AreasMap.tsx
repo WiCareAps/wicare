@@ -29,16 +29,19 @@ const proj = ([lat, lon]: [number, number]) => [+((lon - LON_W) * KX).toFixed(1)
 const coastD = COAST.map((p, i) => `${i ? 'L' : 'M'} ${proj(p).join(' ')}`).join(' ');
 
 // Labels shown at all times (the rest appear on hover/focus so the dense south stays readable).
+// Vangede + Dyssegård (west of Gentofte) are hover-only on purpose: their pins sit close to Gentofte's.
 const ALWAYS = new Set([
   'hellerup', 'charlottenlund', 'gentofte', 'klampenborg', 'taarbaek', 'kongens-lyngby', 'virum', 'holte',
   'naerum', 'skodsborg', 'birkeroed', 'vedbaek', 'alleroed', 'hoersholm', 'rungsted',
 ]);
 // Label side: inland towns to the left, coastal towns to the right (over the sea).
-const LEFT = new Set(['kongens-lyngby', 'holte', 'birkeroed', 'hoersholm', 'gentofte', 'jaegersborg', 'ordrup', 'sorgenfri', 'virum']);
-const TOP = new Set(['soelleroed']);
+const LEFT = new Set(['kongens-lyngby', 'holte', 'birkeroed', 'hoersholm', 'jaegersborg', 'ordrup', 'sorgenfri', 'virum', 'vangede', 'dyssegaard']);
+// Gentofte's label sits above its pin: a left-hand label would cover the Vangede pin.
+const TOP = new Set(['soelleroed', 'gentofte']);
 
 // Display groups (municipalities; Hørsholm + Allerød combined) laid out in
 // explicit columns so the list stays short: 2 columns on phones, 3 from `sm` up.
+// Phones pair Gentofte (9 towns) with the short Hørsholm & Allerød group so both columns stay even.
 const byMun = (...m: string[]) => ({ name: m.join(' & '), towns: areas.filter((a) => m.includes(a.municipality)) });
 const G = {
   gentofte: byMun('Gentofte'),
@@ -46,7 +49,7 @@ const G = {
   rudersdal: byMun('Rudersdal'),
   hoersholm: byMun('Hørsholm', 'Allerød'),
 };
-const COLS_SM = [[G.gentofte, G.lyngby], [G.rudersdal, G.hoersholm]];
+const COLS_SM = [[G.gentofte, G.hoersholm], [G.lyngby, G.rudersdal]];
 const COLS_LG = [[G.gentofte], [G.lyngby, G.hoersholm], [G.rudersdal]];
 
 export default function AreasMap() {
@@ -134,7 +137,7 @@ export default function AreasMap() {
               );
             })}
           </svg>
-          <figcaption className="text-center text-[11px] tracking-widest uppercase text-white/35 mt-2">{c.note}</figcaption>
+          <figcaption className="text-center text-[11px] tracking-widest uppercase text-white/60 mt-2">{c.note}</figcaption>
         </figure>
 
         <div className="lg:col-span-7 min-w-0 lg:self-start">
@@ -144,7 +147,7 @@ export default function AreasMap() {
                 <div key={i} className="min-w-0">
                   {col.map((g) => (
                     <div key={g.name} className="mb-4 last:mb-0">
-                      <p className="text-[11px] tracking-widest uppercase text-accent/80 font-semibold mb-1">{g.name}</p>
+                      <p className="text-[11px] tracking-widest uppercase text-accent font-semibold mb-1">{g.name}</p>
                       <ul>
                         {g.towns.map((a) => (
                           <li key={a.slug}>
@@ -158,7 +161,7 @@ export default function AreasMap() {
                             >
                               <span className="whitespace-nowrap">{a.name}</span>
                               <span aria-hidden="true" className="flex-1 min-w-[8px] border-b border-dotted border-white/20 translate-y-[-3px]" />
-                              <span className="text-white/45 text-[11px] sm:text-xs tabular-nums">{a.postal}</span>
+                              <span className="text-white/60 text-[11px] sm:text-xs tabular-nums">{a.postal}</span>
                             </Link>
                           </li>
                         ))}

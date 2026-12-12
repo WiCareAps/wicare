@@ -4,7 +4,7 @@ import { landingSchemas } from '@/lib/landingMeta';
 
 const title = 'Privat kok til fester & selskaber nord for København | WiCare';
 const description =
-  'Privat kok til fødselsdag, konfirmation, bryllup og havefest i Hellerup, Gentofte, Lyngby, Holte og Hørsholm. Maden laves hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
+  'Privat kok til fødselsdag, konfirmation, bryllup og havefest nord for København. Maden laves hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,

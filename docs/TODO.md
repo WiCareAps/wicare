@@ -1,8 +1,11 @@
 # WiCare – to-do list
 
-Last updated: 22 Nov 2026. Tick items off (or delete them) as they're done.
+Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
 
 ## Owner – biggest impact first
+- [ ] **Fix the CVR registration (virk.dk, MitID)**: WiCare ApS is registered with main industry **81.21.00 cleaning** and an address in **Karlslunde 2690**. Krak, De Gule Sider and Proff copy this, so the business shows up as a cleaning company south of Copenhagen. Add the secondary industry code **56.21.00 Event catering** (or make it the main one) and check the address. Then update the free Krak/De Gule Sider profile at opdater.krak.dk (category "Catering"/"Privat kok", website, phone).
+- [ ] **Join 2–3 marketplaces** (free profiles; they take a commission per booking but rank #1 for "privat kok København" and are what AI assistants quote): ChefMe (chefme.dk), Take a Chef (takeachef.com), Chefmade (chef.chefmade.dk). TasteOwl (tasteowl.dk/bliv-partner) for catering.
+- [ ] **Yelp + Trustpilot business profiles** (free). Yelp's "Top 10 Privat Kok Copenhagen" list has businesses with very few reviews – a few real reviews can get WiCare onto it.
 - [ ] **Create a Google Business Profile** (business.google.com) – category "Caterer" / "Personal chef", service area = the 20 towns, phone, website, photos. This is the #1 source of local clients and of AI recommendations. When it exists, add its URL to `sameAs` in `src/app/layout.tsx`.
 - [ ] **Collect Google reviews** from every happy client (send the review link by SMS/WhatsApp after each event). Only real reviews may go on the website.
 - [ ] **Real photos of Wiktoria**: a portrait (chef whites) + 4–6 photos of her dishes. Save the originals in `~/Documents/Claude/WiCare/`. Replaces the AI-generated chef photos (homepage hero `hero-chef.webp`, `/privat-kok/` header `dining.webp`) and the "WR" monogram.
@@ -32,5 +35,6 @@ Last updated: 22 Nov 2026. Tick items off (or delete them) as they're done.
 ## Nice-to-have ideas (not started)
 - A short "Om kokken" page about Wiktoria (needs her photos/story).
 - Real menu examples (only if Wiktoria wants – the old sample menu was removed on purpose).
+- Local press pitch: "Former Folketinget sous-chef cooks dinner in homes north of Copenhagen" (TV2 Kosmopol, Villabyerne, Lokalavisen Rudersdal/Lyngby) – one article = a strong backlink and something AI assistants cite.
 - English versions of more pages (town pages, FAQ, /konfirmation/) – today only home, private chef, corporate catering, parties and Christmas lunch have `/en/` URLs.
 - Deeper text (like the 5 towns done 22 Nov) for the other 15 town pages, once we see which ones get impressions.

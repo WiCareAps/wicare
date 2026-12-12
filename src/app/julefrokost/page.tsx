@@ -4,7 +4,7 @@ import { landingSchemas } from '@/lib/landingMeta';
 
 const title = 'Julefrokost med privat kok & catering nord for København | WiCare';
 const description =
-  'Firmajulefrokost eller julefrokost derhjemme i Hellerup, Gentofte, Lyngby, Holte og Hørsholm. Vores kok laver maden hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
+  'Firmajulefrokost eller julefrokost derhjemme nord for København. Vores kok laver maden hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,

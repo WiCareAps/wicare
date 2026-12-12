@@ -3,7 +3,7 @@ import { landingSchemas } from '@/lib/landingMeta';
 
 const title = 'Privat kok til konfirmation nord for København | WiCare';
 const description =
-  'Kok til konfirmationen i Hellerup, Gentofte, Lyngby, Holte og Hørsholm – frokost eller middag hjemme hos jer eller i et lokale. Menu og pris aftales med jer. Ring +45 52 72 11 02.';
+  'Kok til konfirmationen nord for København – frokost eller middag hjemme hos jer eller i et lokale. Menu og pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,

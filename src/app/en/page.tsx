@@ -13,7 +13,7 @@ import FloatingActions from '@/components/FloatingActions';
 // LanguageProvider locks the language to English on every /en/ path.
 const title = 'Private Chef & Catering North of Copenhagen | WiCare';
 const description =
-  'Private chef and catering in Hellerup, Gentofte, Lyngby, Rudersdal and Hørsholm: private dinners at home, corporate catering, parties and Christmas lunches. Chef with 13+ years incl. Michelin-starred restaurants and the Danish Parliament. Call +45 52 72 11 02.';
+  'Private chef and catering north of Copenhagen: dinners at home, corporate catering, parties and julefrokost. Chef with 13+ years incl. Michelin-starred restaurants.';
 
 export const metadata = {
   title,

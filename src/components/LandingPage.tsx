@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Phone, CheckCircle2, Building2, Home, Wine, Presentation, GlassWater, Handshake, TreePine, Cake, Sparkles, Heart, Sun, UtensilsCrossed, Users } from 'lucide-react';
+import { Phone, CheckCircle2, Building2, Home, Wine, Presentation, GlassWater, Handshake, TreePine, Cake, Sparkles, Heart, Sun, UtensilsCrossed, Users, Leaf, Salad, CalendarDays } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { waEnquiry } from '@/lib/whatsapp';
 import Navbar from '@/components/Navbar';
@@ -11,7 +11,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { landings, type LandingKey } from '@/lib/landings';
 import { areas } from '@/lib/areas';
 
-// Shared layout for the catering landing pages (/julefrokost/, /firmacatering/, /selskaber/, /konfirmation/). Copy lives in src/lib/landings.ts.
+// Shared layout for the catering landing pages (/julefrokost/, /firmacatering/, /selskaber/, /konfirmation/, /frokostordning/). Copy lives in src/lib/landings.ts.
 const visuals: Record<LandingKey, { img: string; alt: { da: string; en: string }; icons: React.ElementType[] }> = {
   julefrokost: {
     img: '/services/dining-event.webp',
@@ -33,6 +33,11 @@ const visuals: Record<LandingKey, { img: string; alt: { da: string; en: string }
     alt: { da: 'Kokke der anretter mad til en fest', en: 'Chefs plating food for a celebration' },
     icons: [UtensilsCrossed, Users, Wine, Sparkles],
   },
+  frokostordning: {
+    img: '/services/dining-spread.webp',
+    alt: { da: 'Catering anrettet til frokost', en: 'Catering set up for lunch' },
+    icons: [Leaf, Salad, CalendarDays, Presentation],
+  },
 };
 
 // Prefilled "Anledning" in the WhatsApp enquiry for each page.
@@ -41,6 +46,7 @@ const occasion: Record<LandingKey, { da: string; en: string }> = {
   firmacatering: { da: 'Firmaarrangement', en: 'Company event' },
   selskaber: { da: 'Fest / selskab', en: 'Party / celebration' },
   konfirmation: { da: 'Konfirmation', en: 'Confirmation' },
+  frokostordning: { da: 'Frokostordning', en: 'Office lunch scheme' },
 };
 
 export default function LandingPage({ page }: { page: LandingKey }) {

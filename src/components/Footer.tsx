@@ -13,6 +13,7 @@ export default function Footer() {
     { href: '/firmacatering/', label: t.nav.catering },
     { href: '/selskaber/', label: t.nav.parties },
     { href: '/konfirmation/', label: t.nav.confirmation },
+    { href: '/frokostordning/', label: t.nav.lunch },
     { href: '/julefrokost/', label: t.nav.xmas },
     { href: '/#additional', label: t.nav.other },
     { href: '/erhvervsrengoering/', label: t.nav.cleaningBiz },

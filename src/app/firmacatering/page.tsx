@@ -4,7 +4,7 @@ import { landingSchemas } from '@/lib/landingMeta';
 
 const title = 'Firmacatering nord for København – møder, receptioner & events | WiCare';
 const description =
-  'Firmacatering til møder, frokoster, receptioner og kundearrangementer i Hellerup, Gentofte, Lyngby, Holte og Hørsholm. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og Folketinget. Ring +45 52 72 11 02.';
+  'Firmacatering til møder, receptioner og kundearrangementer i Gentofte, Lyngby, Holte og Hørsholm. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.';
 
 export const metadata = {
   title,

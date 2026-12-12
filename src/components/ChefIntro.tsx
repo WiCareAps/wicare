@@ -55,13 +55,13 @@ export default function ChefIntro({ tone = 'light' }: { tone?: 'light' | 'white'
         <div className="min-w-0">
           <p className="text-accent-dark text-xs tracking-widest uppercase font-semibold mb-2">{c.badge}</p>
           <h2 id="chef-h" className="font-serif text-3xl md:text-4xl text-primary font-semibold">{c.name}</h2>
-          <p className="text-gray-500 mt-1">{c.role}</p>
+          <p className="text-gray-600 mt-1">{c.role}</p>
           <p className="text-gray-700 text-lg leading-relaxed mt-4">{c.text}</p>
           <ul className="grid grid-cols-3 gap-2 sm:gap-3 mt-6">
             {c.facts.map((f) => (
               <li key={f.big} className={`${chip} rounded-xl border border-primary/10 px-2 py-3 sm:px-4 text-center md:text-left`}>
                 <span className="block font-serif text-lg sm:text-xl text-primary font-semibold leading-tight">{f.big}</span>
-                <span className="block text-[11px] sm:text-xs text-gray-500 mt-1 leading-snug">{f.small}</span>
+                <span className="block text-[11px] sm:text-xs text-gray-600 mt-1 leading-snug">{f.small}</span>
               </li>
             ))}
           </ul>

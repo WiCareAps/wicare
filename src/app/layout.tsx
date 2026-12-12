@@ -32,7 +32,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://wicare.vip";
 
 export const metadata: Metadata = {
   title: "Privat kok & catering nord for København | WiCare",
-  description: "Privat kok og catering til private middage, fester, firmaarrangementer og julefrokost nord for København. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter og Folketinget. Ring +45 52 72 11 02.",
+  description: "Privat kok og catering nord for København – middage, fester, firmaevents og julefrokost. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.",
   keywords: ["privat kok", "privat kok København", "privat kok Hellerup", "privat kok Gentofte", "privat kok Rudersdal", "catering nord for København", "catering Hellerup", "firmacatering", "julefrokost catering", "kok til fest", "catering til fest", "kok ud af huset", "privat middag", "fine dining hjemme", "WiCare"],
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
@@ -72,8 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {/* English twins live under /en/ — mark the document language before anything renders */}
         <script dangerouslySetInnerHTML={{ __html: "if(location.pathname==='/en'||location.pathname.indexOf('/en/')===0){document.documentElement.lang='en'}" }} />
-        {/* Warm the connection for the client-side geo/language lookup */}
-        <link rel="preconnect" href="https://ipapi.co" crossOrigin="anonymous" />
         {/* Consent Mode v2 — deny non-essential storage until the visitor opts in (GDPR) */}
         <script
           dangerouslySetInnerHTML={{
@@ -102,6 +100,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "@type": "LocalBusiness",
               "@id": `${siteUrl}/#business`,
               name: "WiCare ApS",
+              legalName: "WiCare ApS",
+              // People search the brand as "wicare", "wi care" and "wi-care"
+              alternateName: ["WiCare", "Wi Care", "Wi-Care", "WiCare privat kok & catering"],
               url: siteUrl,
               logo: `${siteUrl}/logo.png`,
               image: `${siteUrl}/og-chef.jpg`,
@@ -130,7 +131,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 description: "Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.",
                 worksFor: { "@id": `${siteUrl}/#business` },
               },
-              knowsAbout: ["Privat kok", "Catering", "Firmacatering", "Julefrokost", "Fine dining", "Konfirmation", "Bryllup", "Vinmenu"],
+              knowsAbout: ["Privat kok", "Kok ud af huset", "Mad ud af huset", "Catering", "Firmacatering", "Frokostordning", "Julefrokost", "Fine dining", "Konfirmation", "Bryllup", "Vinmenu"],
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Privat kok & catering",
@@ -139,6 +140,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   { name: "Firmacatering", url: `${siteUrl}/firmacatering/` },
                   { name: "Fester & selskaber", url: `${siteUrl}/selskaber/` },
                   { name: "Konfirmation", url: `${siteUrl}/konfirmation/` },
+                  { name: "Frokostordning", url: `${siteUrl}/frokostordning/` },
                   { name: "Julefrokost", url: `${siteUrl}/julefrokost/` },
                   { name: "Rengøring – hjem & erhverv", url: `${siteUrl}/services/the-home/` },
                   { name: "Erhvervsrengøring", url: `${siteUrl}/erhvervsrengoering/` },
