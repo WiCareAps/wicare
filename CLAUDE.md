@@ -106,6 +106,13 @@ Tokens in `tailwind.config.js`:
 - **Why not one system:** the `wicare.vip` zone is in Alexander's account but the Worker is in Wiktoria's, and Cloudflare requires the zone + Worker in the same account to attach a custom domain. So the Worker can't serve wicare.vip. Canonical tags on every page point to `https://wicare.vip/...`, so the workers.dev mirror won't cause duplicate-content issues.
 - To move prod onto Cloudflare later: recreate the Worker in **Alexander's** account (where the zone is) and attach `wicare.vip` there — no DNS/registrar changes needed.
 
+## Redesign demo "Aftenen bliver til" (Dec 12 2026) — branch `demo`, NOT live
+- Preview: https://demo-wicare.rutkowska-wiktoria.workers.dev/demo/ (noindex). Full notes: `docs/REDESIGN-DEMO.md`. Awaiting owner approval.
+- `src/app/demo/` (page.tsx, DemoHome.tsx = DemoNav/ProofStrip/StickyCallBar/Lenis, Story.tsx = DOM text + sticky stage, copy.ts, demo.css, scene/Scene.tsx + geometry.ts + textures.ts). R3F 9 + drei 10 + three 0.170 + GSAP ScrollTrigger (ONE timeline in "svh units" 0–600 scrubbed over the 700svh story: hero 100 + 4×120 + finale 120) + Lenis. Procedural tableware (no GLB downloads). Canvas must keep alpha (default) or ContactShadows fill the plane; scene.background = canvas gradient so glass transmission isn't black. View shift via camera.setViewOffset (text left/right). Mobile: no transmission, lower dpr, shift.y. Reduced motion: tl.progress(1), static.
+- The demo branch bumps **react/react-dom to 19** (+ @types 19): R3F 9 needs React 19 peers and `npm ci` fails otherwise; `.npmrc` can't be uploaded through the GitHub web UI (treated as a credentials file). Next 15 already runs React 19 in the app router; tsc + build pass for the whole site.
+- Backup before any redesign: branch `backup/live-2026-12-12` (= main 576b0d3) + zips in `~/Documents/Claude/WiCare/backups/`.
+- Local headless QA (Dec 2026): `/tmp/stub` stub libs for atk/atspi/Xdamage generated with gcc from `nm -D --undefined-only headless_shell` (binary is BIND_NOW), playwright-core 1.55 in /tmp/tools, `--use-angle=swiftshader`; serve out/ with python http.server in the SAME bash call (background processes die between calls).
+
 ## Redesign (in progress, Sept 2026) — branch `redesign`, never merged to live yet
 - Owner wants a new site built **without touching live**; if approved, it replaces the current one. Brand kept: navy/steel-blue tokens + the WiCare wordmark. Scope: **homepage first**.
 - Round 1 (Porcelæn / Kystlys / Concierge — calm, editorial) was rejected as "basic/boring". Owner asked for **extreme graphics**: picked *all* of cinematic scroll, 3D/WebGL, luxury glow & glass, giant kinetic type, as **three bold variants**. Round-1 code is only in git history (commit c888e43…32f70e4).
