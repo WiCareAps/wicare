@@ -11,8 +11,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const area = getArea(slug);
   if (!area) return {};
   // Searchers type "catering <town>" far more than "privat kok <town>" (Search Console, Nov 2026) → lead with catering.
-  const title = `Catering & privat kok i ${area.name} | WiCare`;
-  const description = `Catering og privat kok i ${area.name} (${area.postal}) – private middage, fester, firmaarrangementer og julefrokost ved en kok med 13+ års erfaring. Også rengøring og erhvervsrengøring. Ring +45 52 72 11 02.`;
+  // Dec 2026: exact-match "Catering <town>" first, plus "mad ud af huset" (also searched per town).
+  const title = `Catering ${area.name} – privat kok & mad ud af huset | WiCare`;
+  const description = `Catering og mad ud af huset i ${area.name} – privat kok til middage, fester, firmaevents og julefrokost. Kok med 13+ års erfaring. Ring +45 52 72 11 02.`;
   return {
     title,
     description,
@@ -20,6 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `privat kok ${area.name}`,
       `catering ${area.name}`,
       `kok ud af huset ${area.name}`,
+      `mad ud af huset ${area.name}`,
+      `frokostordning ${area.name}`,
       `firmacatering ${area.name}`,
       `julefrokost ${area.name}`,
       `kok til fest ${area.name}`,
