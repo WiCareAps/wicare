@@ -100,7 +100,7 @@ export const areas: Area[] = [
     postal: '2820',
     municipality: 'Gentofte',
     geo: [55.748, 12.551],
-    nearby: ['hellerup', 'jaegersborg', 'ordrup', 'charlottenlund'],
+    nearby: ['hellerup', 'jaegersborg', 'ordrup', 'charlottenlund', 'vangede', 'dyssegaard'],
     da: {
       intro: 'I Gentofte kommune tilbyder WiCare VIP-rengøring, privat kok og ejendoms- og havepleje til private hjem, kontorer og virksomheder.',
       body: 'Vi hjælper familier og virksomheder i Gentofte, Vangede og Dyssegård med alt fra grundig hjemmerengøring og vinduespudsning til catering og løbende havearbejde. Fleksibel planlægning morgen, aften og weekend – tilpasset din hverdag.',
@@ -116,7 +116,7 @@ export const areas: Area[] = [
     postal: '2820',
     municipality: 'Gentofte',
     geo: [55.761, 12.524],
-    nearby: ['gentofte', 'kongens-lyngby', 'ordrup'],
+    nearby: ['gentofte', 'kongens-lyngby', 'ordrup', 'vangede'],
     da: {
       intro: 'WiCare betjener Jægersborg med diskret hjemmerengøring, privat madlavning og havepleje til villaer og familieboliger omkring Jægersborg Allé.',
       body: 'Travle familier i Jægersborg får én fast partner til rengøring, madlavning og haven, så hverdagen og weekenden kan bruges på det, der betyder mest. Vi planlægger fleksibelt – morgen, aften eller weekend – og dækker også Gentofte og Kongens Lyngby.',
@@ -124,6 +124,38 @@ export const areas: Area[] = [
     en: {
       intro: 'WiCare serves Jægersborg with discreet home cleaning, private dining and garden care for villas and family homes around Jægersborg Allé.',
       body: 'Busy families in Jægersborg get one dedicated partner for cleaning, cooking and the garden, so weekdays and weekends can be spent on what matters most. We schedule flexibly — morning, evening or weekend — and also cover Gentofte and Kongens Lyngby.',
+    },
+  },
+  {
+    slug: 'vangede',
+    name: 'Vangede',
+    postal: '2820',
+    municipality: 'Gentofte',
+    geo: [55.745, 12.521],
+    nearby: ['dyssegaard', 'gentofte', 'jaegersborg'],
+    da: {
+      intro: 'I Vangede tilbyder WiCare diskret hjemmerengøring, privat kok og havepleje til parcelhuse og lejligheder i den vestlige del af Gentofte Kommune.',
+      body: 'Fra husene tæt på Vangede Bygade til villavejene omkring S-togsstationen hjælper vi med det, der ellers hober sig op: fast rengøring, vinduespudsning, hækklipning og en kok, når der skal fejres noget. Ét fast team og én kontakt – også i Dyssegård og Gentofte.',
+    },
+    en: {
+      intro: 'In Vangede, WiCare offers discreet home cleaning, a private chef and garden care for houses and apartments in the western part of Gentofte Municipality.',
+      body: 'From the homes near Vangede Bygade to the residential streets around the S-train station, we help with the things that otherwise pile up: regular cleaning, window cleaning, hedge trimming and a chef when there is something to celebrate. One dedicated team and one contact — in Dyssegård and Gentofte too.',
+    },
+  },
+  {
+    slug: 'dyssegaard',
+    name: 'Dyssegård',
+    postal: '2870',
+    municipality: 'Gentofte',
+    geo: [55.733, 12.535],
+    nearby: ['vangede', 'gentofte', 'hellerup'],
+    da: {
+      intro: 'WiCare betjener Dyssegård med diskret hjemmerengøring, privat madlavning og havepleje til parcelhusene og villaerne på de rolige veje vest for Lyngbyvej.',
+      body: 'I et kvarter, hvor de fleste har egen have, er der altid noget at passe – både ude og inde. Vi samler rengøring, havearbejde og en privat kok til de særlige aftener i én aftale med et fast team. Vangede og Hellerup betjenes lige så nemt.',
+    },
+    en: {
+      intro: 'WiCare serves Dyssegård with discreet home cleaning, private dining and garden care for the houses and villas on the quiet streets west of Lyngbyvej.',
+      body: 'In a neighbourhood where most homes have their own garden, there is always something to look after — outside and in. We bring cleaning, gardening and a private chef for special evenings together in one agreement with a dedicated team. Vangede and Hellerup are served just as easily.',
     },
   },
   {
@@ -247,11 +279,11 @@ export const areas: Area[] = [
     nearby: ['klampenborg', 'taarbaek', 'naerum', 'vedbaek'],
     da: {
       intro: 'WiCare dækker Skodsborg med diskret hjemmerengøring, privat madlavning og havepleje til kyst- og skovnære ejendomme.',
-      body: 'Mellem Skodsborg Strand og Rude Skov leverer vi en ensartet, høj standard – uanset om det er rengøring, en kok til aftenen eller pasning af haven. Vi betjener også Klampenborg og Vedbæk.',
+      body: 'Mellem Skodsborg Strand og Jægersborg Hegn leverer vi en ensartet, høj standard – uanset om det er rengøring, en kok til aftenen eller pasning af haven. Vi betjener også Klampenborg og Vedbæk.',
     },
     en: {
       intro: 'WiCare covers Skodsborg with discreet home cleaning, private dining and garden care for coastal and woodland properties.',
-      body: 'Between Skodsborg Beach and Rude Forest we deliver a consistent, high standard — whether it’s cleaning, a chef for the evening or tending the garden. We also serve Klampenborg and Vedbæk.',
+      body: 'Between Skodsborg Beach and the Jægersborg Hegn forest we deliver a consistent, high standard — whether it’s cleaning, a chef for the evening or tending the garden. We also serve Klampenborg and Vedbæk.',
     },
   },
   {
@@ -393,6 +425,14 @@ export const areaBusiness: Record<string, { da: string; en: string }> = {
     da: 'Erhvervsrengøring i Jægersborg dækker kontorer, klinikker og virksomhederne langs Jægersborg Allé og Lyngbyvej. Fast kontorrengøring med samme team hver gang og klare aftaler.',
     en: 'Commercial cleaning in Jægersborg covers offices, clinics and the businesses along Jægersborg Allé and Lyngbyvej. Regular office cleaning with the same team each time and clear agreements.',
   },
+  vangede: {
+    da: 'Erhvervsrengøring i Vangede omfatter butikker, klinikker og mindre kontorer langs Vangede Bygade. Vi gør rent før eller efter jeres åbningstid, så kunderne altid møder et rent lokale – med det samme team hver gang.',
+    en: 'Commercial cleaning in Vangede covers shops, clinics and small offices along Vangede Bygade. We clean before or after your opening hours, so customers always walk into clean premises — with the same team every time.',
+  },
+  dyssegaard: {
+    da: 'Vi løser også erhvervsrengøring i Dyssegård – for liberale erhverv, klinikker og mindre kontorer i kvarteret. Fast skema, tydelige aftaler og rengøring på tidspunkter, der ikke forstyrrer jeres arbejdsdag.',
+    en: 'We also handle commercial cleaning in Dyssegård — for professional practices, clinics and small offices in the neighbourhood. A fixed schedule, clear agreements and cleaning at times that never disrupt your working day.',
+  },
   taarbaek: {
     da: 'Vi tilbyder også erhvervsrengøring i Taarbæk til restauranter, klinikker og mindre kontorer ved havnen og Strandvejen – diskret og uden for åbningstid.',
     en: 'We also offer commercial cleaning in Taarbæk for restaurants, clinics and small offices by the harbour and Strandvejen — discreetly and outside opening hours.',
@@ -457,6 +497,14 @@ export const areaDining: Record<string, { da: string; en: string }> = {
   jaegersborg: {
     da: 'I Jægersborg kommer vores kok hjem til dig og laver middagen, så du kan være vært uden at stå i køkkenet. Til fødselsdage, familiefester og weekendens middagsselskab.',
     en: 'In Jægersborg our chef comes to your home and cooks dinner, so you can host without standing in the kitchen. For birthdays, family parties and weekend dinner parties.',
+  },
+  vangede: {
+    da: 'Catering og privat kok i Vangede – til den runde fødselsdag, konfirmationen eller middagen med vennerne. Vores kok laver maden i dit køkken, tilpasser menuen til gæsterne og rydder op bagefter.',
+    en: 'Catering and a private chef in Vangede – for a milestone birthday, a confirmation or dinner with friends. Our chef cooks in your kitchen, adapts the menu to your guests and clears up afterwards.',
+  },
+  dyssegaard: {
+    da: 'Privat kok i Dyssegård til havefesten, jubilæet eller middagen for to. Kokken laver maden i dit eget køkken, så alt serveres frisk – og køkkenet er ryddet, når gæsterne går.',
+    en: 'Private chef in Dyssegård for a garden party, an anniversary or dinner for two. The chef cooks in your own kitchen so everything is served fresh – and the kitchen is tidy by the time your guests leave.',
   },
   'kongens-lyngby': {
     da: 'Privat kok og firmacatering i Kongens Lyngby – fra middagen derhjemme ved Lyngby Sø til frokosten for virksomheden i byen. Menuen tilpasses anledningen og jeres gæster.',
@@ -643,6 +691,268 @@ export const areaDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = {
         { q: 'Do you cater company lunches and meetings in Lyngby?', a: 'Yes. Lunch for meetings, workshops or the whole team – served at your place. Scope and price are agreed with you.' },
         { q: 'Can you do a company Christmas lunch in Lyngby?', a: 'Yes. A company Christmas lunch at the office or a venue of your choice – book early, December gets busy.' },
         { q: 'Does the chef also cook for private homes in Lyngby?', a: 'Yes. Our chef cooks dinner in your home – from a dinner for two to the family birthday.' },
+      ],
+    },
+  },
+  // Dec 2026: 8 more towns with "catering <town>" / "mad ud af huset <town>" impressions (pos 10–40).
+  charlottenlund: {
+    da: {
+      heading: 'Privat kok i Charlottenlund – til middagsselskabet og havefesten',
+      text: [
+        'Med Slotshaven og Strandparken ved Charlottenlund Fort lige om hjørnet og villahaver, der er som skabt til lange sommeraftener, er Charlottenlund et oplagt sted at samle gæster. Mange holder middagsselskabet, jubilæet eller havefesten derhjemme – og vil hellere sidde med ved bordet end løbe frem og tilbage til køkkenet.',
+        'Vores kok, Wiktoria R., køber ind efter den aftalte menu, laver maden i jeres køkken og serverer efter aftale – fra en siddende middag i flere retter til en buffet i haven. Søger I mad ud af huset eller catering i Charlottenlund til en større fest, tilpasser vi omfanget til anledningen og aftaler prisen med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kan I stå for en havefest i Charlottenlund?', a: 'Ja. Vi laver maden på stedet og kan servere ude i haven – fra tapas og buffet til en siddende middag.' },
+        { q: 'Hvem køber ind til middagen?', a: 'Det gør vi. Kokken køber råvarerne ind efter den menu, I har aftalt med os, og tager dem med på dagen.' },
+        { q: 'Kan vi selv være med til at vælge retterne?', a: 'Ja. Menuen sammensættes sammen med jer ud fra jeres ønsker, sæsonen og eventuelle allergier.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Charlottenlund – for the dinner party and the garden party',
+      text: [
+        'With the Palace Park and the beach park by Charlottenlund Fort just around the corner, and villa gardens that seem made for long summer evenings, Charlottenlund is a natural place to gather guests. Many people host the dinner party, the anniversary or the garden party at home – and would rather sit at the table than run back and forth to the kitchen.',
+        'Our chef, Wiktoria R., shops for the agreed menu, cooks in your kitchen and serves by arrangement – from a seated dinner of several courses to a buffet in the garden. If you are looking for catering in Charlottenlund for a larger party, we scale it to the occasion and agree the price with you in advance.',
+      ],
+      faq: [
+        { q: 'Can you cater a garden party in Charlottenlund?', a: 'Yes. We cook on site and can serve out in the garden – from tapas and buffets to a seated dinner.' },
+        { q: 'Who buys the ingredients?', a: 'We do. The chef shops for the menu you have agreed with us and brings everything on the day.' },
+        { q: 'Can we help choose the dishes?', a: 'Yes. The menu is put together with you, based on your wishes, the season and any allergies.' },
+      ],
+    },
+  },
+  hellerup: {
+    da: {
+      heading: 'Privat kok i Hellerup – fra lejligheden ved havnen til villaen',
+      text: [
+        'Hellerup spænder fra de moderne lejligheder og kontorer ved Tuborg Havn til villaerne omkring Øregårdsparken. Mange holder hellere den intime middag for to eller fødselsdagen med vennerne derhjemme end på restaurant – med god mad på tallerkenen og ro omkring bordet.',
+        'Vores kok, Wiktoria R., har 13+ års erfaring fra professionelle køkkener, bl.a. i Michelin-restauranter og som souschef i Folketinget. Hun planlægger menuen efter jeres køkken – stort eller lille – og efter sæsonen og står for både madlavning og oprydning. Til virksomheder tilbyder vi catering i Hellerup til møder, receptioner og kundemiddage; til private er det mad ud af huset, der bliver lavet i jeres eget køkken.',
+      ],
+      faq: [
+        { q: 'Kan kokken lave mad i et lille lejlighedskøkken?', a: 'Ja. Menuen planlægges efter det køkken, I har – fortæl os om plads og udstyr, når I ringer.' },
+        { q: 'Laver I kundemiddage og receptioner for virksomheder i Hellerup?', a: 'Ja. Vi laver mad til kundemiddage, receptioner og møder – på kontoret eller et sted efter jeres valg.' },
+        { q: 'Hvad koster en privat kok i Hellerup?', a: 'Det afhænger af menuen, antallet af gæster, og om I ønsker vin og servering. Vi har ingen faste pakker, og prisen aftales altid med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Hellerup – from the harbour apartment to the villa',
+      text: [
+        'Hellerup stretches from the modern apartments and offices at Tuborg Harbour to the villas around Øregaard Park. Many people would rather host an intimate dinner for two or a birthday with friends at home than in a restaurant – with good food on the plate and calm around the table.',
+        'Our chef, Wiktoria R., has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. She plans the menu around your kitchen – large or small – and the season, and takes care of both the cooking and the cleanup. For companies we offer catering in Hellerup for meetings, receptions and client dinners; for private hosts the food is cooked in your own kitchen.',
+      ],
+      faq: [
+        { q: 'Can the chef cook in a small apartment kitchen?', a: 'Yes. The menu is planned around the kitchen you have – tell us about the space and equipment when you call.' },
+        { q: 'Do you cater client dinners and receptions for companies in Hellerup?', a: 'Yes. We cook for client dinners, receptions and meetings – at the office or a venue of your choice.' },
+        { q: 'What does a private chef cost in Hellerup?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages, and the price is always agreed with you in advance.' },
+      ],
+    },
+  },
+  naerum: {
+    da: {
+      heading: 'Privat kok i Nærum – når familien skal fejres',
+      text: [
+        'Nærum ligger op ad Jægersborg Hegn, og med Nærumbanen er der direkte forbindelse til Jægersborg. I villaerne og rækkehusene fejrer man den runde fødselsdag, konfirmationen og sølvbrylluppet – ofte med flere generationer samlet om bordet.',
+        'Når I bestiller mad ud af huset hos WiCare, kommer kokken til jer og laver maden på stedet, så den kan serveres frisk. Menuen tilpasses gæsterne – også børnene, allergier og andre kostbehov – og vi rydder op bagefter. Vi laver også catering i Nærum til virksomheder, fx til møder, receptioner og firmafester.',
+      ],
+      faq: [
+        { q: 'Kan I lave maden, hvis vi holder festen i et lejet lokale?', a: 'Ja. Vi laver mad hjemme hos jer eller i et lokale efter jeres valg – fortæl os om køkkenforholdene på stedet.' },
+        { q: 'Kan menuen passe til både børn og voksne?', a: 'Ja. Vi kan tilpasse retterne, så alle generationer ved bordet får noget, de kan lide.' },
+        { q: 'Laver I også mad til virksomheder i Nærum?', a: 'Ja. Vi laver mad til møder, receptioner og firmafester – menu, omfang og pris aftales med jer.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Nærum – when the family celebrates',
+      text: [
+        'Nærum borders the Jægersborg Hegn forest, and the Nærum Line gives it a direct rail link to Jægersborg. In its villas and townhouses people celebrate the milestone birthday, the confirmation and the silver wedding anniversary – often with several generations around the table.',
+        'When you order food for your party from WiCare, the chef comes to you and cooks on site, so everything can be served fresh. The menu is adapted to your guests – children, allergies and other dietary needs included – and we clean up afterwards. We also offer catering in Nærum for companies, for example for meetings, receptions and company parties.',
+      ],
+      faq: [
+        { q: 'Can you cook if we hold the party at a hired venue?', a: 'Yes. We cook at your home or at a venue of your choice – just tell us about the kitchen facilities there.' },
+        { q: 'Can the menu suit both children and adults?', a: 'Yes. We can adapt the dishes so every generation at the table gets something they enjoy.' },
+        { q: 'Do you also cater for companies in Nærum?', a: 'Yes. We cook for meetings, receptions and company parties – menu, scope and price are agreed with you.' },
+      ],
+    },
+  },
+  virum: {
+    da: {
+      heading: 'Privat kok i Virum – middagen tæt på Furesøen',
+      text: [
+        'Virum grænser op til Furesøen og Mølleådalen, og villavejene har plads til både den lille og den store middag. Mange fejrer bryllupsdagen med en rolig aften derhjemme eller samler familie og venner til middagsselskab efter en tur langs søen.',
+        'Bag komfuret står vores kok, Wiktoria R. – med 13+ års erfaring fra professionelle køkkener, bl.a. som souschef i Folketinget og i Michelin-restauranter. Hun laver maden i jeres køkken og serverer ved bordet efter aftale, så I kan blive siddende sammen med gæsterne. Uanset om I søger mad ud af huset til et par gæster eller catering i Virum til et større selskab, sammensætter vi menuen sammen med jer.',
+      ],
+      faq: [
+        { q: 'Kan vi få en privat kok til en middag for kun to?', a: 'Ja. Vi laver også den intime middag for to – fx til bryllupsdagen eller en anden særlig aften.' },
+        { q: 'Kan I servere ved bordet?', a: 'Ja. Servering aftales på forhånd, så I kan blive siddende sammen med jeres gæster hele aftenen.' },
+        { q: 'Hvor tidligt skal vi booke?', a: 'Jo før, jo bedre – især til weekender, i konfirmationssæsonen og i december. Ring, så finder vi en dato sammen.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Virum – dinner close to Lake Furesø',
+      text: [
+        'Virum borders Lake Furesø and the Mølleå valley, and its residential streets have room for both small and large dinners. Many people celebrate a wedding anniversary with a quiet evening at home, or gather family and friends for a dinner party after a walk along the lake.',
+        'At the stove is our chef, Wiktoria R. – with 13+ years of experience in professional kitchens, including as sous-chef at the Danish Parliament and in Michelin-starred restaurants. She cooks in your kitchen and serves at the table by arrangement, so you can stay seated with your guests. Whether you want dinner for a couple of guests or catering in Virum for a larger party, we put the menu together with you.',
+      ],
+      faq: [
+        { q: 'Can we book a private chef for a dinner for just two?', a: 'Yes. We also cook intimate dinners for two – for a wedding anniversary or another special evening.' },
+        { q: 'Can you serve at the table?', a: 'Yes. Service is arranged in advance, so you can stay seated with your guests all evening.' },
+        { q: 'How far ahead should we book?', a: 'The sooner the better – especially for weekends, the confirmation season and December. Call us and we will find a date together.' },
+      ],
+    },
+  },
+  birkeroed: {
+    da: {
+      heading: 'Privat kok og catering i Birkerød – fra havefest til firmafest',
+      text: [
+        'Birkerød har Birkerød Sø tæt på bymidten og Sjælsø lige nord for byen, og mange af husene har haver med plads til en rigtig sommerfest. Her fejrer både familier og virksomheder – fra den runde fødselsdag i haven til firmaets sommerfest eller julefrokost.',
+        'Vi tilpasser formen til anledningen: buffet, tapas eller en serveret middag i flere retter, lavet på stedet af vores kok. Catering i Birkerød kan også omfatte vin og servering efter aftale, og når I vælger mad ud af huset fra os, rydder vi op, inden vi går. Menu, omfang og pris aftales med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kan vi få buffet i stedet for en serveret middag?', a: 'Ja. Vi laver alt fra buffet og tapas til en serveret middag i flere retter – det afhænger af anledningen og jeres ønsker.' },
+        { q: 'Laver I firmafester og julefrokoster i Birkerød?', a: 'Ja. Vi laver mad til firmafester, receptioner og julefrokoster – på arbejdspladsen eller et sted efter jeres valg.' },
+        { q: 'Kan I lave vegetarisk eller glutenfri mad?', a: 'Ja. Vi tilpasser menuen til vegetarer, allergier og andre kostbehov – fortæl os om dem, når vi planlægger menuen.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef and catering in Birkerød – from garden party to company party',
+      text: [
+        'Birkerød has Lake Birkerød close to the town centre and Lake Sjælsø just north of town, and many homes have gardens with room for a proper summer party. Families and companies alike celebrate here – from the milestone birthday in the garden to the company summer party or Christmas lunch.',
+        'We adapt the format to the occasion: a buffet, tapas or a served dinner of several courses, cooked on site by our chef. Catering in Birkerød can also include wine and service by arrangement, and we clean up before we leave. Menu, scope and price are agreed with you in advance.',
+      ],
+      faq: [
+        { q: 'Can we have a buffet instead of a served dinner?', a: 'Yes. We do everything from buffets and tapas to a served dinner of several courses – it depends on the occasion and your wishes.' },
+        { q: 'Do you cater company parties and Christmas lunches in Birkerød?', a: 'Yes. We cook for company parties, receptions and Christmas lunches – at your workplace or a venue of your choice.' },
+        { q: 'Can you cook vegetarian or gluten-free food?', a: 'Yes. We adapt the menu to vegetarians, allergies and other dietary needs – just let us know when we plan the menu.' },
+      ],
+    },
+  },
+  hoersholm: {
+    da: {
+      heading: 'Privat kok i Hørsholm – julefrokost, jubilæer og middage derhjemme',
+      text: [
+        'Hørsholm har Slotshaven og Folehave Skov som grønne åndehuller tæt på villakvartererne. Byen rummer både familier, der holder fest derhjemme, og virksomheder, der samler medarbejdere og kunder – og i december handler det for mange om julefrokosten.',
+        'Vi laver både familiens julefrokost derhjemme og firmajulefrokosten på kontoret eller et sted efter jeres valg – og resten af året jubilæer, fødselsdage og middagsselskaber. Vores kok, Wiktoria R., laver maden på stedet, og vi rydder op bagefter. Både til catering i Hørsholm og til mad ud af huset til en mindre middag sammensætter vi menuen efter sæsonen, jeres ønsker og eventuelle allergier.',
+      ],
+      faq: [
+        { q: 'Kan I lave familiens julefrokost derhjemme?', a: 'Ja. Vi laver julefrokost både til familien derhjemme og til virksomheder – menu og omfang aftales med jer.' },
+        { q: 'Rydder I op efter festen?', a: 'Ja. Vi rydder op i køkkenet bagefter, så I kan nyde resten af aftenen.' },
+        { q: 'Kan I lave mad til en reception eller et jubilæum på arbejdspladsen?', a: 'Ja. Vi laver mad til receptioner, jubilæer og møder – menu, omfang og pris aftales med jer.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Hørsholm – Christmas lunches, anniversaries and dinners at home',
+      text: [
+        'Hørsholm has the Palace Garden and Folehave Forest as green retreats close to its residential areas. The town is home both to families who like to host at home and to companies that bring staff and clients together – and in December, for many, it is all about the Christmas lunch.',
+        'We cook both the family Christmas lunch at home and the company Christmas lunch at the office or a venue of your choice – and, the rest of the year, anniversaries, birthdays and dinner parties. Our chef, Wiktoria R., cooks on site and we clean up afterwards. Whether it is catering in Hørsholm or food for a smaller dinner, we build the menu around the season, your wishes and any allergies.',
+      ],
+      faq: [
+        { q: 'Can you cook the family Christmas lunch at home?', a: 'Yes. We cook Christmas lunches both for families at home and for companies – menu and scope are agreed with you.' },
+        { q: 'Do you clean up after the party?', a: 'Yes. We clean up the kitchen afterwards, so you can enjoy the rest of the evening.' },
+        { q: 'Can you cater a reception or a work anniversary?', a: 'Yes. We cook for receptions, work anniversaries and meetings – menu, scope and price are agreed with you.' },
+      ],
+    },
+  },
+  alleroed: {
+    da: {
+      heading: 'Privat kok i Allerød – til bryllup, familiefest og firmaets arrangement',
+      text: [
+        'Allerød og Lillerød har Ravnsholt Skov og Tokkekøb Hegn tæt på, og mange af husene har god plads både inde og ude. Det gør det oplagt at holde de større fester derhjemme: brylluppet, den runde fødselsdag eller sommerfesten med hele familien.',
+        'Maden laves af vores kok, Wiktoria R., der har 13+ års erfaring fra professionelle køkkener, herunder Michelin-restauranter og Folketinget, hvor hun var souschef. Hun planlægger menuen sammen med jer, laver maden på stedet og kan stå for vin og servering efter aftale. Fra mad ud af huset til familiefesten til catering i Allerød for virksomheden: omfang og pris aftales altid med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok også til Allerød og Lillerød?', a: 'Ja. Allerød og Lillerød hører til det område nord for København, vi dækker.' },
+        { q: 'Laver I mad til bryllupper?', a: 'Ja. Menu, antal gæster, vin og servering aftaler vi med jer i god tid før dagen.' },
+        { q: 'Hvad koster en privat kok til en større fest?', a: 'Det afhænger af menuen, antallet af gæster, og om I ønsker vin og servering. Vi har ingen faste pakker – prisen aftales altid med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Allerød – for weddings, family parties and company events',
+      text: [
+        'Allerød and Lillerød have Ravnsholt Forest and Tokkekøb Hegn close by, and many homes have plenty of space both indoors and out. That makes it natural to hold the bigger celebrations at home: the wedding, the milestone birthday or the summer party with the whole family.',
+        'The food is cooked by our chef, Wiktoria R., who has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and the Danish Parliament, where she was sous-chef. She plans the menu with you, cooks on site and can handle wine and service by arrangement. From food for the family party to catering in Allerød for your company: scope and price are always agreed with you in advance.',
+      ],
+      faq: [
+        { q: 'Will your chef come out to Allerød and Lillerød?', a: 'Yes. Allerød and Lillerød are part of the area north of Copenhagen that we cover.' },
+        { q: 'Do you cater weddings?', a: 'Yes. We agree the menu, the number of guests, wine and service with you well before the day.' },
+        { q: 'What does a private chef cost for a larger party?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages – the price is always agreed with you in advance.' },
+      ],
+    },
+  },
+  skodsborg: {
+    da: {
+      heading: 'Privat kok i Skodsborg – middage ved kysten',
+      text: [
+        'I Skodsborg ligger villaerne langs Strandvejen med Øresund på den ene side og skoven på den anden, og Kystbanen stopper ved Skodsborg Station, så gæsterne også kan komme med tog. Det er rammen om sommerens middage, jubilæer og fester, hvor udsigten gør halvdelen af arbejdet.',
+        'Vores kok, Wiktoria R., laver en menu i flere retter i jeres køkken – eller en mere uformel buffet, hvis det passer bedre til anledningen – og kan stå for vin og servering efter aftale. Med en privat kok betyder mad ud af huset, at maden bliver lavet i jeres eget køkken og serveret frisk. Til virksomheder tilbyder vi catering i Skodsborg til receptioner, kundemiddage og firmafester.',
+      ],
+      faq: [
+        { q: 'Kan I lave en menu i flere retter?', a: 'Ja. Vores kok laver alt fra en enkel middag til en menu i flere retter – sammensat efter jeres ønsker og sæsonens råvarer.' },
+        { q: 'Laver I mad til receptioner og firmaarrangementer i Skodsborg?', a: 'Ja. Vi laver mad til receptioner, kundemiddage og firmafester – hos jer eller et sted efter jeres valg.' },
+        { q: 'Hvad koster en privat kok i Skodsborg?', a: 'Prisen afhænger af menu, antal gæster, og om I ønsker vin og servering. Der er ingen faste pakker – vi aftaler prisen med jer, før vi går i gang.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Skodsborg – dinners by the coast',
+      text: [
+        'In Skodsborg the villas line Strandvejen with the Øresund on one side and the forest on the other, and the Coast Line stops at Skodsborg Station, so guests can also arrive by train. It is the setting for summer dinners, anniversaries and parties where the view does half the work.',
+        'Our chef, Wiktoria R., cooks a menu of several courses in your kitchen – or a more relaxed buffet if that suits the occasion better – and can handle wine and service by arrangement. With a private chef, the food is cooked in your own kitchen and served fresh. For companies we offer catering in Skodsborg for receptions, client dinners and company parties.',
+      ],
+      faq: [
+        { q: 'Can you cook a menu of several courses?', a: 'Yes. Our chef cooks everything from a simple dinner to a menu of several courses – built around your wishes and seasonal produce.' },
+        { q: 'Do you cater receptions and company events in Skodsborg?', a: 'Yes. We cook for receptions, client dinners and company parties – at your place or a venue of your choice.' },
+        { q: 'What does a private chef cost in Skodsborg?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. There are no fixed packages – we agree the price with you before we start.' },
+      ],
+    },
+  },
+  // Dec 2026: Vangede ("catering vangede" ~33 impressions/month) and Dyssegård (~6) — new town pages.
+  vangede: {
+    da: {
+      heading: 'Privat kok og catering i Vangede – til familiefesten og middagen derhjemme',
+      text: [
+        'Vangede er en gammel landsby, der i dag er en bydel med parcelhuse og etageboliger i den vestlige del af Gentofte Kommune. Vangede Bygade er bydelens handelsgade, og fra Vangede Station kører S-toget ind mod byen, så gæsterne nemt kan komme uden bil. Her holder mange den runde fødselsdag, konfirmationen eller sommerfesten derhjemme – i stuen eller i haven.',
+        'Søger I catering i Vangede, kommer vores kok, Wiktoria R., hjem til jer og laver maden på stedet – fra en buffet til den store familiefest til en middag i flere retter. Hun har 13+ års erfaring fra professionelle køkkener, bl.a. i Michelin-restauranter og som souschef i Folketinget. Mad ud af huset fra WiCare betyder, at maden bliver lavet frisk i jeres eget køkken, og at vi rydder op bagefter. Menu, omfang og pris aftales med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok også til Vangede?', a: 'Ja. Vangede hører til vores faste område i Gentofte Kommune. Kokken laver maden hjemme hos jer og rydder op, inden vi går.' },
+        { q: 'Kan I lave mad til en konfirmation eller en rund fødselsdag i Vangede?', a: 'Ja. Vi tilpasser menu og omfang til anledningen og antallet af gæster – hjemme hos jer eller i et lokale efter jeres valg.' },
+        { q: 'Hvad koster catering i Vangede?', a: 'Det afhænger af menuen, antallet af gæster, og om I ønsker vin og servering. Vi har ingen faste pakker – prisen aftales altid med jer, før vi går i gang.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef and catering in Vangede – for family parties and dinners at home',
+      text: [
+        'Vangede is an old village that is now a neighbourhood of houses and apartment buildings in the western part of Gentofte Municipality. Vangede Bygade is its high street, and the S-train runs from Vangede Station into the city, so guests can easily come without a car. Many people here hold the milestone birthday, the confirmation or the summer party at home – in the living room or out in the garden.',
+        'If you are looking for catering in Vangede, our chef, Wiktoria R., comes to your home and cooks on site – from a buffet for a big family party to a dinner of several courses. She has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. With WiCare, the food is cooked fresh in your own kitchen, and we clear up afterwards. Menu, scope and price are agreed with you in advance.',
+      ],
+      faq: [
+        { q: 'Will your chef come to Vangede?', a: 'Yes. Vangede is part of our regular area in Gentofte Municipality. The chef cooks at your home and clears up before we leave.' },
+        { q: 'Can you cook for a confirmation or a milestone birthday in Vangede?', a: 'Yes. We adapt the menu and scope to the occasion and the number of guests – at your home or at a venue of your choice.' },
+        { q: 'What does catering cost in Vangede?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages – the price is always agreed with you before we start.' },
+      ],
+    },
+  },
+  dyssegaard: {
+    da: {
+      heading: 'Privat kok i Dyssegård – middagen derhjemme i villakvarteret',
+      text: [
+        'Dyssegård er et roligt kvarter præget af parcelhuse, vest for Lyngbyvej og med sin egen S-togsstation. Kvarteret har navn efter gården Dyssegården, der lå, hvor den hvide Dyssegårdskirke i dag står på sognets højeste punkt. Mange af husene har haver med plads til en sommerfest – og stuer, hvor man hellere holder middagen hjemme end på restaurant.',
+        'Vores kok, Wiktoria R., har 13+ års erfaring fra professionelle køkkener, bl.a. som souschef i Folketinget og i Michelin-restauranter. Hun planlægger menuen sammen med jer, køber ind og laver maden i jeres køkken – fra middagen for to til fødselsdagen med familie og venner. Når I bestiller mad ud af huset hos os, bliver alt serveret frisk, og vi rydder op bagefter. Til større selskaber tilbyder vi også catering i Dyssegård; omfang og pris aftales med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kommer kokken også til Dyssegård (2870)?', a: 'Ja. Dyssegård ligger i Gentofte Kommune og hører til vores faste område. Kokken laver maden hjemme hos jer.' },
+        { q: 'Kan I servere maden ude i haven?', a: 'Ja. Til havefesten kan vi servere udendørs – fra buffet og tapas til en siddende middag. Detaljerne aftaler vi med jer på forhånd.' },
+        { q: 'Kan menuen tilpasses allergier og kostbehov?', a: 'Ja. Fortæl os om allergier, vegetarer og andre kostbehov, når vi planlægger menuen, så tager kokken højde for dem.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Dyssegård – dinner at home in a quiet residential quarter',
+      text: [
+        'Dyssegård is a quiet neighbourhood of detached houses west of Lyngbyvej, with its own S-train station. It takes its name from the Dyssegården farm, which stood where the white Dyssegård Church now sits on the highest point of the parish. Many of the houses have gardens with room for a summer party – and living rooms where people would rather host dinner at home than go to a restaurant.',
+        'Our chef, Wiktoria R., has 13+ years of experience in professional kitchens, including as sous-chef at the Danish Parliament and in Michelin-starred restaurants. She plans the menu with you, does the shopping and cooks in your kitchen – from a dinner for two to a birthday with family and friends. When you order from us, everything is served fresh and we clean up afterwards. For larger parties we also offer catering in Dyssegård; scope and price are agreed with you in advance.',
+      ],
+      faq: [
+        { q: 'Will the chef come to Dyssegård (2870)?', a: 'Yes. Dyssegård is in Gentofte Municipality and part of our regular area. The chef cooks at your home.' },
+        { q: 'Can you serve the food out in the garden?', a: 'Yes. For a garden party we can serve outdoors – from buffets and tapas to a seated dinner. We agree the details with you in advance.' },
+        { q: 'Can the menu be adapted to allergies and dietary needs?', a: 'Yes. Tell us about allergies, vegetarians and other dietary needs when we plan the menu, and the chef will take them into account.' },
       ],
     },
   },

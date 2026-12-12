@@ -1,4 +1,5 @@
-// Copy for the catering landing pages: /julefrokost/, /firmacatering/ (Sept 2026), /selskaber/ and /konfirmation/ (Nov 2026).
+// Copy for the catering landing pages: /julefrokost/, /firmacatering/ (Sept 2026), /selskaber/ and /konfirmation/ (Nov 2026),
+// /frokostordning/ (Dec 2026).
 // Claims policy (see CLAUDE.md): chef Wiktoria R., 13+ years incl. Michelin-starred restaurants and the
 // Danish Parliament; wine pairing, setup/service/cleanup and event planning are confirmed; NO fixed prices,
 // NO capacity or lead-time promises — everything is agreed with the customer.
@@ -22,7 +23,7 @@ export interface LandingCopy {
   ctaDesc: string;
 }
 
-export type LandingKey = 'julefrokost' | 'firmacatering' | 'selskaber' | 'konfirmation';
+export type LandingKey = 'julefrokost' | 'firmacatering' | 'selskaber' | 'konfirmation' | 'frokostordning';
 
 export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> = {
   julefrokost: {
@@ -122,6 +123,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       ],
       moreHeading: 'Mere til jeres virksomhed',
       more: [
+        { href: '/frokostordning/', title: 'Frokostordning', desc: 'Fast frokost til kontoret – ordningen aftales med jer.' },
         { href: '/julefrokost/', title: 'Julefrokost 2026', desc: 'Firmajulefrokost med privat kok – book i god tid.' },
         { href: '/erhvervsrengoering/', title: 'Erhvervsrengøring', desc: 'Hold kontoret skarpt med et fast team.' },
       ],
@@ -159,6 +161,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       ],
       moreHeading: 'More for your business',
       more: [
+        { href: '/frokostordning/', title: 'Office lunch scheme', desc: 'Regular lunch for the office – the arrangement is agreed with you.' },
         { href: '/julefrokost/', title: 'Christmas lunch 2026', desc: 'A company Christmas lunch with a private chef – book early.' },
         { href: '/erhvervsrengoering/', title: 'Commercial cleaning', desc: 'Keep the office immaculate with a dedicated team.' },
       ],
@@ -330,6 +333,87 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       ],
       ctaTitle: 'Planning a confirmation?',
       ctaDesc: 'Call us and we will find a solution for your day and put together a menu for the confirmand and your guests.',
+    },
+  },
+  // Frokostordning (Dec 2026): office lunch scheme for companies, owner-confirmed. Terms (frequency, days,
+  // number of people, format) are agreed per company. NO prices, NO delivery times, NO fixed days,
+  // NO minimum orders, NO trial-lunch promise.
+  frokostordning: {
+    da: {
+      badge: 'Frokostordning',
+      h1: 'Frokostordning til virksomheder nord for København',
+      intro:
+        'Frokost til kontoret, lavet af vores køkkenhold under ledelse af vores kok, Wiktoria R., med 13+ års erfaring fra professionelle køkkener, bl.a. Michelin-restauranter og som souschef i Folketinget. Sæsonens danske råvarer og en menu, der varierer – på vilkår, vi aftaler med jeres virksomhed.',
+      ctaSecondary: 'Ring og fortæl om jeres virksomhed',
+      cardsHeading: 'Frokost til hverdagen på kontoret',
+      cards: [
+        { title: 'Sæsonens danske råvarer', desc: 'Frokost lavet på danske råvarer fra sæsonen – og en menu, der varierer.' },
+        { title: 'Allergier og kostbehov', desc: 'Vi tager hensyn til allergier, vegetarer og andre kostbehov i jeres team.' },
+        { title: 'En ordning efter jeres behov', desc: 'Hvor ofte, hvilke dage, hvor mange og i hvilken form – fx buffet eller serveret – aftaler vi med hver virksomhed.' },
+        { title: 'Møder og arrangementer', desc: 'Kombinér firmafrokosten med catering til møder, receptioner og firmaarrangementer.' },
+      ],
+      howHeading: 'Sådan kommer I i gang',
+      how: [
+        { title: 'Ring eller skriv til os', desc: 'Fortæl om jeres virksomhed, hvor mange I er, og hvad I ønsker.' },
+        { title: 'Vi aftaler ordningen', desc: 'Omfang, dage, form og vilkår aftaler vi med jer. Ingen faste pakker.' },
+        { title: 'Frokosten serveres', desc: 'Vores køkkenhold laver frokosten med sæsonens råvarer, og den serveres som aftalt.' },
+      ],
+      moreHeading: 'Mere til jeres virksomhed',
+      more: [
+        { href: '/firmacatering/', title: 'Firmacatering', desc: 'Møder, receptioner og firmaarrangementer.' },
+        { href: '/julefrokost/', title: 'Firmajulefrokost', desc: 'Julefrokost for hele virksomheden med privat kok.' },
+        { href: '/privat-kok/', title: 'Privat middag', desc: 'En privat kok til middagen derhjemme.' },
+      ],
+      areasHeading: 'Frokostordning i dit område',
+      faqHeading: 'Spørgsmål om frokostordning',
+      faq: [
+        { q: 'Hvor mange medarbejdere kan I lave frokost til?', a: 'Det aftaler vi med hver virksomhed. Fortæl os, hvor mange I er, så finder vi en løsning, der passer jer.' },
+        { q: 'Hvilke dage og hvor ofte kan vi få frokost?', a: 'Dage og hyppighed aftaler vi med jer. Kontakt os, så taler vi om jeres ønsker.' },
+        { q: 'Kan I tage hensyn til allergier og kostbehov?', a: 'Ja. Vi tager hensyn til allergier, vegetarer og andre kostbehov – fortæl os om dem, når vi aftaler ordningen.' },
+        { q: 'Kan vi prøve jeres frokost først?', a: 'Kontakt os, så taler vi om jeres ønsker og aftaler, hvordan vi kommer i gang.' },
+        { q: 'Hvad koster en frokostordning?', a: 'Prisen afhænger af antal personer, dage og menu. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+      ctaTitle: 'Skal jeres virksomhed have frokostordning?',
+      ctaDesc:
+        'Vi laver frokost til virksomheder nord for København, bl.a. i Jægersborg, Klampenborg, Nærum, Virum, Holte, Hørsholm og Allerød. Ring eller skriv, så aftaler vi en ordning, der passer jer.',
+    },
+    en: {
+      badge: 'Office lunch',
+      h1: 'Office lunch scheme for companies north of Copenhagen',
+      intro:
+        'Lunch for the office, made by our kitchen team led by our chef, Wiktoria R., with 13+ years in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. Seasonal Danish produce and a menu that varies – on terms agreed with your company.',
+      ctaSecondary: 'Call and tell us about your company',
+      cardsHeading: 'Everyday lunch at the office',
+      cards: [
+        { title: 'Seasonal Danish produce', desc: 'Lunch made with seasonal Danish produce – and a menu that varies.' },
+        { title: 'Allergies and dietary needs', desc: 'We take allergies, vegetarians and other dietary needs in your team into account.' },
+        { title: 'A scheme that fits you', desc: 'How often, which days, how many people and in what format – e.g. buffet or served – is agreed with each company.' },
+        { title: 'Meetings and events', desc: 'Combine the office lunch with catering for meetings, receptions and company events.' },
+      ],
+      howHeading: 'How to get started',
+      how: [
+        { title: 'Call or write to us', desc: 'Tell us about your company, how many you are and what you would like.' },
+        { title: 'We agree the scheme', desc: 'Scope, days, format and terms are agreed with you. No fixed packages.' },
+        { title: 'Lunch is served', desc: 'Our kitchen team cooks the lunch with seasonal produce, and it is served as agreed.' },
+      ],
+      moreHeading: 'More for your business',
+      more: [
+        { href: '/firmacatering/', title: 'Corporate catering', desc: 'Meetings, receptions and company events.' },
+        { href: '/julefrokost/', title: 'Company Christmas lunch', desc: 'A Christmas lunch for the whole company with a private chef.' },
+        { href: '/privat-kok/', title: 'Private dinner', desc: 'A private chef for dinner at home.' },
+      ],
+      areasHeading: 'Office lunch in your area',
+      faqHeading: 'Office lunch questions',
+      faq: [
+        { q: 'How many employees can you cook lunch for?', a: 'We agree that with each company. Tell us how many you are and we will find a solution that suits you.' },
+        { q: 'Which days and how often can we have lunch?', a: 'Days and frequency are agreed with you. Contact us and we will talk about what you would like.' },
+        { q: 'Can you cater for allergies and dietary needs?', a: 'Yes. We take allergies, vegetarians and other dietary needs into account – tell us about them when we agree the scheme.' },
+        { q: 'Can we try your lunch first?', a: 'Contact us, we will talk about what you would like and agree how to get started.' },
+        { q: 'What does an office lunch scheme cost?', a: 'The price depends on the number of people, the days and the menu. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+      ctaTitle: 'Does your company need an office lunch scheme?',
+      ctaDesc:
+        'We make lunch for companies north of Copenhagen, including Jægersborg, Klampenborg, Nærum, Virum, Holte, Hørsholm and Allerød. Call or write and we will agree a scheme that suits you.',
     },
   },
 };
