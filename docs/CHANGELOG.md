@@ -3,6 +3,7 @@
 Most recent first. Detailed technical history: `git log` on GitHub (`WiCareAps/wicare`).
 
 ## December 2026
+- **12 Dec** – Backup of the live site (branch `backup/live-2026-12-12` + zips). Research (luxury chef/catering sites, Awwwards 3D patterns, conversion audit) and a **3D scrollytelling homepage demo** on branch `demo` – preview https://demo-wicare.rutkowska-wiktoria.workers.dev/demo/ (not live). See docs/REDESIGN-DEMO.md.
 - **11 Dec** – SEO audit (PageSpeed mobile 99/96/96/100 – technically fine; rankings are held back by missing Google Business Profile, reviews and directory listings). Fixed/added: town page titles now "Catering <town> – privat kok & mad ud af huset"; **2 new towns Vangede and Dyssegård** (22 in total); deeper local text + FAQ on 10 more towns; **/privat-kok/** got a proper H1, "Sådan foregår det" and an FAQ; new page **/frokostordning/**; new guide **"Hvad koster en privat kok?"** (no prices, factors only); shorter meta descriptions; brand names in the business data ("WiCare", "Wi Care"); contrast fixes; removed the ipapi.co country lookup (errors + privacy); Cloudflare Email Obfuscation switched off (it broke a script and hid the email from search engines and AI). Found: the CVR register lists WiCare as a **cleaning** company in **Karlslunde** – see TODO.
 
 ## November 2026
