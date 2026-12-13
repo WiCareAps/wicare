@@ -5,7 +5,7 @@
 
 export const story = {
   hero: {
-    eyebrow: 'VIP · Privat kok & catering nord for København',
+    eyebrow: 'VIP · Privat kok & catering i København og omegn',
     h1a: 'Privat kok',
     h1b: '& catering',
     sub: 'Fine dining hjemme hos jer – ved vores kok, Wiktoria R. 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.',
@@ -57,7 +57,7 @@ export const story = {
     h: 'Klar til *aftenen*?',
     p: 'Ring og fortæl os om anledningen – eller send dato og antal gæster på WhatsApp.',
     chips: ['13+ års erfaring', 'Souschef i Folketinget', 'Michelin-restauranter'],
-    areas: 'Gentofte · Lyngby-Taarbæk · Rudersdal · Hørsholm · Allerød',
+    areas: 'København · Frederiksberg · Gentofte · Lyngby · Rudersdal · Hørsholm · Nordkysten',
   },
   proof: [
     { t: 'Prisen aftales først', d: 'Ingen faste pakker – I kender prisen, før vi går i gang.' },

@@ -54,7 +54,7 @@ function DemoNav() {
   ];
   const bar = dark
     ? scrolled
-      ? 'bg-[#0b1526]/70 backdrop-blur-md border-b border-white/10'
+      ? 'bg-[#0e0a08]/70 backdrop-blur-md border-b border-white/10'
       : 'bg-transparent'
     : 'bg-white/95 backdrop-blur-md shadow-sm';
   const fg = dark ? 'text-white/90 hover:text-white' : 'text-primary hover:text-accent-dark';
@@ -87,7 +87,7 @@ function DemoNav() {
               {l.label}
             </Link>
           ))}
-          <a href="tel:+4552721102" className="flex items-center justify-center gap-2 w-full bg-accent text-primary font-semibold px-6 py-3 rounded-full mt-3">
+          <a href="tel:+4552721102" className="flex items-center justify-center gap-2 w-full bg-[#e6c590] text-[#1a120b] font-semibold px-6 py-3 rounded-full mt-3">
             <Phone size={18} aria-hidden="true" /> Ring +45 52 72 11 02
           </a>
         </div>
@@ -105,9 +105,9 @@ function StickyCallBar() {
     return () => window.removeEventListener('scroll', f);
   }, []);
   return (
-    <div className={`demo-callbar ${on ? 'on' : ''} md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b1526]/92 backdrop-blur-md border-t border-white/10`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <div className={`demo-callbar ${on ? 'on' : ''} md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0e0a08]/92 backdrop-blur-md border-t border-white/10`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <div className="grid grid-cols-2 gap-2 p-2.5">
-        <a href="tel:+4552721102" data-loc="callbar" className="flex items-center justify-center gap-2 rounded-full bg-accent text-primary font-semibold py-3">
+        <a href="tel:+4552721102" data-loc="callbar" className="flex items-center justify-center gap-2 rounded-full bg-[#e6c590] text-[#1a120b] font-semibold py-3">
           <Phone size={18} aria-hidden="true" /> Ring
         </a>
         <a href={waEnquiry('da')} target="_blank" rel="noopener noreferrer" data-loc="callbar" className="flex items-center justify-center gap-2 rounded-full border border-white/25 text-white font-medium py-3">
