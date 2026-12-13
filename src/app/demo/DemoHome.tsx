@@ -4,19 +4,16 @@
 // floating button stack, and a navbar that stays dark over the story.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Phone, Menu, X, BadgeCheck, Leaf, Wine, ShieldCheck } from 'lucide-react';
+import { Phone, Menu, X } from 'lucide-react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '@/components/Footer';
-import Services from '@/components/sections/Services';
-import ChefIntro from '@/components/ChefIntro';
 import AreasMap from '@/components/sections/AreasMap';
-import Booking from '@/components/sections/Booking';
+import { ProofBand, DiningEditorial, ChefEditorial, MomentsStrip, FinalCall, OtherServicesLine } from './Sections';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { waEnquiry } from '@/lib/whatsapp';
 import Story from './Story';
-import { story } from './copy';
 import './demo.css';
 
 function useSmoothScroll() {
@@ -39,19 +36,16 @@ function useSmoothScroll() {
 
 function DemoNav() {
   const [scrolled, setScrolled] = useState(false);
-  const [overStory, setOverStory] = useState(true);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 40);
-      const s = document.getElementById('booking');
-      setOverStory(!!s && s.getBoundingClientRect().bottom > 72);
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  const dark = overStory;
+  const dark = true; // the whole demo page is dark
   const links = [
     { label: 'Privat kok', href: '/privat-kok/' },
     { label: 'Firmacatering', href: '/firmacatering/' },
@@ -102,43 +96,6 @@ function DemoNav() {
   );
 }
 
-function ProofStrip() {
-  const icons = [BadgeCheck, Leaf, Wine, ShieldCheck];
-  return (
-    <section className="bg-white border-b border-primary/10" aria-label="Det kan I regne med">
-      <ul className="max-w-7xl mx-auto px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {story.proof.map((p, i) => {
-          const Icon = icons[i];
-          return (
-            <li key={p.t} className="flex items-start gap-3">
-              <span className="w-10 h-10 rounded-full bg-light flex items-center justify-center flex-shrink-0">
-                <Icon size={20} className="text-accent-dark" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-semibold text-primary">{p.t}</span>
-                <span className="block text-sm text-gray-600 leading-relaxed">{p.d}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
-function OtherServicesLine() {
-  return (
-    <section className="bg-white py-8 border-t border-primary/10">
-      <p className="max-w-7xl mx-auto px-6 lg:px-8 text-sm text-gray-600 text-center">
-        Vi tilbyder også{' '}
-        <Link href="/services/the-home/" className="text-accent-dark underline underline-offset-2">rengøring til hjem &amp; erhverv</Link>,{' '}
-        <Link href="/erhvervsrengoering/" className="text-accent-dark underline underline-offset-2">erhvervsrengøring</Link> og{' '}
-        <Link href="/services/the-estate/" className="text-accent-dark underline underline-offset-2">have &amp; byggeri</Link>.
-      </p>
-    </section>
-  );
-}
-
 function StickyCallBar() {
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -168,11 +125,12 @@ export default function DemoHome() {
       <DemoNav />
       <main>
         <Story />
-        <ProofStrip />
-        <Services />
-        <ChefIntro />
+        <ProofBand />
+        <DiningEditorial />
+        <ChefEditorial />
+        <MomentsStrip />
+        <FinalCall />
         <AreasMap />
-        <Booking />
         <OtherServicesLine />
       </main>
       <Footer />

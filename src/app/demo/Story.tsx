@@ -11,6 +11,19 @@ import { story } from './copy';
 
 const Scene = dynamic(() => import('./scene/Scene'), { ssr: false });
 
+// Headline letters rise one by one (CSS only, starts on first paint – no JS needed).
+function Chars({ text, start = 0 }: { text: string; start?: number }) {
+  return (
+    <>
+      {Array.from(text).map((c, i) => (
+        <span key={i} className="ch" style={{ ['--i' as string]: start + i } as React.CSSProperties}>
+          {c === ' ' ? '\u00A0' : c}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function Accent({ text }: { text: string }) {
   return (
     <>
@@ -122,6 +135,12 @@ export default function Story() {
           </div>
         )}
         <div className="stage-glow" />
+        <div className="stage-frame">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
         <div className="stage-vignette" />
         <div className="stage-grain" />
       </div>
@@ -131,9 +150,9 @@ export default function Story() {
           <div className="story-col">
             <div className="hero-text">
             <p className="story-eyebrow hero-in">{s.hero.eyebrow}</p>
-            <h1 className="story-h1">
-              <span className="mask"><span className="hero-line">{s.hero.h1a}</span></span>
-              <span className="mask"><em className="hero-line d1">{s.hero.h1b}</em></span>
+            <h1 className="story-h1" aria-label={`${s.hero.h1a} ${s.hero.h1b}`}>
+              <span className="mask" aria-hidden="true"><Chars text={s.hero.h1a} /></span>
+              <span className="mask" aria-hidden="true"><em><Chars text={s.hero.h1b} start={s.hero.h1a.length} /></em></span>
             </h1>
             <p className="story-sub hero-in d2">{s.hero.sub}</p>
             <div className="story-ctas hero-in d3">

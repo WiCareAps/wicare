@@ -31,7 +31,7 @@ html.lenis body { height: auto; }
     linear-gradient(90deg, rgba(8, 15, 28, 0.55) 0%, rgba(8, 15, 28, 0) 45%);
 }
 .stage-grain {
-  position: absolute; inset: -50%; pointer-events: none; opacity: 0.07;
+  position: absolute; inset: -50%; pointer-events: none; opacity: 0.055;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: demo-grain 1.4s steps(6) infinite;
 }
@@ -108,6 +108,14 @@ html.lenis body { height: auto; }
 }
 
 /* ---- motion: hero plays on load (no JS needed), chapters reveal once on enter ---- */
+.story-h1 .ch { display: inline-block; animation: demo-line 1.15s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: calc(0.15s + var(--i) * 0.034s); }
+.stage-frame { position: absolute; inset: 88px 22px 22px; border: 1px solid rgba(140, 192, 224, 0.1); pointer-events: none; }
+.stage-frame i { position: absolute; width: 16px; height: 16px; border: 0 solid rgba(140, 192, 224, 0.55); }
+.stage-frame i:nth-child(1) { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+.stage-frame i:nth-child(2) { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+.stage-frame i:nth-child(3) { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+.stage-frame i:nth-child(4) { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+@media (max-width: 767px) { .stage-frame { inset: 80px 10px 10px; } }
 .hero-line { display: inline-block; animation: demo-line 1.25s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .hero-line.d1 { animation-delay: 0.12s; }
 .hero-in { animation: demo-fade 1s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: 0.35s; }
@@ -156,7 +164,7 @@ html.lenis body { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv, .hero-in, .hero-line { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .rv, .hero-in, .hero-line, .story-h1 .ch { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
   .stage-grain, .scroll-cue svg { animation: none; }
 }
 
