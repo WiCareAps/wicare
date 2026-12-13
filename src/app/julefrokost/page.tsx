@@ -2,9 +2,9 @@ import LandingPage from '@/components/LandingPage';
 import { hreflang } from '@/lib/i18n/routes';
 import { landingSchemas } from '@/lib/landingMeta';
 
-const title = 'Julefrokost med privat kok & catering nord for København | WiCare';
+const title = 'Julefrokost med privat kok i København og omegn | WiCare';
 const description =
-  'Firmajulefrokost eller julefrokost derhjemme nord for København. Vores kok laver maden hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
+  'Firmajulefrokost eller julefrokost derhjemme i København og omegn. Vores kok laver maden hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,
@@ -18,7 +18,7 @@ export const metadata = {
     'julefrokost Kongens Lyngby',
     'julefrokost Holte',
     'julefrokost Hørsholm',
-    'julefrokost nord for København',
+    'julefrokost København og omegn',
     'WiCare ApS',
   ],
   alternates: { canonical: '/julefrokost/', languages: hreflang('/julefrokost/') },
