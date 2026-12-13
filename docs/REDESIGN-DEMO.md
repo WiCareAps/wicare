@@ -1,5 +1,7 @@
 # Redesign demo – "Aftenen bliver til" (Dec 2026)
 
+> **Status 13 Dec 2026: approved and LIVE as the homepage** (/ and /en/). Code now lives in `src/components/home/`. Previous site backed up on branch `backup/live-2026-12-13` (+ zips). The sections below describe how it was built.
+
 **Preview (not live, noindex):** https://demo-wicare.rutkowska-wiktoria.workers.dev/demo/
 **Code:** branch `demo` (= `dev` + 3 commits) – `src/app/demo/` + package.json/package-lock.json.
 **Backup of the live site before any redesign:** branch `backup/live-2026-12-12` (= main `576b0d3`) and two zips in `~/Documents/Claude/WiCare/backups/` (source + ready-to-host static site).

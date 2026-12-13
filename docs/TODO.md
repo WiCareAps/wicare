@@ -17,13 +17,15 @@ Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
 
 ## Seasonal / dated reminders
 - [ ] **January 2027**: replace the "Julefrokost" link in the header menu with "Fester & selskaber" (`src/components/Navbar.tsx`, label `t.nav.parties`). The seasonal banner hides itself automatically outside Sept–Dec.
-- [ ] **Before Sept 2027**: change "2026" → "2027" in `src/lib/landings.ts` (julefrokost) and `src/components/sections/SeasonalBanner.tsx`.
+- [ ] **Before Sept 2027**: change "2026" → "2027" in `src/lib/landings.ts` (julefrokost) and `src/components/sections/SeasonalBanner.tsx` (that text is also the Christmas-lunch pill in the new homepage hero).
 - [ ] **After May 2027**: change "Konfirmation 2027" → "2028" in `src/lib/landings.ts` (konfirmation badge + the link on /selskaber/), and in January share /konfirmation/ (families book Jan–Feb for April–May).
 - [ ] **~Mid-February 2027**: the GitHub access key on the Mac expires (90 days). Make a new fine-grained token and run `git remote set-url …` again (see PUBLISHING.md).
 - [ ] Every 1st of the month: automatic Claude audits run (site audit 08:00, email-forwarding check 08:30) – read the report in `~/Documents/Claude/WiCare/`.
 
 ## Watch (Search Console / Bing, every 2–4 weeks)
 - [x] ~~Is **/privat-kok/** indexed by Google yet?~~ Yes – indexed by 22 Nov 2026 (the old `/services/the-table/` never was).
+- [ ] **New homepage (live 13 Dec 2026)**: try it on a real iPhone (Safari) and an Android phone – scroll the whole story, tap Call/WhatsApp, switch EN/DK. Tell Claude anything that feels slow or odd.
+- [ ] **New homepage**: are the gallery photos from WiCare's own events? If yes, the captions can say so ("Fra vores arrangementer") – today they are neutral.
 - [ ] Do the "catering <town>" searches climb from page 2 (positions 11–25) to page 1?
 - [ ] "erhvervsrengøring <town>" impressions will drop (titles now lead with catering) – expected; decide if that's OK.
 - [ ] GA4 key event **generate_lead** (phone/WhatsApp/email clicks) – are real leads coming in? Ignore test leads with method = `test`.
