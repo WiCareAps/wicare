@@ -82,7 +82,7 @@ export type SceneProps = { sectionRef: RefObject<HTMLElement | null>; mobile: bo
 type SettingProps = SceneProps & { focus: THREE.Vector3 };
 
 export default function Scene(props: SceneProps) {
-  const [dpr, setDpr] = useState(props.mobile ? 1.25 : 1.5);
+  const [dpr, setDpr] = useState(1.25); // ≈ Retina 2× capped: the post-processing chain is fill-rate bound
   const [hq, setHq] = useState(!props.mobile);
   const [running, setRunning] = useState(true);
   const focus = useMemo(() => new THREE.Vector3(0.05, 0.22, -0.08), []);
@@ -106,11 +106,12 @@ export default function Scene(props: SceneProps) {
       }}
     >
       <PerformanceMonitor
+        bounds={() => [48, 60]}
         onDecline={() => {
           setDpr(1);
           setHq(false);
         }}
-        onIncline={() => setDpr(props.mobile ? 1.5 : 1.6)}
+        onIncline={() => setDpr(1.4)}
       />
       {!props.mobile && <SoftShadows size={26} samples={10} focus={0.3} />}
       <Setting {...props} focus={focus} />
@@ -859,8 +860,8 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
             distance={1.8}
             decay={2}
             castShadow={!mobile && qa('cs') !== '0'}
-            shadow-mapSize={[1024, 1024]}
-            shadow-radius={4}
+            shadow-mapSize={[512, 512]}
+            shadow-radius={3}
             shadow-bias={-0.004}
             shadow-normalBias={0.005}
             shadow-camera-near={0.01}
