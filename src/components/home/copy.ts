@@ -2,7 +2,8 @@
 // "Claims policy"): chef Wiktoria R., 13+ years incl. Michelin-starred restaurants and sous-chef at Folketinget;
 // menu, scope and price agreed with the client, no fixed packages; quality Danish suppliers and seasonal produce;
 // table setting, service and wine pairing by arrangement; we clean up afterwards; background-checked team;
-// evenings and weekends by arrangement. No prices, no response-time promises, no opening hours, no reviews.
+// evenings and weekends by arrangement; the gallery/chef photos are from WiCare's own events (owner-confirmed
+// 13 Dec 2026). No prices, no response-time promises, no opening hours, no reviews.
 // Danish addresses the guests as "jer" (the household / the company). *word* = italic accent.
 // The additional services (cleaning, garden) and the areas map reuse src/lib/i18n/translations.ts + areas.ts.
 
@@ -102,13 +103,13 @@ const da = {
       { big: 'Michelin', small: 'erfaring fra stjernekøkkener' },
     ],
     link: 'Sådan foregår en aften med privat kok',
-    caption: 'Kokke i aktion ved et arrangement',
-    alt: 'Kokke i forklæder gør maden klar på en terrasse ved et arrangement',
+    caption: 'Fra et af vores arrangementer',
+    alt: 'Kokke i forklæder gør maden klar på en terrasse ved et af WiCares arrangementer',
   },
   moments: {
     eyebrow: 'Galleri',
-    h: 'Fra køkken *til bord*',
-    aside: 'Stemninger fra private middage og selskaber.',
+    h: 'Fra vores *arrangementer*',
+    aside: 'Billeder fra WiCares egne arrangementer.',
     pause: 'Pause',
     play: 'Afspil',
     sr: ' billedstriben',
@@ -116,7 +117,7 @@ const da = {
       { cap: 'Bordet er dækket', alt: 'Langt festbord med levende lys, blomster og vinglas' },
       { cap: 'Anretning på terrassen', alt: 'Kokke anretter mad på lange træborde udendørs' },
       { cap: 'Rejer, citron og dild', alt: 'Rejer med citronbåde, dild og purløg' },
-      { cap: 'Kokke i aktion', alt: 'Kokke i forklæder forbereder maden ved et arrangement' },
+      { cap: 'Køkkenholdet i aktion', alt: 'Kokke i forklæder forbereder maden ved et af WiCares arrangementer' },
     ],
   },
   final: {
@@ -232,13 +233,13 @@ const en: typeof da = {
       { big: 'Michelin', small: 'starred-kitchen experience' },
     ],
     link: 'How an evening with a private chef works',
-    caption: 'Chefs at work at an event',
-    alt: 'Chefs in aprons preparing food on a terrace at an event',
+    caption: 'From one of our events',
+    alt: 'Chefs in aprons preparing food on a terrace at one of WiCare’s events',
   },
   moments: {
     eyebrow: 'Gallery',
-    h: 'From kitchen *to table*',
-    aside: 'Moments from private dinners and parties.',
+    h: 'From our *events*',
+    aside: 'Photos from WiCare’s own events.',
     pause: 'Pause',
     play: 'Play',
     sr: ' the photo strip',
@@ -246,7 +247,7 @@ const en: typeof da = {
       { cap: 'The table is set', alt: 'Long banquet table with candles, flowers and wine glasses' },
       { cap: 'Plating on the terrace', alt: 'Chefs plating food on long wooden tables outdoors' },
       { cap: 'Prawns, lemon and dill', alt: 'Prawns with lemon wedges, dill and chives' },
-      { cap: 'Chefs at work', alt: 'Chefs in aprons preparing food at an event' },
+      { cap: 'The kitchen team at work', alt: 'Chefs in aprons preparing food at one of WiCare’s events' },
     ],
   },
   final: {
