@@ -5,14 +5,16 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, PerformanceMonitor, RoundedBox } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, PerformanceMonitor, RoundedBox } from '@react-three/drei';
+import { EffectComposer, Bloom, DepthOfField, Vignette, ToneMapping } from '@react-three/postprocessing';
+import { ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   latheGeo, chargerProfile, plateProfile, rimRing, wineGlassProfile, wineInner, innerRadiusAt, tumblerProfile,
   candleHolderProfile, clocheProfile, forkGeometry, knifeGeometry, spoonGeometry, leafGeometry, guideGeometries,
 } from './geometry';
-import { glowTexture, flameTexture, steamTexture, menuTexture, searTexture } from './textures';
+import { glowTexture, flameTexture, steamTexture, menuTexture, searTexture, poolTexture, bokehTexture } from './textures';
 
 type V3 = [number, number, number];
 type Pose = { p: V3; r: V3 };
@@ -58,10 +60,13 @@ const CAM = {
 };
 
 export type SceneProps = { sectionRef: RefObject<HTMLElement | null>; mobile: boolean; reduced: boolean; onReady: () => void };
+type SettingProps = SceneProps & { focus: THREE.Vector3 };
 
 export default function Scene(props: SceneProps) {
   const [dpr, setDpr] = useState(props.mobile ? 1.25 : 1.6);
+  const [hq, setHq] = useState(!props.mobile);
   const [running, setRunning] = useState(true);
+  const focus = useMemo(() => new THREE.Vector3(0.05, 0.22, -0.08), []);
   useEffect(() => {
     const el = props.sectionRef.current;
     if (!el) return;
@@ -74,17 +79,38 @@ export default function Scene(props: SceneProps) {
       dpr={dpr}
       frameloop={running ? 'always' : 'never'}
       camera={{ fov: 30, near: 0.01, far: 20, position: CAM.hero.p }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
       onCreated={({ gl }) => {
         gl.localClippingEnabled = true;
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.02;
+        gl.toneMapping = THREE.NoToneMapping; // tone mapping happens in the post-processing chain
       }}
     >
-      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(props.mobile ? 1.5 : 1.75)} />
-      <Setting {...props} />
+      <PerformanceMonitor
+        onDecline={() => {
+          setDpr(1);
+          setHq(false);
+        }}
+        onIncline={() => setDpr(props.mobile ? 1.5 : 1.75)}
+      />
+      <Setting {...props} focus={focus} />
+      <Effects hq={hq} mobile={props.mobile} focus={focus} />
     </Canvas>
   );
+}
+
+// Cinematic finish: focus pulls (desktop), candle bloom, vignette, filmic tone mapping.
+function Effects({ hq, mobile, focus }: { hq: boolean; mobile: boolean; focus: THREE.Vector3 }) {
+  const dof = useRef<DepthOfFieldEffect>(null);
+  useFrame(() => {
+    if (dof.current && dof.current.target !== focus) dof.current.target = focus;
+  });
+  const fx = [
+    hq ? <DepthOfField key="dof" ref={dof} focusDistance={1.4} focusRange={0.6} bokehScale={1.6} resolutionScale={0.5} /> : null,
+    <Bloom key="bloom" mipmapBlur intensity={mobile ? 0.5 : 0.65} luminanceThreshold={2.4} luminanceSmoothing={0.15} radius={0.7} />,
+    <Vignette key="vig" offset={0.24} darkness={0.7} />,
+    <ToneMapping key="tm" mode={ToneMappingMode.ACES_FILMIC} />,
+  ].filter(Boolean) as React.JSX.Element[];
+  return <EffectComposer multisampling={mobile ? 0 : 4}>{fx}</EffectComposer>;
 }
 
 function backdropTexture() {
@@ -93,14 +119,14 @@ function backdropTexture() {
   c.height = 512;
   const g = c.getContext('2d') as CanvasRenderingContext2D;
   const lin = g.createLinearGradient(0, 0, 0, 512);
-  lin.addColorStop(0, '#0a1322');
-  lin.addColorStop(0.55, '#122039');
-  lin.addColorStop(1, '#0b1526');
+  lin.addColorStop(0, '#060c17');
+  lin.addColorStop(0.45, '#0a1424');
+  lin.addColorStop(1, '#0a1424');
   g.fillStyle = lin;
   g.fillRect(0, 0, 512, 512);
-  const rad = g.createRadialGradient(300, 300, 10, 300, 300, 300);
-  rad.addColorStop(0, 'rgba(60,95,150,0.35)');
-  rad.addColorStop(1, 'rgba(60,95,150,0)');
+  const rad = g.createRadialGradient(330, 210, 10, 330, 210, 300);
+  rad.addColorStop(0, 'rgba(70,105,160,0.22)');
+  rad.addColorStop(1, 'rgba(70,105,160,0)');
   g.fillStyle = rad;
   g.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c);
@@ -108,7 +134,7 @@ function backdropTexture() {
   return t;
 }
 
-function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
+function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) {
   const { gl, scene, camera, size } = useThree();
   const cam = camera as THREE.PerspectiveCamera;
 
@@ -145,6 +171,8 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
       fill: { level: 0.1015 },
       steam: { a: 0 },
       guides: { a: 0 },
+      ignite: { v: reduced ? 1 : 0 },
+      warm: { v: 1 },
     }),
     [mobile, reduced],
   );
@@ -170,9 +198,21 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
       fork: forkGeometry(),
       knife: knifeGeometry(),
       spoon: spoonGeometry(),
-      scallop: new THREE.CylinderGeometry(0.0168, 0.0176, 0.0135, 48),
-      sear: new THREE.CylinderGeometry(0.0166, 0.0168, 0.0022, 48),
-      pool: new THREE.CylinderGeometry(0.058, 0.058, 0.0018, 72),
+      scallop: latheGeo([[0, 0], [0.0172, 0], [0.0178, 0.002], [0.0177, 0.0115], [0.0168, 0.014], [0.0152, 0.0147], [0, 0.0148]], 56),
+      sear: new THREE.CircleGeometry(0.0158, 48),
+      pearl: new THREE.SphereGeometry(0.00125, 12, 8),
+      swoosh: (() => {
+        const c = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.082, 0, 0.018), new THREE.Vector3(-0.06, 0, 0.052), new THREE.Vector3(-0.02, 0, 0.068),
+          new THREE.Vector3(0.03, 0, 0.066), new THREE.Vector3(0.07, 0, 0.05), new THREE.Vector3(0.086, 0, 0.03),
+        ]);
+        return new THREE.TubeGeometry(c, 80, 0.0032, 10, false);
+      })(),
+      petal: new THREE.CircleGeometry(0.0032, 20),
+      bud: new THREE.SphereGeometry(0.0012, 10, 8),
+      table: new THREE.PlaneGeometry(40, 40),
+      pool: new THREE.PlaneGeometry(1, 1),
+      sauce: new THREE.CylinderGeometry(0.058, 0.058, 0.0018, 72),
       dot: new THREE.SphereGeometry(0.0026, 16, 10),
       leaf: leafGeometry(),
       circleGuide: g.circleGeo,
@@ -184,31 +224,38 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
   const clip = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
 
   const mat = useMemo(() => {
-    const silver = new THREE.MeshStandardMaterial({ color: '#eef1f5', metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
-    const porcelain = new THREE.MeshPhysicalMaterial({ color: '#f4f2ed', roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 });
+    const silver = new THREE.MeshStandardMaterial({ color: '#eef1f5', metalness: 1, roughness: 0.22, envMapIntensity: 2.2 });
+    const porcelain = new THREE.MeshPhysicalMaterial({ color: '#efece6', roughness: 0.24, clearcoat: 0.45, clearcoatRoughness: 0.12, envMapIntensity: 0.7 });
     const navy = new THREE.MeshPhysicalMaterial({ color: '#1e3157', roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.1 });
     const navyLine = new THREE.MeshStandardMaterial({ color: '#1B2B4A', roughness: 0.4 });
     const glass = mobile
       ? new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transparent: true, opacity: 0.2, clearcoat: 1, depthWrite: false })
-      : new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.02, transmission: 1, thickness: 0.004, ior: 1.5, clearcoat: 1, specularIntensity: 1 });
+      : new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.02, transmission: 1, thickness: 0.004, ior: 1.5, clearcoat: 1, specularIntensity: 1, dispersion: 0.35, envMapIntensity: 1.4 });
     const wine = new THREE.MeshPhysicalMaterial({
       color: '#5a0c19', roughness: 0.08, clearcoat: 1, clippingPlanes: [clip],
       transmission: mobile ? 0 : 0.35, thickness: 0.05, attenuationColor: new THREE.Color('#4a0613'), attenuationDistance: 0.04,
     });
     const wineSurface = new THREE.MeshPhysicalMaterial({ color: '#3d0710', roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide });
-    const wax = new THREE.MeshPhysicalMaterial({ color: '#f1ebe0', roughness: 0.48, sheen: 0.4, sheenColor: new THREE.Color('#fff3df') });
+    const wax = new THREE.MeshPhysicalMaterial({ color: '#efe8dc', roughness: 0.48, sheen: 0.4, sheenColor: new THREE.Color('#fff3df'), envMapIntensity: 0.55 });
     const wick = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.9 });
-    const linen = new THREE.MeshStandardMaterial({ color: '#e8edf4', roughness: 0.95 });
-    const paper = new THREE.MeshStandardMaterial({ color: '#efe9df', roughness: 0.9 });
-    const menuFace = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85 });
-    const scallop = new THREE.MeshPhysicalMaterial({ color: '#f4e9d6', roughness: 0.3, clearcoat: 0.5, sheen: 0.4, sheenColor: new THREE.Color('#fff0e0') });
+    const linen = new THREE.MeshStandardMaterial({ color: '#cfd8e4', roughness: 0.95, envMapIntensity: 0.45 });
+    const paper = new THREE.MeshStandardMaterial({ color: '#e9e3d9', roughness: 0.9, envMapIntensity: 0.55 });
+    const menuFace = new THREE.MeshStandardMaterial({ color: '#f2f0eb', roughness: 0.85, envMapIntensity: 0.55 });
+    const scallop = new THREE.MeshPhysicalMaterial({ envMapIntensity: 0.6, color: '#f4e9d6', roughness: 0.3, clearcoat: 0.5, sheen: 0.4, sheenColor: new THREE.Color('#fff0e0') });
     const sear = new THREE.MeshPhysicalMaterial({ map: searTexture(), roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.6 });
-    const sauce = new THREE.MeshPhysicalMaterial({ color: '#efdcae', roughness: 0.1, clearcoat: 1 });
+    const sauce = new THREE.MeshPhysicalMaterial({ color: '#e8d3a2', roughness: 0.1, clearcoat: 1, envMapIntensity: 0.6 });
     const oil = new THREE.MeshPhysicalMaterial({ color: '#3b6a20', roughness: 0.08, clearcoat: 1 });
     const leaf = new THREE.MeshStandardMaterial({ color: '#5c9a36', roughness: 0.55, side: THREE.DoubleSide });
+    const cloth = new THREE.MeshStandardMaterial({ color: '#0a1324', roughness: 0.55, metalness: 0.2, envMapIntensity: 0.25 });
+    const jus = new THREE.MeshPhysicalMaterial({ color: '#3d0f0b', roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05 });
+    const caviar = new THREE.MeshPhysicalMaterial({ color: '#0a0b0d', roughness: 0.12, clearcoat: 1, metalness: 0.2 });
+    const violet = new THREE.MeshStandardMaterial({ color: '#8466cf', roughness: 0.5, side: THREE.DoubleSide });
+    const petalWhite = new THREE.MeshStandardMaterial({ color: '#f3efe6', roughness: 0.5, side: THREE.DoubleSide });
+    const yolk = new THREE.MeshStandardMaterial({ color: '#f2c94c', roughness: 0.6 });
+    const poolMat = new THREE.MeshBasicMaterial({ map: poolTexture(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     const guideDash = new THREE.LineDashedMaterial({ color: '#6BA8CE', dashSize: 0.006, gapSize: 0.004, transparent: true, opacity: 0, depthWrite: false });
     const guideLine = new THREE.LineBasicMaterial({ color: '#6BA8CE', transparent: true, opacity: 0, depthWrite: false });
-    return { silver, porcelain, navy, navyLine, glass, wine, wineSurface, wax, wick, linen, paper, menuFace, scallop, sear, sauce, oil, leaf, guideDash, guideLine };
+    return { silver, porcelain, navy, navyLine, glass, wine, wineSurface, wax, wick, linen, paper, menuFace, scallop, sear, sauce, oil, leaf, guideDash, guideLine, cloth, jus, caviar, violet, petalWhite, yolk, poolMat };
   }, [mobile, clip]);
 
   const guides = useMemo(() => {
@@ -238,6 +285,10 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
   // Opaque backdrop (needed so glass transmission refracts the background, not black).
   useEffect(() => {
     scene.background = tex.backdrop;
+    scene.fog = new THREE.Fog('#0a1424', 1.7, 4.4);
+    return () => {
+      scene.fog = null;
+    };
   }, [scene, tex]);
 
   // ----- steam particles -----
@@ -260,6 +311,67 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
     return { g, m, seeds };
   }, [STEAM, tex]);
 
+  // ----- far bokeh lights + candle-lit dust -----
+  const atmos = useMemo(() => {
+    const NB = mobile ? 14 : 22;
+    const b = new THREE.BufferGeometry();
+    const bp = new Float32Array(NB * 3);
+    const bc = new Float32Array(NB * 3);
+    const bs = new Float32Array(NB);
+    const warmC = new THREE.Color('#ffb36b');
+    const coolC = new THREE.Color('#8cc0e0');
+    for (let i = 0; i < NB; i++) {
+      bp.set([(Math.random() - 0.5) * 9, 0.05 + Math.random() * 0.8, -4.5 - Math.random() * 4], i * 3);
+      const c = Math.random() < 0.62 ? warmC : coolC;
+      bc.set([c.r, c.g, c.b], i * 3);
+      bs[i] = 0.07 + Math.random() * 0.16;
+    }
+    b.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+    b.setAttribute('color', new THREE.BufferAttribute(bc, 3));
+    b.setAttribute('aSize', new THREE.BufferAttribute(bs, 1));
+    const bm = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: bokehTexture() }, uPx: { value: 800 }, uTime: { value: 0 }, uAmp: { value: 0.0 } },
+      vertexShader: `attribute float aSize; attribute vec3 color; varying vec3 vC; varying float vT; uniform float uPx; uniform float uTime;
+        void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = aSize * uPx / -mv.z; gl_Position = projectionMatrix * mv; vC = color; vT = 0.75 + 0.25 * sin(uTime * 0.6 + position.x * 3.1 + position.y * 7.3); }`,
+      fragmentShader: `uniform sampler2D uMap; uniform float uAmp; varying vec3 vC; varying float vT;
+        void main(){ vec4 t = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(vC * t.rgb, t.a * uAmp * vT); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const ND = mobile ? 40 : 90;
+    const d = new THREE.BufferGeometry();
+    const dp = new Float32Array(ND * 3);
+    const dseed = new Float32Array(ND);
+    for (let i = 0; i < ND; i++) {
+      dp.set([(Math.random() - 0.5) * 1.1, Math.random() * 0.6, (Math.random() - 0.5) * 0.9 - 0.15], i * 3);
+      dseed[i] = Math.random();
+    }
+    d.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    d.setAttribute('aSeed', new THREE.BufferAttribute(dseed, 1));
+    const dm = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uPx: { value: 800 }, uCandle: { value: new THREE.Vector3() }, uAmp: { value: 0 } },
+      vertexShader: `attribute float aSeed; uniform float uTime; uniform float uPx; uniform vec3 uCandle; varying float vA;
+        void main(){
+          vec3 p = position;
+          float t = uTime * (0.012 + aSeed * 0.02);
+          p.y = mod(p.y + t, 0.6);
+          p.x += sin(uTime * 0.25 + aSeed * 40.0) * 0.03;
+          p.z += cos(uTime * 0.21 + aSeed * 23.0) * 0.03;
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          float dist = distance(wp.xyz, uCandle);
+          vA = smoothstep(0.42, 0.02, dist) * (0.3 + 0.7 * fract(aSeed * 13.7 + uTime * 0.15));
+          vec4 mv = viewMatrix * wp;
+          gl_PointSize = (0.0035 + aSeed * 0.004) * uPx / -mv.z;
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `uniform float uAmp; varying float vA;
+        void main(){ float r = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, r); gl_FragColor = vec4(1.0, 0.82, 0.6, a * vA * uAmp); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    return { b, bm, d, dm };
+  }, [mobile]);
+  const pool = useRef<THREE.Mesh>(null);
+  const candleWorld = useMemo(() => new THREE.Vector3(), []);
+
   // ----- dish (seared scallops, beurre blanc, herb oil, micro-herbs) -----
   const dishParts = useMemo(() => {
     const scallops: V3[] = [[-0.034, 0, 0.012], [0.002, 0, -0.022], [0.036, 0, 0.014]];
@@ -269,9 +381,21 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
     });
     const leaves = Array.from({ length: 7 }, (_, i) => {
       const s = scallops[i % 3];
-      return { p: [s[0] + (Math.random() - 0.5) * 0.012, 0.0165, s[2] + (Math.random() - 0.5) * 0.01] as V3, r: [-1.1 + Math.random() * 0.5, Math.random() * 6.28, 0] as V3, s: 0.8 + Math.random() * 0.6 };
+      return { p: [s[0] + (Math.random() - 0.5) * 0.012, 0.0174, s[2] + (Math.random() - 0.5) * 0.01] as V3, r: [-1.1 + Math.random() * 0.5, Math.random() * 6.28, 0] as V3, s: 0.8 + Math.random() * 0.6 };
     });
-    return { scallops, dots, leaves };
+    const pearls = scallops.flatMap((s, si) =>
+      Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2 + si;
+        const r = i === 0 ? 0 : 0.0028;
+        return [s[0] + Math.cos(a) * r + 0.002, 0.0178, s[2] + Math.sin(a) * r - 0.002] as V3;
+      }),
+    );
+    const flowers = [
+      { p: [-0.052, 0.0032, -0.018] as V3, white: false, r: 0.3 },
+      { p: [0.056, 0.0032, -0.026] as V3, white: true, r: 1.1 },
+      { p: [0.03, 0.0172, 0.009] as V3, white: false, r: 2.0 },
+    ];
+    return { scallops, dots, leaves, pearls, flowers };
   }, []);
 
   // ----- timeline -----
@@ -304,7 +428,16 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
       cloche.current?.position.set(0, 0.6, 0);
       dish.current?.scale.setScalar(0.0001);
 
+      focus.set(0.05, 0.22, -0.08);
+      if (!reduced) gsap.to(ctl.ignite, { v: 1, duration: 2.6, delay: 0.4, ease: 'power2.out' });
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+      const fz = (x: number, y: number, z: number, at: number, dur: number) => tl.to(focus, { x, y, z, duration: dur }, at);
+      fz(0.02, 0.235, 0.32, 25, 80); // 01: the menu card
+      fz(0, 0.02, -0.02, 150, 80); // 02: the setting
+      fz(0, 0.03, 0, 270, 60); // 03: the dish
+      tl.to(ctl.warm, { v: 1.3, duration: 70 }, 280);
+      fz(0, 0.01, -0.03, 390, 80); // 04
+      tl.to(ctl.warm, { v: 1.2, duration: 60 }, 420);
       const O = (n: PieceName) => outer.current[n] as THREE.Group;
       const to = (n: PieceName, pose: Pose, at: number, dur: number, ease = 'power3.inOut') => {
         tl.to(O(n).position, { x: pose.p[0], y: pose.p[1], z: pose.p[2], duration: dur, ease }, at);
@@ -379,7 +512,7 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
     gl.compile(scene, camera);
     return () => ctx.revert();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mobile, reduced]);
+  }, [mobile, reduced, focus]);
 
   // ----- per-frame: idle float, camera, candle, wine, steam -----
   const phases = useMemo(() => PIECES.map((_, i) => i * 1.7), []);
@@ -406,11 +539,31 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
     const h = state.size.height;
     cam.setViewOffset(w, h, -ctl.shift.x * w * 0.26, ctl.shift.y * h * 0.2, w, h);
 
-    // candle flicker
+    // candle: ignition on load, flicker, warmth of the evening
+    const ig = ctl.ignite.v;
+    const wv = ctl.warm.v;
     const f = reduced ? 1 : 0.86 + 0.08 * Math.sin(t * 9.1) + 0.06 * Math.sin(t * 23.7 + 1.3);
-    if (flameCore.current) flameCore.current.scale.set(0.011 * (2 - f), 0.03 * f, 1);
-    if (flameGlow.current) flameGlow.current.scale.setScalar(0.11 * f);
-    if (candleLight.current) candleLight.current.intensity = 0.55 * f;
+    if (flameCore.current) flameCore.current.scale.set(0.011 * (2 - f) * ig, 0.03 * f * ig, 1);
+    if (flameGlow.current) flameGlow.current.scale.setScalar(0.13 * f * ig * (0.8 + 0.2 * wv));
+    if (candleLight.current) candleLight.current.intensity = 0.5 * f * ig * wv;
+    const cg = outer.current.candle;
+    if (cg) {
+      cg.getWorldPosition(candleWorld);
+      candleWorld.y += 0.19;
+      if (pool.current) {
+        pool.current.position.x = candleWorld.x;
+        pool.current.position.z = candleWorld.z;
+      }
+    }
+    mat.poolMat.opacity = (mobile ? 0.3 : 0.18) * ig * f * wv;
+    const px = state.gl.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
+    atmos.dm.uniforms.uTime.value = t;
+    atmos.dm.uniforms.uPx.value = px;
+    atmos.dm.uniforms.uCandle.value.copy(candleWorld);
+    atmos.dm.uniforms.uAmp.value = reduced ? 0 : ig * 0.7;
+    atmos.bm.uniforms.uTime.value = t;
+    atmos.bm.uniforms.uPx.value = px;
+    atmos.bm.uniforms.uAmp.value = 0.06 + 0.12 * ig;
 
     // wine: clip in world space at the glass's surface height
     const wg = outer.current.wine;
@@ -446,7 +599,7 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
           const spread = 1 + life * 2.2;
           pos.setXYZ(i, Math.sin(s * 40 + t * 0.7) * 0.012 * spread + (s - 0.5) * 0.03, life * 0.17, Math.cos(s * 23 + t * 0.6) * 0.01 * spread + (s - 0.5) * 0.02);
           sz.setX(i, 0.024 + life * 0.055);
-          al.setX(i, Math.sin(life * Math.PI) * 0.32);
+          al.setX(i, Math.sin(life * Math.PI) * 0.16);
         }
         pos.needsUpdate = true;
         sz.needsUpdate = true;
@@ -471,7 +624,7 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
   return (
     <>
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={4} position={[0, 3, 0.3]} rotation-x={Math.PI / 2} scale={[7, 5, 1]} />
+        <Lightformer form="rect" intensity={2.4} position={[0, 3, 0.3]} rotation-x={Math.PI / 2} scale={[7, 5, 1]} />
         <Lightformer form="rect" intensity={2.2} color="#b9d8ee" position={[-3, 1.2, -0.5]} rotation-y={Math.PI / 2} scale={[4, 1.6, 1]} />
         <Lightformer form="rect" intensity={1.8} position={[3, 1.2, 0.8]} rotation-y={-Math.PI / 2} scale={[4, 1.2, 1]} />
         <Lightformer form="circle" intensity={1.6} color="#ffc48a" position={[2.5, 0.8, -2]} scale={[1.2, 1.2, 1]} />
@@ -479,10 +632,35 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
         <Lightformer form="rect" intensity={0.6} position={[0, -2, 0]} rotation-x={-Math.PI / 2} scale={[6, 6, 1]} />
       </Environment>
       <ambientLight intensity={0.18} />
-      <directionalLight position={[-0.8, 2.2, 1.2]} intensity={1.5} color="#e7efff" />
-      <directionalLight position={[1.5, 0.6, -1.5]} intensity={0.6} color="#6BA8CE" />
+      <directionalLight position={[-0.8, 2.2, 1.2]} intensity={1.15} color="#e7efff" />
+      <directionalLight position={[1.5, 0.6, -1.5]} intensity={0.9} color="#6BA8CE" />
+      <directionalLight position={[-1.2, 0.5, -2]} intensity={0.55} color="#8cc0e0" />
 
       <group ref={rig}>
+      {/* Navy linen tablecloth, fading into the dark */}
+      {mobile ? (
+        <mesh geometry={geo.table} material={mat.cloth} rotation-x={flat} position-y={-0.0012} />
+      ) : (
+        <mesh geometry={geo.table} rotation-x={flat} position-y={-0.0012}>
+          <MeshReflectorMaterial
+            resolution={1024}
+            blur={[420, 140]}
+            mixBlur={1}
+            mixStrength={1.6}
+            mixContrast={1}
+            depthScale={1.1}
+            minDepthThreshold={0.35}
+            maxDepthThreshold={1.3}
+            roughness={0.85}
+            metalness={0.35}
+            color="#0a1426"
+            mirror={0.55}
+            envMapIntensity={0.15}
+          />
+        </mesh>
+      )}
+      <mesh ref={pool} geometry={geo.pool} material={mat.poolMat} rotation-x={flat} scale={1.5} position-y={-0.0006} />
+      <points geometry={atmos.d} material={atmos.dm} frustumCulled={false} />
       {/* Charger */}
       <group ref={setOuter('charger')}>
         <group ref={setInner('charger')}>
@@ -497,11 +675,23 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
           <mesh geometry={geo.plate} material={mat.porcelain} />
           <mesh geometry={geo.plateBand} material={mat.navyLine} rotation-x={flat} position-y={0.0233} />
           <group ref={dish} position-y={0.011}>
-            <mesh geometry={geo.pool} material={mat.sauce} scale={[1, 1, 0.78]} position-y={0.0009} />
+            <mesh geometry={geo.sauce} material={mat.sauce} scale={[1, 1, 0.78]} position-y={0.0009} />
             {dishParts.scallops.map((p, i) => (
-              <group key={i} position={[p[0], 0.0085, p[2]]}>
+              <group key={i} position={[p[0], 0.0018, p[2]]}>
                 <mesh geometry={geo.scallop} material={mat.scallop} />
-                <mesh geometry={geo.sear} material={mat.sear} position-y={0.0062} />
+                <mesh geometry={geo.sear} material={mat.sear} position-y={0.01485} rotation-x={flat} />
+              </group>
+            ))}
+            {dishParts.pearls.map((p, i) => (
+              <mesh key={`c${i}`} geometry={geo.pearl} material={mat.caviar} position={p} />
+            ))}
+            <mesh geometry={geo.swoosh} material={mat.jus} position-y={0.0012} scale={[1, 0.32, 1]} />
+            {dishParts.flowers.map((f, i) => (
+              <group key={`f${i}`} position={f.p} rotation={[0, f.r, 0]}>
+                {[0, 1, 2, 3, 4].map((k) => (
+                  <mesh key={k} geometry={geo.petal} material={f.white ? mat.petalWhite : mat.violet} rotation-x={flat + 0.18} position={[Math.cos((k / 5) * Math.PI * 2) * 0.0034, 0.0004, Math.sin((k / 5) * Math.PI * 2) * 0.0034]} scale={[0.85, 1.25, 1]} />
+                ))}
+                <mesh geometry={geo.bud} material={mat.yolk} position-y={0.0009} />
               </group>
             ))}
             {dishParts.dots.map((p, i) => (
@@ -558,10 +748,10 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
           <mesh geometry={geo.wax} material={mat.wax} position-y={0.0665 + 0.056} />
           <mesh geometry={geo.wick} material={mat.wick} position-y={0.0665 + 0.112 + 0.003} />
           <sprite ref={flameGlow} position-y={0.192}>
-            <spriteMaterial map={tex.glow} color="#ffb067" transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <spriteMaterial map={tex.glow} color="#ffb067" transparent opacity={0.4} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </sprite>
           <sprite ref={flameCore} position-y={0.1905}>
-            <spriteMaterial map={tex.flame} color="#ffe2b0" transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <spriteMaterial map={tex.flame} color={[6, 4.6, 2.8]} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </sprite>
           <pointLight ref={candleLight} position-y={0.2} color="#ffae63" intensity={0.55} distance={1.6} decay={2} />
         </group>
@@ -588,6 +778,7 @@ function Setting({ sectionRef, mobile, reduced, onReady }: SceneProps) {
         <primitive key={i} object={o} />
       ))}
 
+      <points geometry={atmos.b} material={atmos.bm} frustumCulled={false} />
       <ContactShadows position={[0, -0.0004, 0]} scale={1.4} far={0.5} blur={2.4} opacity={0.75} resolution={mobile ? 256 : 512} color="#02060d" />
       </group>
     </>

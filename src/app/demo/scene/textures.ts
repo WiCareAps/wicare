@@ -140,3 +140,58 @@ export function searTexture() {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+
+// Fine navy linen weave (tiling) used as colour variation + bump on the tablecloth.
+export function linenTexture() {
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = '#c8c8c8';
+  g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 2) {
+    g.fillStyle = `rgba(255,255,255,${0.05 + Math.random() * 0.1})`;
+    g.fillRect(0, y, 256, 1);
+  }
+  for (let x = 0; x < 256; x += 2) {
+    g.fillStyle = `rgba(0,0,0,${0.04 + Math.random() * 0.09})`;
+    g.fillRect(x, 0, 1, 256);
+  }
+  for (let i = 0; i < 1400; i++) {
+    g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.08})`;
+    g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(300, 300);
+  t.anisotropy = 8;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Warm pool of candlelight on the cloth (additive decal).
+export function poolTexture() {
+  const [c, g] = canvas(256, 256);
+  const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grd.addColorStop(0, 'rgba(255,176,100,0.55)');
+  grd.addColorStop(0.35, 'rgba(255,150,80,0.22)');
+  grd.addColorStop(0.7, 'rgba(255,130,70,0.06)');
+  grd.addColorStop(1, 'rgba(255,120,60,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Out-of-focus light disc (soft body, slightly brighter rim) for the distant bokeh.
+export function bokehTexture() {
+  const [c, g] = canvas(128, 128);
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 62);
+  grd.addColorStop(0, 'rgba(255,255,255,0.55)');
+  grd.addColorStop(0.78, 'rgba(255,255,255,0.7)');
+  grd.addColorStop(0.92, 'rgba(255,255,255,0.95)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd;
+  g.beginPath();
+  g.arc(64, 64, 62, 0, Math.PI * 2);
+  g.fill();
+  return new THREE.CanvasTexture(c);
+}
