@@ -108,6 +108,7 @@ export default function Scene(props: SceneProps) {
       <PerformanceMonitor
         bounds={() => [48, 60]}
         onDecline={() => {
+          if (qa('hq') === '1') return; // QA/poster renders: keep full quality on slow software GPUs
           setDpr(1);
           setHq(false);
         }}
