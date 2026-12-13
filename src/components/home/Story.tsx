@@ -15,19 +15,6 @@ import { pickCopy } from './copy';
 
 const Scene = dynamic(() => import('./scene/Scene'), { ssr: false });
 
-// Headline letters rise one by one (CSS only, starts on first paint – no JS needed).
-function Chars({ text, start = 0 }: { text: string; start?: number }) {
-  return (
-    <>
-      {Array.from(text).map((c, i) => (
-        <span key={i} className="ch" style={{ ['--i' as string]: start + i } as React.CSSProperties}>
-          {c === ' ' ? ' ' : c}
-        </span>
-      ))}
-    </>
-  );
-}
-
 function Accent({ text }: { text: string }) {
   return (
     <>
@@ -181,10 +168,13 @@ export default function Story() {
           <div className="story-col">
             <div className="hero-text">
               <p className="story-eyebrow hero-in">{s.hero.eyebrow}</p>
-              <h1 className="story-h1" aria-label={`${s.hero.vip} ${s.hero.h1a} ${s.hero.h1b}`}>
-                <span className="story-vip hero-in" aria-hidden="true">{s.hero.vip}</span>
-                <span className="mask" aria-hidden="true"><Chars text={s.hero.h1a} /></span>
-                <span className="mask" aria-hidden="true"><em><Chars text={s.hero.h1b} start={s.hero.h1a.length} /></em></span>
+              {/* One text block (not per-letter spans) and visible from the first frame: it is the page's largest paint
+                  (LCP) — a letter-by-letter reveal hid it and let the cookie banner become the LCP (PageSpeed 78). */}
+              <h1 className="story-h1">
+                <span className="story-vip">{s.hero.vip}</span>
+                {s.hero.h1a}
+                <br />
+                <em>{s.hero.h1b}</em>
               </h1>
               <p className="story-services hero-in">
                 {s.hero.services.map((item, i) => (
