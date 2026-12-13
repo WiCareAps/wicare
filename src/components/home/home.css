@@ -17,6 +17,7 @@ html.lenis body { height: auto; }
     radial-gradient(18% 16% at 66% 62%, rgba(255, 170, 90, 0.12), transparent 70%),
     linear-gradient(#070504, #120c09 55%, #0e0a08);
 }
+.stage-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
 .stage-canvas.on { opacity: 1; }
 .stage-canvas canvas { display: block; }

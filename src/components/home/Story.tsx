@@ -151,7 +151,15 @@ export default function Story() {
   return (
     <section ref={ref} id="booking" className="story" aria-label={s.hero.storyLabel}>
       <div className="story-stage" aria-hidden="true">
-        <div className="stage-poster" />
+        {/* Still of the 3D first frame (rendered from this scene): the page's largest paint, and what phones see until
+            the 3D starts on the first scroll/touch. Regenerate with outputs/qa poster.mjs if the scene changes. */}
+        <div className="stage-poster">
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/home/hero-poster-m.webp" width={780} height={1688} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/home/hero-poster.webp" alt="" width={1600} height={1000} fetchPriority="high" decoding="async" />
+          </picture>
+        </div>
         {mount && (
           <div className={`stage-canvas ${ready ? 'on' : ''}`}>
             <Scene sectionRef={ref} mobile={env.mobile} reduced={env.reduced} locale={locale} onReady={() => setReady(true)} />
