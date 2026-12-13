@@ -1,6 +1,7 @@
 // Procedural tableware for the demo scene (metres). No downloaded models: every piece is a lathe profile or an
 // extruded 2D outline, so the scene has no asset licences and loads with the JS.
 import * as THREE from 'three';
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 type P = [number, number][];
 const lathe = (pts: P, seg = 96) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
@@ -64,7 +65,22 @@ export const clocheProfile: P = [
 
 export const latheGeo = lathe;
 
-// ---------- Cutlery (flat 2D outlines, extruded; y runs from handle end (0) to tip) ----------
+// ---------- Cutlery (2D outlines, extruded, then bent like real flatware; y runs from handle end (0) to tip) ----------
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+// Lift each vertex along the thickness axis (z before the mesh is laid flat) by f(y), then weld + smooth normals so
+// the bevel reads as a rounded, polished edge instead of facets.
+function finish(geo: THREE.BufferGeometry, f: (y: number) => number) {
+  const p = geo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + f(p.getY(i)));
+  geo.deleteAttribute('uv');
+  geo.deleteAttribute('normal');
+  const m = mergeVertices(geo, 1e-6);
+  m.computeVertexNormals();
+  return m;
+}
 const bevel = { depth: 0.0022, bevelEnabled: true, bevelThickness: 0.0009, bevelSize: 0.0007, bevelSegments: 3, curveSegments: 18 };
 
 function symmetricShape(right: P, tipBuilder?: (s: THREE.Shape) => void) {
@@ -111,7 +127,8 @@ export function forkGeometry() {
     }
     s.lineTo(-0.0125, 0.158);
   });
-  return new THREE.ExtrudeGeometry(shape, bevel);
+  // handle end rests on the cloth, the neck arches up, the tines curve back down
+  return finish(new THREE.ExtrudeGeometry(shape, bevel), (y) => 0.0068 * smooth(0, 0.11, y) - 0.0052 * smooth(0.142, 0.2, y));
 }
 
 export function knifeGeometry() {
@@ -128,19 +145,25 @@ export function knifeGeometry() {
   s.quadraticCurveTo(-0.0052, 0.114, -0.0078, 0.108);
   s.quadraticCurveTo(-0.0102, 0.06, -0.0088, 0.006);
   s.quadraticCurveTo(-0.0088, -0.0015, 0, -0.0015);
-  return new THREE.ExtrudeGeometry(s, bevel);
+  // blade flat on the table, handle gently raised
+  return finish(new THREE.ExtrudeGeometry(s, bevel), (y) => 0.0036 * smooth(0, 0.07, y) * (1 - smooth(0.1, 0.17, y)));
 }
 
 export function spoonGeometry() {
+  // Handle (extruded + arched) joined to a real concave bowl (a thin half-ellipsoid). Render with a DoubleSide material.
   const right: P = [[0.0085, 0.004], [0.0105, 0.035], [0.0082, 0.075], [0.005, 0.106], [0.0042, 0.122]];
   const shape = symmetricShape(right, (s) => {
-    // oval bowl centred at y = 0.168
-    s.bezierCurveTo(0.012, 0.13, 0.0205, 0.148, 0.0205, 0.17);
-    s.bezierCurveTo(0.0205, 0.193, 0.011, 0.204, 0, 0.204);
-    s.bezierCurveTo(-0.011, 0.204, -0.0205, 0.193, -0.0205, 0.17);
-    s.bezierCurveTo(-0.0205, 0.148, -0.012, 0.13, -0.0042, 0.122);
+    s.quadraticCurveTo(0.0068, 0.13, 0.006, 0.137);
+    s.quadraticCurveTo(0, 0.141, -0.006, 0.137);
+    s.quadraticCurveTo(-0.0068, 0.13, -0.0042, 0.122);
   });
-  return new THREE.ExtrudeGeometry(shape, bevel);
+  const handle = finish(new THREE.ExtrudeGeometry(shape, bevel), (y) => 0.0062 * smooth(0, 0.11, y));
+  const bowl = new THREE.SphereGeometry(1, 48, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+  bowl.rotateX(Math.PI / 2);
+  bowl.scale(0.0205, 0.036, 0.0074);
+  bowl.translate(0, 0.168, 0.0088);
+  bowl.deleteAttribute('uv');
+  return mergeGeometries([handle, bowl]) as THREE.BufferGeometry;
 }
 
 // ---------- Small leaf for the micro-herbs ----------

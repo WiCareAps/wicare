@@ -5,16 +5,19 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, PerformanceMonitor, RoundedBox } from '@react-three/drei';
-import { EffectComposer, Bloom, DepthOfField, Vignette, ToneMapping } from '@react-three/postprocessing';
-import { ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing';
+import { ContactShadows, Environment, Lightformer, PerformanceMonitor, RoundedBox, SoftShadows } from '@react-three/drei';
+import { EffectComposer, Bloom, DepthOfField, Vignette, ToneMapping, N8AO } from '@react-three/postprocessing';
+import { ShaderPass, ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   latheGeo, chargerProfile, plateProfile, rimRing, wineGlassProfile, wineInner, innerRadiusAt, tumblerProfile,
   candleHolderProfile, clocheProfile, forkGeometry, knifeGeometry, spoonGeometry, leafGeometry, guideGeometries,
 } from './geometry';
-import { glowTexture, flameTexture, steamTexture, menuTexture, searTexture, poolTexture, bokehTexture } from './textures';
+import {
+  glowTexture, flameTexture, steamTexture, menuTexture, searTexture, poolTexture, bokehTexture, woodTextures, waxGlowTexture,
+  smudgeTexture, linenTexture,
+} from './textures';
 
 type V3 = [number, number, number];
 type Pose = { p: V3; r: V3 };
@@ -59,11 +62,27 @@ const CAM = {
   fin: { p: [-0.45, 0.82, 1.06] as V3, l: [0.0, 0.02, -0.08] as V3 },
 };
 
+// Tea lights in amber votives further down the table (static; they become warm bokeh behind the setting).
+const VOTIVES: { p: V3; ph: number }[] = [
+  { p: [0.44, 0, -0.66], ph: 0.0 },
+  { p: [-0.62, 0, -1.0], ph: 1.9 },
+  { p: [1.02, 0, -1.48], ph: 3.4 },
+  { p: [-1.35, 0, -2.1], ph: 5.1 },
+  { p: [1.9, 0, -2.8], ph: 2.6 },
+  { p: [-0.25, 0, -3.3], ph: 4.2 },
+];
+
+// QA switches (?tm=aces|agx|neutral, ?fx=0) — not linked anywhere, used for side-by-side screenshots.
+function qa(name: string) {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get(name);
+}
+
 export type SceneProps = { sectionRef: RefObject<HTMLElement | null>; mobile: boolean; reduced: boolean; onReady: () => void };
 type SettingProps = SceneProps & { focus: THREE.Vector3 };
 
 export default function Scene(props: SceneProps) {
-  const [dpr, setDpr] = useState(props.mobile ? 1.25 : 1.6);
+  const [dpr, setDpr] = useState(props.mobile ? 1.25 : 1.5);
   const [hq, setHq] = useState(!props.mobile);
   const [running, setRunning] = useState(true);
   const focus = useMemo(() => new THREE.Vector3(0.05, 0.22, -0.08), []);
@@ -77,6 +96,7 @@ export default function Scene(props: SceneProps) {
   return (
     <Canvas
       dpr={dpr}
+      shadows
       frameloop={running ? 'always' : 'never'}
       camera={{ fov: 30, near: 0.01, far: 20, position: CAM.hero.p }}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
@@ -90,8 +110,9 @@ export default function Scene(props: SceneProps) {
           setDpr(1);
           setHq(false);
         }}
-        onIncline={() => setDpr(props.mobile ? 1.5 : 1.75)}
+        onIncline={() => setDpr(props.mobile ? 1.5 : 1.6)}
       />
+      {!props.mobile && <SoftShadows size={26} samples={10} focus={0.3} />}
       <Setting {...props} focus={focus} />
       <Effects hq={hq} mobile={props.mobile} focus={focus} />
     </Canvas>
@@ -99,16 +120,43 @@ export default function Scene(props: SceneProps) {
 }
 
 // Cinematic finish: focus pulls (desktop), candle bloom, vignette, filmic tone mapping.
+// Photographic finish: contact occlusion, focus pulls (desktop), candle bloom, vignette, AgX tone mapping (soft,
+// film-like highlight roll-off — candle flames go to warm white instead of clipping to flat yellow).
 function Effects({ hq, mobile, focus }: { hq: boolean; mobile: boolean; focus: THREE.Vector3 }) {
   const dof = useRef<DepthOfFieldEffect>(null);
   useFrame(() => {
     if (dof.current && dof.current.target !== focus) dof.current.target = focus;
   });
+  const tmq = qa('tm');
+  const mode = tmq === 'aces' ? ToneMappingMode.ACES_FILMIC : tmq === 'neutral' ? ToneMappingMode.NEUTRAL : ToneMappingMode.AGX;
+  const fxOff = qa('fx') === '0';
+  // Guard: a razor-sharp highlight can overflow the half-float buffer (Inf); bloom would then smear it into a black
+  // frame. Clamp HDR (and drop NaNs) before anything else reads the image.
+  const clampPass = useMemo(
+    () =>
+      new ShaderPass(
+        new THREE.ShaderMaterial({
+          uniforms: { inputBuffer: { value: null } },
+          vertexShader: 'varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 1.0, 1.0); }',
+          fragmentShader:
+            'uniform sampler2D inputBuffer; varying vec2 vUv; void main(){ vec4 c = texture2D(inputBuffer, vUv); ' +
+            'if (any(isnan(c)) || c.r != c.r || c.g != c.g || c.b != c.b) c = vec4(0.0, 0.0, 0.0, 1.0); ' +
+            'c.rgb = min(max(c.rgb, vec3(0.0)), vec3(40.0)); gl_FragColor = c; }',
+          depthTest: false,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+        'inputBuffer',
+      ),
+    [],
+  );
   const fx = [
-    hq ? <DepthOfField key="dof" ref={dof} focusDistance={1.4} focusRange={0.6} bokehScale={1.6} resolutionScale={0.5} /> : null,
-    <Bloom key="bloom" mipmapBlur intensity={mobile ? 0.5 : 0.65} luminanceThreshold={2.4} luminanceSmoothing={0.15} radius={0.7} />,
-    <Vignette key="vig" offset={0.24} darkness={0.7} />,
-    <ToneMapping key="tm" mode={ToneMappingMode.ACES_FILMIC} />,
+    <primitive key="clamp" object={clampPass} />,
+    hq && !fxOff ? <N8AO key="ao" halfRes aoRadius={0.06} distanceFalloff={0.6} intensity={2.4} quality="medium" color="#140b06" /> : null,
+    hq && !fxOff ? <DepthOfField key="dof" ref={dof} focusDistance={1.4} focusRange={0.4} bokehScale={2} resolutionScale={0.5} /> : null,
+    qa('bl') === '0' ? null : <Bloom key="bloom" mipmapBlur intensity={mobile ? 0.55 : 0.7} luminanceThreshold={1.6} luminanceSmoothing={0.25} radius={0.72} />,
+    <Vignette key="vig" offset={0.22} darkness={0.75} />,
+    <ToneMapping key="tm" mode={mode} />,
   ].filter(Boolean) as React.JSX.Element[];
   return <EffectComposer multisampling={mobile ? 0 : 4}>{fx}</EffectComposer>;
 }
@@ -119,16 +167,21 @@ function backdropTexture() {
   c.height = 512;
   const g = c.getContext('2d') as CanvasRenderingContext2D;
   const lin = g.createLinearGradient(0, 0, 0, 512);
-  lin.addColorStop(0, '#060c17');
-  lin.addColorStop(0.45, '#0a1424');
-  lin.addColorStop(1, '#0a1424');
+  // A dark, warm dining room: near-black walls, an amber lamp glow off to the right, a fainter one to the left.
+  lin.addColorStop(0, '#060403');
+  lin.addColorStop(0.45, '#0d0907');
+  lin.addColorStop(1, '#100b08');
   g.fillStyle = lin;
   g.fillRect(0, 0, 512, 512);
-  const rad = g.createRadialGradient(330, 210, 10, 330, 210, 300);
-  rad.addColorStop(0, 'rgba(70,105,160,0.22)');
-  rad.addColorStop(1, 'rgba(70,105,160,0)');
-  g.fillStyle = rad;
-  g.fillRect(0, 0, 512, 512);
+  const glow = (x: number, y: number, r: number, a: number) => {
+    const rad = g.createRadialGradient(x, y, 4, x, y, r);
+    rad.addColorStop(0, `rgba(255,158,82,${a})`);
+    rad.addColorStop(1, 'rgba(255,158,82,0)');
+    g.fillStyle = rad;
+    g.fillRect(0, 0, 512, 512);
+  };
+  glow(360, 230, 280, 0.12);
+  glow(90, 260, 200, 0.05);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -224,38 +277,67 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
   const clip = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
 
   const mat = useMemo(() => {
-    const silver = new THREE.MeshStandardMaterial({ color: '#eef1f5', metalness: 1, roughness: 0.22, envMapIntensity: 2.2 });
-    const porcelain = new THREE.MeshPhysicalMaterial({ color: '#efece6', roughness: 0.24, clearcoat: 0.45, clearcoatRoughness: 0.12, envMapIntensity: 0.7 });
-    const navy = new THREE.MeshPhysicalMaterial({ color: '#1e3157', roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.1 });
+    // Everything is tuned for one warm light source family: a 3000 K pendant overhead + candle flames (~1900 K).
+    const smudge = smudgeTexture(70);
+    smudge.repeat.set(2, 2);
+    const silver = new THREE.MeshStandardMaterial({ color: '#f1ebe3', metalness: 1, roughness: 0.17, envMapIntensity: 1.7 });
+    const silverDouble = silver.clone();
+    silverDouble.side = THREE.DoubleSide;
+    const brass = new THREE.MeshStandardMaterial({ color: '#d0a868', metalness: 1, roughness: 1, roughnessMap: smudge, envMapIntensity: 1.5 });
+    const porcelain = new THREE.MeshPhysicalMaterial({ color: '#f5f0e7', roughness: 0.38, clearcoat: 0.9, clearcoatRoughness: 0.07, envMapIntensity: 0.85 });
+    const navy = new THREE.MeshPhysicalMaterial({ color: '#1e2e50', roughness: 0.34, metalness: 0.02, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.2 });
     const navyLine = new THREE.MeshStandardMaterial({ color: '#1B2B4A', roughness: 0.4 });
     const glass = mobile
-      ? new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transparent: true, opacity: 0.2, clearcoat: 1, depthWrite: false })
-      : new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.02, transmission: 1, thickness: 0.004, ior: 1.5, clearcoat: 1, specularIntensity: 1, dispersion: 0.35, envMapIntensity: 1.4 });
+      ? new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.04, transparent: true, opacity: 0.14, clearcoat: 1, clearcoatRoughness: 0.06, depthWrite: false, envMapIntensity: 0.9 })
+      : new THREE.MeshPhysicalMaterial({
+          color: '#ffffff', roughness: 0.015, transmission: 1, thickness: 0.004, ior: 1.5, clearcoat: 1, specularIntensity: 1,
+          dispersion: 0.25, envMapIntensity: 1.3, attenuationColor: new THREE.Color('#eef3e8'), attenuationDistance: 0.6,
+        });
     const wine = new THREE.MeshPhysicalMaterial({
-      color: '#5a0c19', roughness: 0.08, clearcoat: 1, clippingPlanes: [clip],
-      transmission: mobile ? 0 : 0.35, thickness: 0.05, attenuationColor: new THREE.Color('#4a0613'), attenuationDistance: 0.04,
+      color: '#5c0a17', roughness: 0.06, clearcoat: 1, clippingPlanes: [clip],
+      transmission: mobile ? 0 : 0.4, thickness: 0.05, attenuationColor: new THREE.Color('#4a0613'), attenuationDistance: 0.035,
     });
-    const wineSurface = new THREE.MeshPhysicalMaterial({ color: '#3d0710', roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide });
-    const wax = new THREE.MeshPhysicalMaterial({ color: '#efe8dc', roughness: 0.48, sheen: 0.4, sheenColor: new THREE.Color('#fff3df'), envMapIntensity: 0.55 });
-    const wick = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.9 });
-    const linen = new THREE.MeshStandardMaterial({ color: '#cfd8e4', roughness: 0.95, envMapIntensity: 0.45 });
-    const paper = new THREE.MeshStandardMaterial({ color: '#e9e3d9', roughness: 0.9, envMapIntensity: 0.55 });
-    const menuFace = new THREE.MeshStandardMaterial({ color: '#f2f0eb', roughness: 0.85, envMapIntensity: 0.55 });
-    const scallop = new THREE.MeshPhysicalMaterial({ envMapIntensity: 0.6, color: '#f4e9d6', roughness: 0.3, clearcoat: 0.5, sheen: 0.4, sheenColor: new THREE.Color('#fff0e0') });
-    const sear = new THREE.MeshPhysicalMaterial({ map: searTexture(), roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.6 });
-    const sauce = new THREE.MeshPhysicalMaterial({ color: '#e8d3a2', roughness: 0.1, clearcoat: 1, envMapIntensity: 0.6 });
-    const oil = new THREE.MeshPhysicalMaterial({ color: '#3b6a20', roughness: 0.08, clearcoat: 1 });
-    const leaf = new THREE.MeshStandardMaterial({ color: '#5c9a36', roughness: 0.55, side: THREE.DoubleSide });
-    const cloth = new THREE.MeshStandardMaterial({ color: '#0a1324', roughness: 0.55, metalness: 0.2, envMapIntensity: 0.25 });
-    const jus = new THREE.MeshPhysicalMaterial({ color: '#3d0f0b', roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05 });
-    const caviar = new THREE.MeshPhysicalMaterial({ color: '#0a0b0d', roughness: 0.12, clearcoat: 1, metalness: 0.2 });
-    const violet = new THREE.MeshStandardMaterial({ color: '#8466cf', roughness: 0.5, side: THREE.DoubleSide });
-    const petalWhite = new THREE.MeshStandardMaterial({ color: '#f3efe6', roughness: 0.5, side: THREE.DoubleSide });
+    const wineSurface = new THREE.MeshPhysicalMaterial({ color: '#3a0710', roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide });
+    // Ivory wax that glows from inside near the flame (emissive driven per frame by the flicker).
+    const wax = new THREE.MeshPhysicalMaterial({
+      color: '#f2e7d3', roughness: 0.5, sheen: 0.5, sheenColor: new THREE.Color('#ffe7c4'), envMapIntensity: 0.5,
+      emissive: new THREE.Color('#ff8a3a'), emissiveMap: waxGlowTexture(), emissiveIntensity: 0,
+    });
+    const wick = new THREE.MeshStandardMaterial({ color: '#141010', roughness: 0.9 });
+    const weave = linenTexture(4, 7);
+    const linen = new THREE.MeshStandardMaterial({ color: '#efe6d8', map: weave, bumpMap: weave, bumpScale: 0.25, roughness: 0.92, envMapIntensity: 0.4 });
+    const paper = new THREE.MeshStandardMaterial({ color: '#eee5d4', roughness: 0.9, envMapIntensity: 0.5 });
+    const menuFace = new THREE.MeshStandardMaterial({ color: '#f4ecdd', roughness: 0.85, envMapIntensity: 0.5 });
+    const scallop = new THREE.MeshPhysicalMaterial({ envMapIntensity: 0.6, color: '#f6ead6', roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2, sheen: 0.5, sheenColor: new THREE.Color('#fff0dc') });
+    const sear = new THREE.MeshPhysicalMaterial({ map: searTexture(), roughness: 0.55, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.6 });
+    const sauce = new THREE.MeshPhysicalMaterial({ color: '#ead6a6', roughness: 0.1, clearcoat: 1, envMapIntensity: 0.7 });
+    const oil = new THREE.MeshPhysicalMaterial({ color: '#3d6b1f', roughness: 0.06, clearcoat: 1 });
+    const leaf = new THREE.MeshStandardMaterial({ color: '#5a9634', roughness: 0.5, side: THREE.DoubleSide });
+    const cloth = new THREE.MeshStandardMaterial({ color: '#3a2618', roughness: 0.6, envMapIntensity: 0.3 });
+    const jus = new THREE.MeshPhysicalMaterial({ color: '#3a0e09', roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04 });
+    const caviar = new THREE.MeshPhysicalMaterial({ color: '#0b0b0c', roughness: 0.1, clearcoat: 1, metalness: 0.2 });
+    const violet = new THREE.MeshStandardMaterial({ color: '#8a68cf', roughness: 0.5, side: THREE.DoubleSide });
+    const petalWhite = new THREE.MeshStandardMaterial({ color: '#f5efe3', roughness: 0.5, side: THREE.DoubleSide });
     const yolk = new THREE.MeshStandardMaterial({ color: '#f2c94c', roughness: 0.6 });
     const poolMat = new THREE.MeshBasicMaterial({ map: poolTexture(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
-    const guideDash = new THREE.LineDashedMaterial({ color: '#6BA8CE', dashSize: 0.006, gapSize: 0.004, transparent: true, opacity: 0, depthWrite: false });
-    const guideLine = new THREE.LineBasicMaterial({ color: '#6BA8CE', transparent: true, opacity: 0, depthWrite: false });
-    return { silver, porcelain, navy, navyLine, glass, wine, wineSurface, wax, wick, linen, paper, menuFace, scallop, sear, sauce, oil, leaf, guideDash, guideLine, cloth, jus, caviar, violet, petalWhite, yolk, poolMat };
+    const votivePool = poolMat.clone();
+    votivePool.opacity = 0.16;
+    const votiveGlass = new THREE.MeshStandardMaterial({
+      color: '#6b3d1c', emissive: new THREE.Color('#ff8a33'), emissiveIntensity: 0.35, roughness: 0.12, metalness: 0,
+      transparent: true, opacity: 0.34, depthWrite: false, envMapIntensity: 1.4,
+    });
+    const guideDash = new THREE.LineDashedMaterial({ color: '#e2c48f', dashSize: 0.006, gapSize: 0.004, transparent: true, opacity: 0, depthWrite: false });
+    const guideLine = new THREE.LineBasicMaterial({ color: '#e2c48f', transparent: true, opacity: 0, depthWrite: false });
+    // Oiled walnut table (procedural grain; desktop gets a 2K tile).
+    const w = woodTextures(mobile);
+    const wood = new THREE.MeshPhysicalMaterial({
+      map: w.map, roughnessMap: w.roughnessMap, bumpMap: w.bumpMap, bumpScale: 0.3, roughness: 1,
+      clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.4,
+    });
+    return {
+      silver, silverDouble, brass, porcelain, navy, navyLine, glass, wine, wineSurface, wax, wick, linen, paper, menuFace, scallop, sear, sauce, oil,
+      leaf, guideDash, guideLine, cloth, jus, caviar, violet, petalWhite, yolk, poolMat, votivePool, votiveGlass, wood,
+    };
   }, [mobile, clip]);
 
   const guides = useMemo(() => {
@@ -285,7 +367,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
   // Opaque backdrop (needed so glass transmission refracts the background, not black).
   useEffect(() => {
     scene.background = tex.backdrop;
-    scene.fog = new THREE.Fog('#0a1424', 1.7, 4.4);
+    scene.fog = new THREE.Fog('#0f0a07', 1.7, 4.8);
     return () => {
       scene.fog = null;
     };
@@ -304,7 +386,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
       vertexShader: `attribute float aSize; attribute float aAlpha; varying float vA; uniform float uPx;
         void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = aSize * uPx / -mv.z; gl_Position = projectionMatrix * mv; vA = aAlpha; }`,
       fragmentShader: `uniform sampler2D uMap; uniform float uOpacity; varying float vA;
-        void main(){ vec4 c = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(vec3(0.95,0.96,1.0), c.a * vA * uOpacity); }`,
+        void main(){ vec4 c = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(vec3(1.0,0.95,0.88), c.a * vA * uOpacity); }`,
       transparent: true,
       depthWrite: false,
     });
@@ -313,18 +395,18 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
 
   // ----- far bokeh lights + candle-lit dust -----
   const atmos = useMemo(() => {
-    const NB = mobile ? 14 : 22;
+    const NB = mobile ? 7 : 11;
     const b = new THREE.BufferGeometry();
     const bp = new Float32Array(NB * 3);
     const bc = new Float32Array(NB * 3);
     const bs = new Float32Array(NB);
-    const warmC = new THREE.Color('#ffb36b');
-    const coolC = new THREE.Color('#8cc0e0');
+    // distant candles and lamps in the room — all warm, different colour temperatures
+    const pal = ['#ffb36b', '#ffc78e', '#ff9b52', '#ffd6a6'].map((h) => new THREE.Color(h));
     for (let i = 0; i < NB; i++) {
-      bp.set([(Math.random() - 0.5) * 9, 0.05 + Math.random() * 0.8, -4.5 - Math.random() * 4], i * 3);
-      const c = Math.random() < 0.62 ? warmC : coolC;
+      bp.set([(Math.random() - 0.5) * 10, 0.15 + Math.random() * 1.1, -5 - Math.random() * 4.5], i * 3);
+      const c = pal[i % pal.length];
       bc.set([c.r, c.g, c.b], i * 3);
-      bs[i] = 0.07 + Math.random() * 0.16;
+      bs[i] = 0.2 + Math.random() * 0.25;
     }
     b.setAttribute('position', new THREE.BufferAttribute(bp, 3));
     b.setAttribute('color', new THREE.BufferAttribute(bc, 3));
@@ -370,6 +452,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
     return { b, bm, d, dm };
   }, [mobile]);
   const pool = useRef<THREE.Mesh>(null);
+  const votiveRefs = useRef<(THREE.Group | null)[]>([]);
   const candleWorld = useMemo(() => new THREE.Vector3(), []);
 
   // ----- dish (seared scallops, beurre blanc, herb oil, micro-herbs) -----
@@ -440,7 +523,10 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
       tl.to(ctl.warm, { v: 1.2, duration: 60 }, 420);
       const O = (n: PieceName) => outer.current[n] as THREE.Group;
       const to = (n: PieceName, pose: Pose, at: number, dur: number, ease = 'power3.inOut') => {
-        tl.to(O(n).position, { x: pose.p[0], y: pose.p[1], z: pose.p[2], duration: dur, ease }, at);
+        // overshooting eases (back.out) only on x/z/rotation — height eases out so nothing dips through the table
+        const yEase = ease.startsWith('back') ? 'power3.out' : ease;
+        tl.to(O(n).position, { x: pose.p[0], z: pose.p[2], duration: dur, ease }, at);
+        tl.to(O(n).position, { y: pose.p[1], duration: dur, ease: yEase }, at);
         tl.to(O(n).rotation, { x: pose.r[0], y: pose.r[1], z: pose.r[2], duration: dur, ease }, at);
       };
 
@@ -503,7 +589,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
         // Reduced motion: no scroll-linked movement — show the finished, served table (final composition).
         tl.progress(1);
         ctl.steam.a = 0;
-        if (!mobile) ctl.shift.x = 1.0;
+        if (!mobile) ctl.shift.x = 0.86;
         return;
       }
       ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom bottom', scrub: mobile ? 0.8 : 1.2, animation: tl });
@@ -545,7 +631,18 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
     const f = reduced ? 1 : 0.86 + 0.08 * Math.sin(t * 9.1) + 0.06 * Math.sin(t * 23.7 + 1.3);
     if (flameCore.current) flameCore.current.scale.set(0.011 * (2 - f) * ig, 0.03 * f * ig, 1);
     if (flameGlow.current) flameGlow.current.scale.setScalar(0.13 * f * ig * (0.8 + 0.2 * wv));
-    if (candleLight.current) candleLight.current.intensity = 0.5 * f * ig * wv;
+    if (candleLight.current) candleLight.current.intensity = 0.7 * f * ig * wv;
+    mat.wax.emissiveIntensity = 0.9 * f * ig;
+    votiveRefs.current.forEach((v, i) => {
+      if (!v) return;
+      const ph = VOTIVES[i].ph;
+      const vf = reduced ? 1 : 0.86 + 0.08 * Math.sin(t * 8.3 + ph) + 0.06 * Math.sin(t * 19.1 + ph * 2.1);
+      const core = v.children[0] as THREE.Sprite;
+      const halo = v.children[1] as THREE.Sprite;
+      core.scale.set(0.008 * (2 - vf) * ig, 0.022 * vf * ig, 1);
+      halo.scale.setScalar(0.11 * vf * ig);
+    });
+    mat.votiveGlass.emissiveIntensity = 0.35 * ig;
     const cg = outer.current.candle;
     if (cg) {
       cg.getWorldPosition(candleWorld);
@@ -555,7 +652,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
         pool.current.position.z = candleWorld.z;
       }
     }
-    mat.poolMat.opacity = (mobile ? 0.3 : 0.18) * ig * f * wv;
+    mat.poolMat.opacity = (mobile ? 0.22 : 0.1) * ig * f * wv;
     const px = state.gl.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
     atmos.dm.uniforms.uTime.value = t;
     atmos.dm.uniforms.uPx.value = px;
@@ -563,7 +660,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
     atmos.dm.uniforms.uAmp.value = reduced ? 0 : ig * 0.7;
     atmos.bm.uniforms.uTime.value = t;
     atmos.bm.uniforms.uPx.value = px;
-    atmos.bm.uniforms.uAmp.value = 0.06 + 0.12 * ig;
+    atmos.bm.uniforms.uAmp.value = 0.05 + 0.08 * ig;
 
     // wine: clip in world space at the glass's surface height
     const wg = outer.current.wine;
@@ -599,7 +696,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
           const spread = 1 + life * 2.2;
           pos.setXYZ(i, Math.sin(s * 40 + t * 0.7) * 0.012 * spread + (s - 0.5) * 0.03, life * 0.17, Math.cos(s * 23 + t * 0.6) * 0.01 * spread + (s - 0.5) * 0.02);
           sz.setX(i, 0.024 + life * 0.055);
-          al.setX(i, Math.sin(life * Math.PI) * 0.16);
+          al.setX(i, Math.sin(life * Math.PI) * 0.09);
         }
         pos.needsUpdate = true;
         sz.needsUpdate = true;
@@ -623,62 +720,62 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
 
   return (
     <>
+      {/* Reflections: a warm room — the pendant overhead, lamps and other tables' candles around, one dim window. */}
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.4} position={[0, 3, 0.3]} rotation-x={Math.PI / 2} scale={[7, 5, 1]} />
-        <Lightformer form="rect" intensity={2.2} color="#b9d8ee" position={[-3, 1.2, -0.5]} rotation-y={Math.PI / 2} scale={[4, 1.6, 1]} />
-        <Lightformer form="rect" intensity={1.8} position={[3, 1.2, 0.8]} rotation-y={-Math.PI / 2} scale={[4, 1.2, 1]} />
-        <Lightformer form="circle" intensity={1.6} color="#ffc48a" position={[2.5, 0.8, -2]} scale={[1.2, 1.2, 1]} />
-        <Lightformer form="rect" intensity={1.4} position={[0, 0.9, 3]} scale={[5, 0.8, 1]} />
-        <Lightformer form="rect" intensity={0.6} position={[0, -2, 0]} rotation-x={-Math.PI / 2} scale={[6, 6, 1]} />
+        <color attach="background" args={['#0a0605']} />
+        <Lightformer form="rect" intensity={1.7} color="#ffd8ad" position={[-0.5, 3, 0.6]} rotation-x={Math.PI / 2} scale={[2.6, 2.6, 1]} />
+        <Lightformer form="ring" intensity={2.4} color="#ffd3a0" position={[-0.3, 2.4, 0.3]} rotation-x={Math.PI / 2} scale={0.7} />
+        <Lightformer form="circle" intensity={6} color="#ffad5e" position={[2.6, 0.55, -2.4]} scale={0.32} />
+        <Lightformer form="circle" intensity={5} color="#ff9e4d" position={[-2.8, 0.5, -1.8]} scale={0.28} />
+        <Lightformer form="circle" intensity={4} color="#ffc27a" position={[0.7, 0.7, 3]} scale={0.4} />
+        <Lightformer form="circle" intensity={3} color="#ffb870" position={[-1.6, 0.9, 2.6]} scale={0.3} />
+        <Lightformer form="rect" intensity={0.55} color="#6a442a" position={[0, 0.8, -3.2]} scale={[7, 1.6, 1]} />
+        <Lightformer form="rect" intensity={0.4} color="#5a3c28" position={[0, 0.8, 3.4]} rotation-y={Math.PI} scale={[7, 1.6, 1]} />
+        <Lightformer form="rect" intensity={0.3} color="#8794ad" position={[3.2, 1.2, 0.5]} rotation-y={-Math.PI / 2} scale={[1.4, 2.2, 1]} />
       </Environment>
-      <ambientLight intensity={0.18} />
-      <directionalLight position={[-0.8, 2.2, 1.2]} intensity={1.15} color="#e7efff" />
-      <directionalLight position={[1.5, 0.6, -1.5]} intensity={0.9} color="#6BA8CE" />
-      <directionalLight position={[-1.2, 0.5, -2]} intensity={0.55} color="#8cc0e0" />
+      <hemisphereLight args={['#4d3524', '#070403', 0.2]} />
+      {/* Key: a warm 3000 K pendant above the table, casting soft contact-hardening shadows. */}
+      <spotLight
+        position={[-0.5, 1.75, 0.5]}
+        angle={0.44}
+        penumbra={1}
+        intensity={5.2}
+        color="#ffd3a2"
+        distance={6}
+        decay={2}
+        castShadow={qa('sp') !== '0'}
+        shadow-mapSize={mobile ? [1024, 1024] : [2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.003}
+        shadow-camera-near={0.6}
+        shadow-camera-far={3.6}
+      />
+      {/* Warm back light (a lamp behind the table) for rims on glass, steam and silver. */}
+      <directionalLight position={[0.9, 0.75, -1.7]} intensity={0.55} color="#ffbf86" />
 
       <group ref={rig}>
-      {/* Navy linen tablecloth, fading into the dark */}
-      {mobile ? (
-        <mesh geometry={geo.table} material={mat.cloth} rotation-x={flat} position-y={-0.0012} />
-      ) : (
-        <mesh geometry={geo.table} rotation-x={flat} position-y={-0.0012}>
-          <MeshReflectorMaterial
-            resolution={1024}
-            blur={[420, 140]}
-            mixBlur={1}
-            mixStrength={1.6}
-            mixContrast={1}
-            depthScale={1.1}
-            minDepthThreshold={0.35}
-            maxDepthThreshold={1.3}
-            roughness={0.85}
-            metalness={0.35}
-            color="#0a1426"
-            mirror={0.55}
-            envMapIntensity={0.15}
-          />
-        </mesh>
-      )}
+      {/* Oiled walnut table, fading into the dark room */}
+      <mesh geometry={geo.table} material={mat.wood} rotation-x={flat} position-y={-0.0012} receiveShadow />
       <mesh ref={pool} geometry={geo.pool} material={mat.poolMat} rotation-x={flat} scale={1.5} position-y={-0.0006} />
       <points geometry={atmos.d} material={atmos.dm} frustumCulled={false} />
       {/* Charger */}
       <group ref={setOuter('charger')}>
         <group ref={setInner('charger')}>
-          <mesh geometry={geo.charger} material={mat.navy} />
-          <mesh geometry={geo.rim} material={mat.silver} rotation-x={flat} position-y={0.0118} />
+          <mesh geometry={geo.charger} material={mat.navy} castShadow receiveShadow />
+          <mesh geometry={geo.rim} material={mat.brass} rotation-x={flat} position-y={0.0118} />
         </group>
       </group>
 
       {/* Plate with the dish and its steam */}
       <group ref={setOuter('plate')}>
         <group ref={setInner('plate')}>
-          <mesh geometry={geo.plate} material={mat.porcelain} />
+          <mesh geometry={geo.plate} material={mat.porcelain} castShadow receiveShadow />
           <mesh geometry={geo.plateBand} material={mat.navyLine} rotation-x={flat} position-y={0.0233} />
           <group ref={dish} position-y={0.011}>
             <mesh geometry={geo.sauce} material={mat.sauce} scale={[1, 1, 0.78]} position-y={0.0009} />
             {dishParts.scallops.map((p, i) => (
               <group key={i} position={[p[0], 0.0018, p[2]]}>
-                <mesh geometry={geo.scallop} material={mat.scallop} />
+                <mesh geometry={geo.scallop} material={mat.scallop} castShadow receiveShadow />
                 <mesh geometry={geo.sear} material={mat.sear} position-y={0.01485} rotation-x={flat} />
               </group>
             ))}
@@ -708,22 +805,22 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
       {/* Napkin + fork */}
       <group ref={setOuter('napkin')}>
         <group ref={setInner('napkin')}>
-          <RoundedBox args={[0.115, 0.012, 0.21]} radius={0.004} smoothness={3} material={mat.linen} />
+          <RoundedBox args={[0.115, 0.012, 0.21]} radius={0.004} smoothness={3} material={mat.linen} castShadow receiveShadow />
         </group>
       </group>
       <group ref={setOuter('fork')}>
         <group ref={setInner('fork')}>
-          <mesh geometry={geo.fork} material={mat.silver} rotation-x={flat} />
+          <mesh geometry={geo.fork} material={mat.silver} rotation-x={flat} castShadow />
         </group>
       </group>
       <group ref={setOuter('knife')}>
         <group ref={setInner('knife')}>
-          <mesh geometry={geo.knife} material={mat.silver} rotation-x={flat} />
+          <mesh geometry={geo.knife} material={mat.silver} rotation-x={flat} castShadow />
         </group>
       </group>
       <group ref={setOuter('spoon')}>
         <group ref={setInner('spoon')}>
-          <mesh geometry={geo.spoon} material={mat.silver} rotation-x={flat} />
+          <mesh geometry={geo.spoon} material={mat.silverDouble} rotation-x={flat} castShadow />
         </group>
       </group>
 
@@ -744,7 +841,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
       {/* Candle */}
       <group ref={setOuter('candle')}>
         <group ref={setInner('candle')}>
-          <mesh geometry={geo.holder} material={mat.silver} />
+          <mesh geometry={geo.holder} material={mat.brass} castShadow />
           <mesh geometry={geo.wax} material={mat.wax} position-y={0.0665 + 0.056} />
           <mesh geometry={geo.wick} material={mat.wick} position-y={0.0665 + 0.112 + 0.003} />
           <sprite ref={flameGlow} position-y={0.192}>
@@ -753,14 +850,28 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
           <sprite ref={flameCore} position-y={0.1905}>
             <spriteMaterial map={tex.flame} color={[6, 4.6, 2.8]} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </sprite>
-          <pointLight ref={candleLight} position-y={0.2} color="#ffae63" intensity={0.55} distance={1.6} decay={2} />
+          <pointLight
+            ref={candleLight}
+            position-y={0.2}
+            color="#ff9c4c"
+            intensity={0.7}
+            distance={1.8}
+            decay={2}
+            castShadow={!mobile && qa('cs') !== '0'}
+            shadow-mapSize={[1024, 1024]}
+            shadow-radius={4}
+            shadow-bias={-0.004}
+            shadow-normalBias={0.005}
+            shadow-camera-near={0.01}
+            shadow-camera-far={1.8}
+          />
         </group>
       </group>
 
       {/* Menu card */}
       <group ref={setOuter('menu')}>
         <group ref={setInner('menu')}>
-          <mesh material={[mat.paper, mat.paper, mat.paper, mat.paper, mat.menuFace, mat.paper]}>
+          <mesh material={[mat.paper, mat.paper, mat.paper, mat.paper, mat.menuFace, mat.paper]} castShadow>
             <boxGeometry args={[0.1, 0.15, 0.0022]} />
           </mesh>
         </group>
@@ -768,7 +879,7 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
 
       {/* Cloche */}
       <group ref={cloche}>
-        <mesh geometry={geo.cloche} material={mat.silver} />
+        <mesh geometry={geo.cloche} material={mat.silver} castShadow />
         <mesh geometry={geo.knobNeck} material={mat.silver} position-y={0.115} />
         <mesh geometry={geo.knob} material={mat.silver} position-y={0.126} scale={[1, 0.8, 1]} />
       </group>
@@ -778,8 +889,24 @@ function Setting({ sectionRef, mobile, reduced, onReady, focus }: SettingProps) 
         <primitive key={i} object={o} />
       ))}
 
+      {/* Tea lights further down the table */}
+      {VOTIVES.map((v, i) => (
+        <group key={`v${i}`} position={v.p}>
+          <mesh geometry={geo.tumbler} material={mat.votiveGlass} scale={[0.82, 0.68, 0.82]} />
+          <group ref={(g) => { votiveRefs.current[i] = g; }} position-y={0.045}>
+            <sprite position-y={0.006}>
+              <spriteMaterial map={tex.flame} color={[6, 4.4, 2.6]} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} />
+            </sprite>
+            <sprite>
+              <spriteMaterial map={tex.glow} color="#ffa458" transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} />
+            </sprite>
+          </group>
+          <mesh geometry={geo.pool} material={mat.votivePool} rotation-x={flat} scale={0.9} position-y={0.0003} />
+        </group>
+      ))}
+
       <points geometry={atmos.b} material={atmos.bm} frustumCulled={false} />
-      <ContactShadows position={[0, -0.0004, 0]} scale={1.4} far={0.5} blur={2.4} opacity={0.75} resolution={mobile ? 256 : 512} color="#02060d" />
+      {mobile && qa('ct') !== '0' && <ContactShadows position={[0, -0.0004, 0]} scale={1.4} far={0.5} blur={2.4} opacity={0.7} resolution={256} color="#0a0503" />}
       </group>
     </>
   );
