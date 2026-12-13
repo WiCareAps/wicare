@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `rengøring ${area.name}`,
       `erhvervsrengøring ${area.name}`,
       `havepleje ${area.name}`,
-      'nord for København',
+      'København og omegn',
       'WiCare ApS',
     ],
     alternates: { canonical: `/omraader/${area.slug}/` },

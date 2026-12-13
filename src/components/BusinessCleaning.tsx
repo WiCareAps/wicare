@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { businessCopy } from '@/lib/business';
-import { areas } from '@/lib/areas';
+import AreaGroups from '@/components/AreaGroups';
 
 const icons = [Building2, Stethoscope, Store, UtensilsCrossed, DoorOpen];
 
@@ -97,15 +97,9 @@ export default function BusinessCleaning() {
 
         {/* Areas */}
         <section className="py-14 bg-light">
-          <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+          <div className="max-w-6xl mx-auto px-6 lg:px-8 text-center">
             <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold mb-8">{c.areasHeading}</h2>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {areas.map((a) => (
-                <Link key={a.slug} href={`/omraader/${a.slug}/`} className="px-4 py-2 rounded-full bg-white border border-primary/10 text-primary hover:border-accent hover:text-accent-dark transition-colors text-sm">
-                  {a.name}
-                </Link>
-              ))}
-            </div>
+            <AreaGroups />
           </div>
         </section>
 

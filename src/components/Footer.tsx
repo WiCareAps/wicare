@@ -68,6 +68,9 @@ export default function Footer() {
                   {a.name}
                 </Link>
               ))}
+              <Link href="/omraader/" className="text-accent hover:text-white transition-colors font-medium">
+                Alle områder →
+              </Link>
             </div>
           </div>
         </div>

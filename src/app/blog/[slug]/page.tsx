@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${c.title} | WiCare ApS`,
     description: c.description,
-    keywords: [post.category, 'Nord for København', 'Hellerup', 'Gentofte', 'WiCare ApS'],
+    keywords: [post.category, 'København og omegn', 'Hellerup', 'Gentofte', 'WiCare ApS'],
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
       title: c.title,

@@ -5,7 +5,7 @@
 export const businessCopy = {
   da: {
     badge: 'Erhverv',
-    h1: 'Erhvervsrengøring nord for København',
+    h1: 'Erhvervsrengøring i København og omegn',
     intro:
       'Diskret og grundig rengøring af kontorer, klinikker og showrooms – med et fast team og tidspunkter, der passer til jeres hverdag. Omfang og pris aftaler vi med jer.',
     ctaSecondary: 'Ring for en uforpligtende gennemgang',
@@ -35,7 +35,7 @@ export const businessCopy = {
       { q: 'Hvad koster erhvervsrengøring?', a: 'Det afhænger af areal, frekvens og opgaver. Vi kommer gerne forbi til en uforpligtende gennemgang og aftaler omfang og pris med jer. Vi arbejder ikke med faste pakker.' },
       { q: 'Kan I gøre rent uden for vores åbningstid?', a: 'Ja. Vi planlægger rengøringen tidligt om morgenen, om aftenen eller i weekenden efter aftale, så jeres arbejdsdag ikke forstyrres.' },
       { q: 'Får vi det samme team hver gang?', a: 'Ja. I får et fast team, så I altid ved, hvem der kommer, og så standarden er den samme ved hvert besøg.' },
-      { q: 'Hvilke områder dækker I?', a: 'Københavns nordlige forstæder: Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm og Allerød kommuner.' },
+      { q: 'Hvilke områder dækker I?', a: 'København og omegn: København (bl.a. Østerbro, Nordhavn, Indre By og Christianshavn), Frederiksberg og Dragør samt Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm, Allerød, Furesø, Fredensborg og Helsingør kommuner.' },
       { q: 'Hvordan håndterer I nøgler og adgang?', a: 'Nøgler og adgang håndteres sikkert og fortroligt, og alle vores medarbejdere er baggrundstjekkede.' },
     ],
     ctaTitle: 'Klar til en uforpligtende gennemgang?',
@@ -43,7 +43,7 @@ export const businessCopy = {
   },
   en: {
     badge: 'Business',
-    h1: 'Commercial cleaning north of Copenhagen',
+    h1: 'Commercial cleaning in Greater Copenhagen',
     intro:
       'Discreet, thorough cleaning for offices, clinics and showrooms, with a dedicated team and times that fit your working day. Scope and price are agreed with you.',
     ctaSecondary: 'Call for a no-obligation walkthrough',
@@ -73,7 +73,7 @@ export const businessCopy = {
       { q: 'What does commercial cleaning cost?', a: 'It depends on the floor area, frequency and tasks. We are happy to visit for a no-obligation walkthrough and agree the scope and price with you. We do not work with fixed packages.' },
       { q: 'Can you clean outside our opening hours?', a: 'Yes. We schedule cleaning early in the morning, in the evening or at weekends by arrangement, so your working day is not disturbed.' },
       { q: 'Do we get the same team every time?', a: 'Yes. You get a dedicated team, so you always know who is coming and the standard is the same on every visit.' },
-      { q: 'Which areas do you cover?', a: 'The northern suburbs of Copenhagen: the municipalities of Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm and Allerød.' },
+      { q: 'Which areas do you cover?', a: 'Copenhagen and the surrounding area: Copenhagen (incl. Østerbro, Nordhavn, Indre By and Christianshavn), Frederiksberg and Dragør, plus the municipalities of Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm, Allerød, Furesø, Fredensborg and Helsingør.' },
       { q: 'How do you handle keys and access?', a: 'Keys and access are handled securely and confidentially, and all our staff are background-checked.' },
     ],
     ctaTitle: 'Ready for a no-obligation walkthrough?',

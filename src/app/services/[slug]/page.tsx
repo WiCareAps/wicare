@@ -9,21 +9,21 @@ export async function generateStaticParams() {
 
 const daMeta: Record<string, { title: string; description: string; keywords: string[] }> = {
   'the-home': {
-    title: 'Rengøring til hjem & erhverv nord for København | WiCare ApS',
-    description: 'VIP hjemmerengøring og erhvervsrengøring i Hellerup, Gentofte, Charlottenlund og resten af Københavns nordlige forstæder. Diskret white-glove service med baggrundstjekket personale. Ring +45 52 72 11 02.',
-    keywords: ['rengøring Hellerup', 'hjemmerengøring Gentofte', 'erhvervsrengøring nord for København', 'rengøringsfirma nord for København', 'vinduespudsning Klampenborg', 'rengøringshjælp Charlottenlund', 'VIP rengøring Strandvejen', 'WiCare ApS'],
+    title: 'Rengøring til hjem & erhverv i København og omegn | WiCare',
+    description: 'VIP-rengøring af hjem og virksomheder i København og omegn – fra Frederiksberg til Hellerup og Gentofte. Baggrundstjekket personale. Ring +45 52 72 11 02.',
+    keywords: ['rengøring Hellerup', 'hjemmerengøring Gentofte', 'erhvervsrengøring København og omegn', 'rengøringsfirma København', 'vinduespudsning Klampenborg', 'rengøringshjælp Charlottenlund', 'VIP rengøring Strandvejen', 'WiCare ApS'],
   },
   'the-table': {
-    // Kept distinct from the homepage title ("WiCare | Privat kok & catering nord for København") so the
+    // Kept distinct from the homepage title ("Privat kok & catering i København og omegn | WiCare") so the
     // two pages don't compete for the same query: this page = the private dinner at home.
     title: 'Privat kok til middagen derhjemme | Private middage | WiCare',
     description: 'Privat kok til middagen hjemme hos dig i Hellerup, Gentofte og omegn. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Ring +45 52 72 11 02.',
     keywords: ['privat kok middag derhjemme', 'privat kok København', 'privat kok Hellerup', 'privat kok Gentofte', 'privat kok Rudersdal', 'kok til middag', 'middagsselskab kok Vedbæk', 'fine dining hjemme', 'WiCare ApS'],
   },
   'the-estate': {
-    title: 'Have & byggeri nord for København | WiCare ApS',
+    title: 'Have & byggeri i København og omegn | WiCare ApS',
     description: 'Havearbejde, anlæg og byggeprojekter i Rudersdal, Hørsholm, Hellerup og omegn. Omfang og pris aftales med dig. Ring +45 52 72 11 02.',
-    keywords: ['havepleje Rudersdal', 'havearbejde Hørsholm', 'byggeri Hellerup', 'havearbejde Charlottenlund', 'anlægsgartner nord for København', 'vedligeholdelse villa Rungsted', 'WiCare ApS'],
+    keywords: ['havepleje Rudersdal', 'havearbejde Hørsholm', 'byggeri Hellerup', 'havearbejde Charlottenlund', 'anlægsgartner København og omegn', 'vedligeholdelse villa Rungsted', 'WiCare ApS'],
   },
 };
 

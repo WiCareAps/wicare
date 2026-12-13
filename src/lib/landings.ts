@@ -31,7 +31,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Julefrokost 2026',
       h1: 'Julefrokost med privat kok',
       intro:
-        'Firmajulefrokost eller julefrokost derhjemme nord for København. Vores kok laver maden hos jer, så I kan bruge dagen på hinanden. Menu, omfang og pris aftaler vi med jer.',
+        'Firmajulefrokost eller julefrokost derhjemme i København og omegn. Vores kok laver maden hos jer, så I kan bruge dagen på hinanden. Menu, omfang og pris aftaler vi med jer.',
       ctaSecondary: 'December er travl – ring gerne i god tid',
       cardsHeading: 'Til virksomheder og private',
       cards: [
@@ -67,7 +67,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Christmas 2026',
       h1: 'Danish Christmas lunch with a private chef',
       intro:
-        'A company julefrokost or a Christmas lunch at home north of Copenhagen. Our chef cooks at your place, so you can spend the day with your guests. Menu, scope and price are agreed with you.',
+        'A company julefrokost or a Christmas lunch at home in Greater Copenhagen. Our chef cooks at your place, so you can spend the day with your guests. Menu, scope and price are agreed with you.',
       ctaSecondary: 'December gets busy – call early',
       cardsHeading: 'For companies and private hosts',
       cards: [
@@ -103,7 +103,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
   firmacatering: {
     da: {
       badge: 'Erhverv',
-      h1: 'Firmacatering nord for København',
+      h1: 'Firmacatering i København og omegn',
       intro:
         'Frokost til mødet, catering til receptionen eller middagen for jeres vigtigste kunder – lavet af vores kok, Wiktoria R., med 13+ års erfaring, bl.a. fra Michelin-restauranter og Folketinget.',
       ctaSecondary: 'Ring og fortæl om jeres arrangement',
@@ -141,7 +141,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
     },
     en: {
       badge: 'Business',
-      h1: 'Corporate catering north of Copenhagen',
+      h1: 'Corporate catering in Greater Copenhagen',
       intro:
         'Lunch for the meeting, catering for the reception or dinner for your most important clients – made by our chef, Wiktoria R., with 13+ years of experience including Michelin-starred restaurants and the Danish Parliament.',
       ctaSecondary: 'Call and tell us about your event',
@@ -185,7 +185,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Fester & selskaber',
       h1: 'Privat kok til fester og selskaber',
       intro:
-        'Fødselsdag, konfirmation, bryllup eller havefest nord for København. Vores kok, Wiktoria R., laver maden hjemme hos jer eller et sted efter jeres valg, så I kan være sammen med jeres gæster. Menu, omfang og pris aftaler vi med jer.',
+        'Fødselsdag, konfirmation, bryllup eller havefest i København og omegn. Vores kok, Wiktoria R., laver maden hjemme hos jer eller et sted efter jeres valg, så I kan være sammen med jeres gæster. Menu, omfang og pris aftaler vi med jer.',
       ctaSecondary: 'Ring og fortæl om jeres fest',
       cardsHeading: 'Til enhver anledning',
       cards: [
@@ -224,7 +224,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Parties & celebrations',
       h1: 'A private chef for parties and celebrations',
       intro:
-        'A birthday, confirmation, wedding or garden party north of Copenhagen. Our chef, Wiktoria R., cooks at your home or a venue of your choice, so you can spend the day with your guests. Menu, scope and price are agreed with you.',
+        'A birthday, confirmation, wedding or garden party in Greater Copenhagen. Our chef, Wiktoria R., cooks at your home or a venue of your choice, so you can spend the day with your guests. Menu, scope and price are agreed with you.',
       ctaSecondary: 'Call and tell us about your party',
       cardsHeading: 'For every occasion',
       cards: [
@@ -266,7 +266,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Konfirmation 2027',
       h1: 'Privat kok til konfirmationen',
       intro:
-        'Konfirmation derhjemme eller i et lokale nord for København. Vores kok, Wiktoria R., laver frokosten eller middagen, så I kan være sammen med konfirmanden og gæsterne. Menu, omfang og pris aftaler vi med jer.',
+        'Konfirmation derhjemme eller i et lokale i København og omegn. Vores kok, Wiktoria R., laver frokosten eller middagen, så I kan være sammen med konfirmanden og gæsterne. Menu, omfang og pris aftaler vi med jer.',
       ctaSecondary: 'Konfirmationerne ligger i foråret – ring gerne i god tid',
       cardsHeading: 'Til konfirmationen',
       cards: [
@@ -302,7 +302,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       badge: 'Confirmation 2027',
       h1: 'A private chef for the confirmation',
       intro:
-        'A confirmation celebration at home or at a venue north of Copenhagen. Our chef, Wiktoria R., cooks the lunch or dinner, so you can spend the day with the confirmand and your guests. Menu, scope and price are agreed with you.',
+        'A confirmation celebration at home or at a venue in Greater Copenhagen. Our chef, Wiktoria R., cooks the lunch or dinner, so you can spend the day with the confirmand and your guests. Menu, scope and price are agreed with you.',
       ctaSecondary: 'Confirmations fall in spring – call early',
       cardsHeading: 'For the confirmation',
       cards: [
@@ -341,7 +341,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
   frokostordning: {
     da: {
       badge: 'Frokostordning',
-      h1: 'Frokostordning til virksomheder nord for København',
+      h1: 'Frokostordning til virksomheder i København og omegn',
       intro:
         'Frokost til kontoret, lavet af vores køkkenhold under ledelse af vores kok, Wiktoria R., med 13+ års erfaring fra professionelle køkkener, bl.a. Michelin-restauranter og som souschef i Folketinget. Sæsonens danske råvarer og en menu, der varierer – på vilkår, vi aftaler med jeres virksomhed.',
       ctaSecondary: 'Ring og fortæl om jeres virksomhed',
@@ -375,11 +375,11 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       ],
       ctaTitle: 'Skal jeres virksomhed have frokostordning?',
       ctaDesc:
-        'Vi laver frokost til virksomheder nord for København, bl.a. i Jægersborg, Klampenborg, Nærum, Virum, Holte, Hørsholm og Allerød. Ring eller skriv, så aftaler vi en ordning, der passer jer.',
+        'Vi laver frokost til virksomheder i København og omegn – fra Østerbro, Nordhavn og Frederiksberg til Klampenborg, Lyngby, Holte, Hørsholm og Allerød. Ring eller skriv, så aftaler vi en ordning, der passer jer.',
     },
     en: {
       badge: 'Office lunch',
-      h1: 'Office lunch scheme for companies north of Copenhagen',
+      h1: 'Office lunch scheme for companies in Greater Copenhagen',
       intro:
         'Lunch for the office, made by our kitchen team led by our chef, Wiktoria R., with 13+ years in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. Seasonal Danish produce and a menu that varies – on terms agreed with your company.',
       ctaSecondary: 'Call and tell us about your company',
@@ -413,7 +413,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
       ],
       ctaTitle: 'Does your company need an office lunch scheme?',
       ctaDesc:
-        'We make lunch for companies north of Copenhagen, including Jægersborg, Klampenborg, Nærum, Virum, Holte, Hørsholm and Allerød. Call or write and we will agree a scheme that suits you.',
+        'We make lunch for companies across Greater Copenhagen – from Østerbro, Nordhavn and Frederiksberg to Klampenborg, Lyngby, Holte, Hørsholm and Allerød. Call or write and we will agree a scheme that suits you.',
     },
   },
 };
