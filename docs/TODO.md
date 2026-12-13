@@ -25,7 +25,7 @@ Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
 ## Watch (Search Console / Bing, every 2–4 weeks)
 - [x] ~~Is **/privat-kok/** indexed by Google yet?~~ Yes – indexed by 22 Nov 2026 (the old `/services/the-table/` never was).
 - [ ] **New homepage (live 13 Dec 2026)**: try it on a real iPhone (Safari) and an Android phone – scroll the whole story, tap Call/WhatsApp, switch EN/DK. Tell Claude anything that feels slow or odd.
-- [ ] **New homepage**: are the gallery photos from WiCare's own events? If yes, the captions can say so ("Fra vores arrangementer") – today they are neutral.
+- [x] ~~Are the gallery photos from WiCare's own events?~~ Yes (owner, 13 Dec 2026) – captions now say "Fra vores arrangementer".
 - [ ] Do the "catering <town>" searches climb from page 2 (positions 11–25) to page 1?
 - [ ] "erhvervsrengøring <town>" impressions will drop (titles now lead with catering) – expected; decide if that's OK.
 - [ ] GA4 key event **generate_lead** (phone/WhatsApp/email clicks) – are real leads coming in? Ignore test leads with method = `test`.
