@@ -1,15 +1,6 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/sections/Hero';
-import Services from '@/components/sections/Services';
-import Booking from '@/components/sections/Booking';
-import AreasMap from '@/components/sections/AreasMap';
-import SeasonalBanner from '@/components/sections/SeasonalBanner';
-import ExtraServices from '@/components/sections/ExtraServices';
-import ChefIntro from '@/components/ChefIntro';
-import Footer from '@/components/Footer';
-import FloatingActions from '@/components/FloatingActions';
+import HomePage from '@/components/home/HomePage';
 
-// Crawlable English homepage (Nov 2026). Same sections as "/", rendered in English because the
+// Crawlable English homepage. Same page as "/" (src/components/home/), rendered in English because the
 // LanguageProvider locks the language to English on every /en/ path.
 const title = 'Private Chef & Catering in Greater Copenhagen | WiCare';
 const description =
@@ -25,20 +16,5 @@ export const metadata = {
 };
 
 export default function HomeEn() {
-  return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <SeasonalBanner />
-        <Services />
-        <ChefIntro />
-        <ExtraServices />
-        <AreasMap />
-        <Booking />
-      </main>
-      <Footer />
-      <FloatingActions />
-    </>
-  );
+  return <HomePage />;
 }
