@@ -1,6 +1,6 @@
 # WiCare ApS
 
-> WiCare is a private chef and catering business north of Copenhagen, Denmark (Hellerup, Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm and Allerød). Our chef, Wiktoria R., has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament (Folketinget). She cooks at the client's home, office or a venue of their choice. Every menu is designed with the client – there are no fixed packages, and the price is always agreed before we start. WiCare also offers cleaning for homes and businesses, and garden & construction work, as additional services.
+> WiCare is a private chef and catering business in Copenhagen and the surrounding area (Greater Copenhagen), Denmark – from Østerbro, Nordhavn, Indre By, Christianshavn, Frederiksberg and Dragør to Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm, Allerød, Furesø and the north coast (Fredensborg and Helsingør). Our chef, Wiktoria R., has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament (Folketinget). She cooks at the client's home, office or a venue of their choice. Every menu is designed with the client – there are no fixed packages, and the price is always agreed before we start. WiCare also offers cleaning for homes and businesses, and garden & construction work, as additional services.
 
 Contact: phone/WhatsApp +45 52 72 11 02 · hello@wicare.vip · https://wicare.vip · CVR 46213270. Booking is by phone or WhatsApp (the site has a one-tap WhatsApp enquiry with a short template: occasion, date, number of guests, town); we work evenings and weekends by arrangement. The website is in Danish (default) with an English version.
 
@@ -23,7 +23,15 @@ Contact: phone/WhatsApp +45 52 72 11 02 · hello@wicare.vip · https://wicare.vi
 
 ## Areas served
 
-- [All towns we cover](https://wicare.vip/#areas): Hellerup, Skovshoved, Charlottenlund, Ordrup, Klampenborg, Gentofte, Jægersborg, Vangede, Dyssegård, Kongens Lyngby, Sorgenfri, Virum, Taarbæk, Holte, Søllerød, Nærum, Skodsborg, Vedbæk, Birkerød, Hørsholm, Rungsted and Allerød (22 towns in Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm and Allerød municipalities). Each town has its own page under https://wicare.vip/omraader/ (for example https://wicare.vip/omraader/hellerup/).
+- [All towns we cover](https://wicare.vip/omraader/): an index of every town page (also shown on the map at https://wicare.vip/#areas). 45 towns in Copenhagen and the surrounding area:
+  - Copenhagen, Frederiksberg and Dragør: Østerbro, Nordhavn, Indre By, Christianshavn, Frederiksberg and Dragør.
+  - Gentofte: Hellerup, Skovshoved, Charlottenlund, Ordrup, Klampenborg, Gentofte, Jægersborg, Vangede and Dyssegård.
+  - Lyngby-Taarbæk: Kongens Lyngby, Sorgenfri, Virum, Taarbæk and Hjortekær.
+  - Gladsaxe: Søborg.
+  - Rudersdal: Holte, Gammel Holte, Øverød, Høsterkøb, Trørød, Søllerød, Nærum, Skodsborg, Vedbæk and Birkerød.
+  - Hørsholm, Allerød and Furesø: Hørsholm, Rungsted, Allerød, Blovstrød, Lynge, Værløse and Hareskov.
+  - Fredensborg and Helsingør (the north coast): Nivå, Humlebæk, Fredensborg, Espergærde, Snekkersten, Hellebæk and Hornbæk.
+- Each town has its own page under https://wicare.vip/omraader/ (for example https://wicare.vip/omraader/hellerup/).
 
 ## Additional services
 

@@ -13,7 +13,7 @@ export interface Area {
   en: { intro: string; body: string };
 }
 
-export const areas: Area[] = [
+const baseAreas: Area[] = [
   {
     slug: 'hellerup',
     name: 'Hellerup',
@@ -376,7 +376,7 @@ export function getArea(slug: string): Area | undefined {
 // Added Sept 2026: Search Console showed "erhvervsrengøring <town>" is the single
 // biggest NON-BRAND query driving impressions (Holte 169, Skodsborg 81). Kept unique
 // per town to avoid duplicate content across the area pages.
-export const areaBusiness: Record<string, { da: string; en: string }> = {
+const baseBusiness: Record<string, { da: string; en: string }> = {
   hellerup: {
     da: 'Vi løser også erhvervsrengøring i Hellerup — kontorer, klinikker og showrooms, fra virksomhederne omkring Tuborg Havn til de mindre kontorfællesskaber langs Strandvejen. Fast skema, diskret personale og rengøring uden for åbningstid, hvis det passer jer bedre.',
     en: 'We also handle commercial cleaning in Hellerup — offices, clinics and showrooms, from the companies around Tuborg Harbour to smaller office suites along Strandvejen. Fixed schedules, discreet staff and out-of-hours cleaning if that suits you better.',
@@ -469,7 +469,7 @@ export const areaBusiness: Record<string, { da: string; en: string }> = {
 
 // Private chef & catering intro per town (Nov 2026 — dining is the main business). Unique per town
 // to avoid duplicate content across the area pages; shown first on /omraader/[slug].
-export const areaDining: Record<string, { da: string; en: string }> = {
+const baseDining: Record<string, { da: string; en: string }> = {
   hellerup: {
     da: 'Privat kok i Hellerup: vi laver middagen hjemme hos dig – fra en intim aften i lejligheden ved Tuborg Havn til selskabet i villaen på Strandvejen. Menuen sammensættes efter jeres smag, og vi rydder op bagefter.',
     en: 'Private chef in Hellerup: we cook dinner in your home – from an intimate evening in an apartment by Tuborg Harbour to a party in a villa on Strandvejen. The menu is designed around your taste, and we clean up afterwards.',
@@ -562,8 +562,8 @@ export const areaDining: Record<string, { da: string; en: string }> = {
 
 // Local depth for the 5 towns closest to Google's page one (Nov 2026): unique local text + FAQ.
 // Only facts about the towns themselves and confirmed WiCare claims — no fake references or prices.
-type DepthCopy = { heading: string; text: string[]; faq: { q: string; a: string }[] };
-export const areaDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = {
+export type DepthCopy = { heading: string; text: string[]; faq: { q: string; a: string }[] };
+const baseDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = {
   jaegersborg: {
     da: {
       heading: 'Privat kok i Jægersborg – middagen uden at stå i køkkenet',
@@ -957,3 +957,13 @@ export const areaDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = {
     },
   },
 };
+
+// ---- Dec 2026: Copenhagen + the wealthy suburbs around it (regional files in src/lib/towns/) ----
+import * as kbh from './towns/kbh';
+import * as nord from './towns/nord';
+import * as kyst from './towns/kyst';
+const regions = [kbh, nord, kyst];
+export const areas: Area[] = [...baseAreas, ...regions.flatMap((r) => r.towns)];
+export const areaBusiness: Record<string, { da: string; en: string }> = Object.assign({}, baseBusiness, ...regions.map((r) => r.business));
+export const areaDining: Record<string, { da: string; en: string }> = Object.assign({}, baseDining, ...regions.map((r) => r.dining));
+export const areaDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = Object.assign({}, baseDepth, ...regions.map((r) => r.depth));

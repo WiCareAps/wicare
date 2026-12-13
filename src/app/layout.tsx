@@ -31,22 +31,22 @@ import ContactTracking from '@/components/ContactTracking';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://wicare.vip";
 
 export const metadata: Metadata = {
-  title: "Privat kok & catering nord for København | WiCare",
-  description: "Privat kok og catering nord for København – middage, fester, firmaevents og julefrokost. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.",
-  keywords: ["privat kok", "privat kok København", "privat kok Hellerup", "privat kok Gentofte", "privat kok Rudersdal", "catering nord for København", "catering Hellerup", "firmacatering", "julefrokost catering", "kok til fest", "catering til fest", "kok ud af huset", "privat middag", "fine dining hjemme", "WiCare"],
+  title: "Privat kok & catering i København og omegn | WiCare",
+  description: "Privat kok og catering i København og omegn – middage, fester, firmaevents og julefrokost. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.",
+  keywords: ["privat kok", "privat kok København", "privat kok Hellerup", "privat kok Gentofte", "privat kok Rudersdal", "privat kok Frederiksberg", "catering København og omegn", "catering Østerbro", "catering Hellerup", "firmacatering", "julefrokost catering", "kok til fest", "catering til fest", "kok ud af huset", "privat middag", "fine dining hjemme", "WiCare"],
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   openGraph: {
     type: "website", locale: "da_DK", alternateLocale: "en_DK", siteName: "WiCare ApS",
-    title: "Privat kok & catering nord for København | WiCare",
-    description: "Privat kok og catering til middage, fester, firmaarrangementer og julefrokost i Hellerup, Gentofte, Lyngby, Rudersdal og Hørsholm. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter og Folketinget.",
+    title: "Privat kok & catering i København og omegn | WiCare",
+    description: "Privat kok og catering til middage, fester, firmaarrangementer og julefrokost i København og omegn – fra Frederiksberg og Dragør til Hellerup, Holte og Hornbæk. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter og Folketinget.",
     url: siteUrl,
     images: [{ url: "/og-chef.jpg", width: 1200, height: 630, alt: "WiCare ApS" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privat kok & catering nord for København | WiCare",
-    description: "Privat kok og catering til middage, fester, firmaarrangementer og julefrokost nord for København.",
+    title: "Privat kok & catering i København og omegn | WiCare",
+    description: "Privat kok og catering til middage, fester, firmaarrangementer og julefrokost i København og omegn.",
     images: ["/og-chef.jpg"],
   },
   robots: { index: true, follow: true },
@@ -108,7 +108,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               image: `${siteUrl}/og-chef.jpg`,
               priceRange: "$$$",
               slogan: "Discretion. Precision. Trust.",
-              description: "Privat kok og catering nord for København: private middage, fester og selskaber, firmacatering og julefrokost ved vores kok Wiktoria R., som har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Derudover rengøring til hjem og erhverv samt have & byggeri. Pris aftales altid med kunden.",
+              description: "Privat kok og catering i København og omegn – fra Indre By, Østerbro og Frederiksberg til Gentofte, Rudersdal og Nordsjælland: private middage, fester og selskaber, firmacatering og julefrokost ved vores kok Wiktoria R., som har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Derudover rengøring til hjem og erhverv samt have & byggeri. Pris aftales altid med kunden.",
               knowsLanguage: ["da", "en"],
               address: { "@type": "PostalAddress", addressLocality: "Hellerup", addressRegion: "Capital Region of Denmark", addressCountry: "DK" },
               geo: { "@type": "GeoCoordinates", latitude: 55.7320, longitude: 12.5640 },
@@ -145,7 +145,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   { name: "Rengøring – hjem & erhverv", url: `${siteUrl}/services/the-home/` },
                   { name: "Erhvervsrengøring", url: `${siteUrl}/erhvervsrengoering/` },
                   { name: "Have & byggeri", url: `${siteUrl}/services/the-estate/` },
-                ].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: s.url, areaServed: "Nordsjælland / nord for København" } })),
+                ].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: s.url, areaServed: "København og omegn / Nordsjælland" } })),
               },
             }),
           }}

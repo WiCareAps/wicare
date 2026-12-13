@@ -2,9 +2,9 @@ import LandingPage from '@/components/LandingPage';
 import { hreflang } from '@/lib/i18n/routes';
 import { landingSchemas } from '@/lib/landingMeta';
 
-const title = 'Privat kok til fester & selskaber nord for København | WiCare';
+const title = 'Privat kok til fester & selskaber i Storkøbenhavn | WiCare';
 const description =
-  'Privat kok til fødselsdag, konfirmation, bryllup og havefest nord for København. Maden laves hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
+  'Privat kok til fødselsdag, konfirmation, bryllup og havefest i København og omegn. Maden laves hos jer – menu og pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,
@@ -20,7 +20,7 @@ export const metadata = {
     'kok til fødselsdag',
     'catering fødselsdag',
     'havefest catering',
-    'selskaber nord for København',
+    'selskaber København og omegn',
     'WiCare ApS',
   ],
   alternates: { canonical: '/selskaber/', languages: hreflang('/selskaber/') },

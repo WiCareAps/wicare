@@ -11,12 +11,12 @@ const url = `${siteUrl}/privat-kok/`;
 // Kept distinct from the homepage title so the two pages don't compete: this page = the private dinner at home.
 const title = 'Privat kok til middagen derhjemme | Private middage | WiCare';
 const description =
-  'Privat kok til middagen derhjemme nord for København. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.';
+  'Privat kok til middagen derhjemme i København og omegn. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.';
 
 export const metadata = {
   title,
   description,
-  keywords: ['privat kok', 'privat kok middag derhjemme', 'privat kok København', 'privat kok Hellerup', 'privat kok Gentofte', 'privat kok Rudersdal', 'kok til middag', 'kok ud af huset', 'fine dining hjemme', 'WiCare ApS'],
+  keywords: ['privat kok', 'privat kok middag derhjemme', 'privat kok København', 'privat kok Frederiksberg', 'privat kok Hellerup', 'privat kok Gentofte', 'privat kok Rudersdal', 'kok til middag', 'kok ud af huset', 'fine dining hjemme', 'WiCare ApS'],
   alternates: { canonical: '/privat-kok/', languages: hreflang('/privat-kok/') },
   openGraph: {
     title,

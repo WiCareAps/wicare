@@ -20,7 +20,7 @@ export const privatKok: { da: Copy; en: Copy } = {
     introHeading: 'Restaurantmiddag i dit eget hjem',
     intro: [
       'En privat kok kommer hjem til dig og laver hele middagen i dit eget køkken – så du kan være vært uden at stå ved komfuret. Det passer til alt fra en middag for to til et middagsselskab med familie, venner eller forretningsforbindelser.',
-      'Hos WiCare er det vores kok, Wiktoria R., der står for maden. Hun har 13+ års erfaring fra professionelle køkkener, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Vi kommer i hele området nord for København – Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm og Allerød – og menu og pris aftales altid med dig, før vi går i gang.',
+      'Hos WiCare er det vores kok, Wiktoria R., der står for maden. Hun har 13+ års erfaring fra professionelle køkkener, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Vi kommer i hele København og omegn – fra Indre By, Østerbro og Frederiksberg til Gentofte, Rudersdal og Nordsjælland – og menu og pris aftales altid med dig, før vi går i gang.',
     ],
     stepsHeading: 'Sådan foregår det',
     steps: [
@@ -36,7 +36,7 @@ export const privatKok: { da: Copy; en: Copy } = {
       { q: 'Hvor mange gæster kan I lave mad til?', a: 'Fra en middag for to til større selskaber. Vi tilpasser menu og bemanding til antallet af gæster og anledningen.' },
       { q: 'Kan I tage hensyn til allergier og kostbehov?', a: 'Ja. Menuen tilpasses allergier, vegetarer og andre kostbehov – fortæl os om det, når vi aftaler menuen.' },
       { q: 'Hvad skal vi have i køkkenet?', a: 'Som regel er et almindeligt hjemmekøkken nok. Vi gennemgår køkkenet og eventuelt behov for ekstra udstyr med jer, når vi aftaler menuen.' },
-      { q: 'Hvilke områder kommer I i?', a: 'Hele området nord for København: Gentofte, Hellerup, Charlottenlund, Klampenborg, Kongens Lyngby, Virum, Holte, Nærum, Vedbæk, Birkerød, Hørsholm, Rungsted, Allerød og byerne omkring.' },
+      { q: 'Hvilke områder kommer I i?', a: 'Hele København og omegn: København (bl.a. Østerbro, Nordhavn, Indre By og Christianshavn), Frederiksberg, Dragør, Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm, Allerød, Furesø samt Fredensborg og Helsingør – fra Hellerup og Holte til Humlebæk, Espergærde og Hornbæk.' },
     ],
     guide: { label: 'Læs guiden: Hvad koster en privat kok?', href: '/blog/hvad-koster-en-privat-kok/' },
   },
@@ -45,7 +45,7 @@ export const privatKok: { da: Copy; en: Copy } = {
     introHeading: 'A restaurant dinner in your own home',
     intro: [
       'A private chef comes to your home and cooks the whole dinner in your own kitchen – so you can host without standing at the stove. It suits anything from a dinner for two to a dinner party with family, friends or business contacts.',
-      'At WiCare the cooking is done by our chef, Wiktoria R. She has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. We cover the whole area north of Copenhagen – Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm and Allerød – and the menu and price are always agreed with you before we start.',
+      'At WiCare the cooking is done by our chef, Wiktoria R. She has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. We cover all of Greater Copenhagen – from Indre By, Østerbro and Frederiksberg to Gentofte, Rudersdal and North Zealand – and the menu and price are always agreed with you before we start.',
     ],
     stepsHeading: 'How it works',
     steps: [
@@ -61,7 +61,7 @@ export const privatKok: { da: Copy; en: Copy } = {
       { q: 'How many guests can you cook for?', a: 'From a dinner for two to larger parties. We adapt the menu and staffing to the number of guests and the occasion.' },
       { q: 'Can you cater for allergies and dietary needs?', a: 'Yes. The menu is adapted to allergies, vegetarians and other dietary needs – just tell us when we plan the menu.' },
       { q: 'What do we need in the kitchen?', a: 'An ordinary home kitchen is usually enough. We go through the kitchen and any need for extra equipment with you when we plan the menu.' },
-      { q: 'Which areas do you cover?', a: 'The whole area north of Copenhagen: Gentofte, Hellerup, Charlottenlund, Klampenborg, Kongens Lyngby, Virum, Holte, Nærum, Vedbæk, Birkerød, Hørsholm, Rungsted, Allerød and the towns around them.' },
+      { q: 'Which areas do you cover?', a: 'All of Greater Copenhagen: Copenhagen (incl. Østerbro, Nordhavn, Indre By and Christianshavn), Frederiksberg, Dragør, Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm, Allerød, Furesø, and Fredensborg and Helsingør – from Hellerup and Holte to Humlebæk, Espergærde and Hornbæk.' },
     ],
     guide: { label: 'Read the guide: What does a private chef cost? (Danish)', href: '/blog/hvad-koster-en-privat-kok/' },
   },

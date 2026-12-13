@@ -1,9 +1,9 @@
 import LandingPage from '@/components/LandingPage';
 import { landingSchemas } from '@/lib/landingMeta';
 
-const title = 'Frokostordning til virksomheder nord for København | WiCare';
+const title = 'Frokostordning til virksomheder i Storkøbenhavn | WiCare';
 const description =
-  'Frokostordning til kontoret i Gentofte, Lyngby, Holte, Nærum og Hørsholm – sæsonens råvarer fra vores kok. Vilkår aftales med jer. Ring +45 52 72 11 02.';
+  'Frokostordning til kontoret i København, på Frederiksberg og i omegnen – sæsonens råvarer fra vores kok. Vilkår aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,

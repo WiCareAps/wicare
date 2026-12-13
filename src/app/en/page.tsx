@@ -11,9 +11,9 @@ import FloatingActions from '@/components/FloatingActions';
 
 // Crawlable English homepage (Nov 2026). Same sections as "/", rendered in English because the
 // LanguageProvider locks the language to English on every /en/ path.
-const title = 'Private Chef & Catering North of Copenhagen | WiCare';
+const title = 'Private Chef & Catering in Greater Copenhagen | WiCare';
 const description =
-  'Private chef and catering north of Copenhagen: dinners at home, corporate catering, parties and julefrokost. Chef with 13+ years incl. Michelin-starred restaurants.';
+  'Private chef & catering in Greater Copenhagen: dinners at home, corporate events, parties and julefrokost. Chef with 13+ years incl. Michelin-starred restaurants.';
 
 export const metadata = {
   title,

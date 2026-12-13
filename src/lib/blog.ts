@@ -22,9 +22,9 @@ export const posts: BlogPost[] = [
     category: "Cleaning",
     readingMins: 5,
     en: {
-      title: "How to Choose a Trusted Luxury Home Cleaning Service in North Copenhagen",
+      title: "How to Choose a Trusted Luxury Home Cleaning Service in Greater Copenhagen",
       description: "A practical guide for homeowners in Hellerup, Gentofte and the Strandvej area on choosing a discreet, reliable, high-end cleaning service.",
-      intro: "Inviting a cleaning team into your home is an act of trust. In the northern suburbs of Copenhagen, where privacy and standards matter, choosing the right partner is about far more than price. Here is what to look for.",
+      intro: "Inviting a cleaning team into your home is an act of trust. In Copenhagen and the surrounding area, where privacy and standards matter, choosing the right partner is about far more than price. Here is what to look for.",
       sections: [
         { h: "Discretion comes first", p: "The best household services are invisible. Ask how a company protects your privacy, whether staff sign confidentiality agreements, and how they handle keys and access. A serious provider will have clear answers." },
         { h: "Vetted, consistent staff", p: "A rotating cast of unfamiliar faces is the opposite of trust. Look for a service that assigns a dedicated, background-checked team to your home so they learn your preferences and your space over time." },
@@ -32,12 +32,12 @@ export const posts: BlogPost[] = [
         { h: "Respect for your belongings", p: "A professional team treats your home with care and will ask you to secure cash, jewellery and valuables before each visit. That honesty is a sign of a well-run business, not a red flag." },
         { h: "Reliability you can feel", p: "Punctuality, a quick response time, and the same standard on every visit are what separate a luxury service from an ordinary one. Ask about response times and how scheduling is handled." },
       ],
-      cta: "WiCare provides discreet, white-glove cleaning for homes and businesses across the northern suburbs of Copenhagen. Call us to arrange a no-obligation visit.",
+      cta: "WiCare provides discreet, white-glove cleaning for homes and businesses across Greater Copenhagen. Call us to arrange a no-obligation visit.",
     },
     da: {
-      title: "Sådan vælger du en betroet luksusrengøring nord for København",
+      title: "Sådan vælger du en betroet luksusrengøring i København og omegn",
       description: "En praktisk guide for boligejere i Hellerup, Gentofte og Strandvejsområdet til at vælge en diskret, pålidelig rengøringsservice i topklasse.",
-      intro: "At invitere et rengøringsteam ind i dit hjem er et udtryk for tillid. I Københavns nordlige forstæder, hvor privatliv og standarder betyder noget, handler det rette valg om langt mere end pris. Her er, hvad du skal kigge efter.",
+      intro: "At invitere et rengøringsteam ind i dit hjem er et udtryk for tillid. I København og omegn, hvor privatliv og standarder betyder noget, handler det rette valg om langt mere end pris. Her er, hvad du skal kigge efter.",
       sections: [
         { h: "Diskretion frem for alt", p: "De bedste husholdningsservices er usynlige. Spørg, hvordan virksomheden beskytter dit privatliv, om personalet underskriver fortrolighedsaftaler, og hvordan de håndterer nøgler og adgang. En seriøs udbyder har klare svar." },
         { h: "Godkendt og fast personale", p: "Skiftende ukendte ansigter er det modsatte af tillid. Vælg en service, der tildeler dit hjem et fast, baggrundstjekket team, så de lærer dine præferencer og dit hjem at kende over tid." },
@@ -45,7 +45,7 @@ export const posts: BlogPost[] = [
         { h: "Respekt for dine ejendele", p: "Et professionelt team behandler dit hjem med omhu og beder dig om at sikre kontanter, smykker og værdigenstande inden hvert besøg. Den ærlighed er tegn på en velsmurt forretning, ikke en advarsel." },
         { h: "Pålidelighed du kan mærke", p: "Punktlighed, hurtig svartid og den samme standard ved hvert besøg adskiller en luksusservice fra en almindelig. Spørg om svartider, og hvordan planlægning håndteres." },
       ],
-      cta: "WiCare leverer diskret white-glove hjemmerengøring i hele Københavns nordlige forstæder. Ring til os for at aftale et uforpligtende besøg.",
+      cta: "WiCare leverer diskret white-glove hjemmerengøring i hele København og omegn. Ring til os for at aftale et uforpligtende besøg.",
     },
   },
   {
@@ -55,7 +55,7 @@ export const posts: BlogPost[] = [
     readingMins: 6,
     en: {
       title: "Hiring a Private Chef for a Dinner Party in Hellerup & Gentofte",
-      description: "Everything you need to know about booking a private chef for an intimate dinner or celebration in the northern suburbs of Copenhagen.",
+      description: "Everything you need to know about booking a private chef for an intimate dinner or celebration in Greater Copenhagen.",
       intro: "A private chef turns an evening at home into something memorable, without the work or the cleanup. Whether it is an intimate dinner for two or a milestone celebration, here is how to get it right.",
       sections: [
         { h: "Start with the occasion", p: "A relaxed family dinner, a business evening, and a 30th birthday each call for a different menu and rhythm. Tell your chef the purpose, the number of guests, and the mood you want, and let the menu follow from there." },
@@ -67,7 +67,7 @@ export const posts: BlogPost[] = [
     },
     da: {
       title: "Lej en privat kok til middagsselskabet i Hellerup og Gentofte",
-      description: "Alt, du behøver at vide om at booke en privat kok til en intim middag eller fejring i Københavns nordlige forstæder.",
+      description: "Alt, du behøver at vide om at booke en privat kok til en intim middag eller fejring i København og omegn.",
       intro: "En privat kok forvandler en aften derhjemme til noget mindeværdigt, uden arbejdet eller oprydningen. Uanset om det er en intim middag for to eller en stor fejring, er her, hvordan du gør det rigtigt.",
       sections: [
         { h: "Start med anledningen", p: "En afslappet familiemiddag, en forretningsaften og en 30-års fødselsdag kræver hver sin menu og rytme. Fortæl din kok formålet, antallet af gæster og den stemning, du ønsker, og lad menuen følge derfra." },
@@ -85,7 +85,7 @@ export const posts: BlogPost[] = [
     readingMins: 5,
     en: {
       title: "The Strandvej Villa Maintenance Checklist",
-      description: "A seasonal checklist for keeping a luxury villa in the northern suburbs of Copenhagen in immaculate condition all year round.",
+      description: "A seasonal checklist for keeping a luxury villa in Greater Copenhagen in immaculate condition all year round.",
       intro: "A beautiful home stays beautiful through steady, well-planned care. Use this seasonal checklist to keep a villa along the Strandvej coast in its best condition, with one trusted partner handling the details.",
       sections: [
         { h: "Spring: reset the garden", p: "As the season turns, prune, plant and tidy the garden, clear winter debris, and prepare terraces and outdoor furniture for the lighter months. Early attention sets up the whole year." },
@@ -93,11 +93,11 @@ export const posts: BlogPost[] = [
         { h: "Autumn: prepare for weather", p: "Clear gutters, check drainage, and service anything that will face the colder months. A little maintenance now prevents costly surprises later." },
         { h: "Winter: keep things running", p: "Regular checks of the roof, gutters and outdoor areas, and quick repairs when needed, keep the property in good shape through the darkest months." },
       ],
-      cta: "WiCare handles garden work, landscaping and construction projects across the northern suburbs of Copenhagen, with scope and price agreed with you. Call us to plan your project.",
+      cta: "WiCare handles garden work, landscaping and construction projects across Greater Copenhagen, with scope and price agreed with you. Call us to plan your project.",
     },
     da: {
       title: "Vedligeholdelsestjeklisten til Strandvejsvillaen",
-      description: "En sæsonbestemt tjekliste til at holde en luksusvilla i Københavns nordlige forstæder i upåklagelig stand året rundt.",
+      description: "En sæsonbestemt tjekliste til at holde en luksusvilla i København og omegn i upåklagelig stand året rundt.",
       intro: "Et smukt hjem forbliver smukt gennem stabil, velplanlagt pleje. Brug denne sæsonbestemte tjekliste til at holde en villa langs Strandvejen i bedste stand, med én betroet partner til detaljerne.",
       sections: [
         { h: "Forår: nulstil haven", p: "Når sæsonen skifter, beskær, plant og ryd op i haven, fjern vinterens efterladenskaber, og gør terrasser og havemøbler klar til de lysere måneder. Tidlig opmærksomhed sætter hele året op." },
@@ -105,7 +105,7 @@ export const posts: BlogPost[] = [
         { h: "Efterår: forbered til vejret", p: "Rens tagrender, tjek afvanding, og servicér alt, der skal stå over for de koldere måneder. Lidt vedligeholdelse nu forhindrer dyre overraskelser senere." },
         { h: "Vinter: hold tingene kørende", p: "Regelmæssige tjek af tag, tagrender og udearealer og hurtige reparationer efter behov holder ejendommen i god stand gennem de mørkeste måneder." },
       ],
-      cta: "WiCare klarer havearbejde, anlæg og byggeprojekter i hele Københavns nordlige forstæder – omfang og pris aftales med dig. Ring til os for at planlægge dit projekt.",
+      cta: "WiCare klarer havearbejde, anlæg og byggeprojekter i hele København og omegn – omfang og pris aftales med dig. Ring til os for at planlægge dit projekt.",
     },
   },
   {
@@ -135,7 +135,7 @@ export const posts: BlogPost[] = [
         { h: "Et team der kender dit hjem", p: "Fordi det samme godkendte team vender tilbage hver gang, lærer de dine præferencer, dine materialer og de små ting, der gør dit hjem til dit." },
         { h: "Stille grundighed", p: "Den bedste service er diskret og diskret. Du skal mærke resultatet uden nogensinde at mærke forstyrrelsen." },
       ],
-      cta: "Oplev WiCares white-glove standard i dit hjem i hele Københavns nordlige forstæder. Ring til os for at aftale et besøg.",
+      cta: "Oplev WiCares white-glove standard i dit hjem i hele København og omegn. Ring til os for at aftale et besøg.",
     },
   },
   {
@@ -205,27 +205,27 @@ export const posts: BlogPost[] = [
     readingMins: 5,
     en: {
       title: "Why Discretion Matters When Choosing Household Services",
-      description: "For high-profile households in North Copenhagen, discretion is not a luxury but a requirement. Here is what it really means.",
-      intro: "For many households in the northern suburbs of Copenhagen, privacy is not optional. Whoever you invite into your home should understand that, and prove it in how they work.",
+      description: "For high-profile households in Greater Copenhagen, discretion is not a luxury but a requirement. Here is what it really means.",
+      intro: "For many households in Greater Copenhagen, privacy is not optional. Whoever you invite into your home should understand that, and prove it in how they work.",
       sections: [
         { h: "Privacy is part of the service", p: "True discretion means your home, your schedule and your life stay private. It should be built into how a company hires, trains and works, not added as an afterthought." },
         { h: "Trust is earned in the details", p: "How a team handles keys, access and your belongings tells you everything. Small, consistent acts of care are what build long-term trust." },
         { h: "Consistency over churn", p: "A dedicated team that returns to your home protects your privacy far better than a constant stream of new faces. Continuity is itself a form of discretion." },
         { h: "Quiet professionalism", p: "The best providers are present when you need them and invisible when you do not. That balance is the mark of a service built for discerning homes." },
       ],
-      cta: "WiCare is built on discretion, precision and trust, serving the northern suburbs of Copenhagen. Call us to start a conversation.",
+      cta: "WiCare is built on discretion, precision and trust, serving Copenhagen and the surrounding area. Call us to start a conversation.",
     },
     da: {
       title: "Hvorfor diskretion betyder noget, når du vælger hjemmeservice",
-      description: "For profilerede husstande nord for København er diskretion ikke en luksus, men et krav. Her er, hvad det virkelig betyder.",
-      intro: "For mange husstande i Københavns nordlige forstæder er privatliv ikke valgfrit. Den, du inviterer ind i dit hjem, bør forstå det og bevise det i måden, de arbejder på.",
+      description: "For profilerede husstande i København og omegn er diskretion ikke en luksus, men et krav. Her er, hvad det virkelig betyder.",
+      intro: "For mange husstande i København og omegn er privatliv ikke valgfrit. Den, du inviterer ind i dit hjem, bør forstå det og bevise det i måden, de arbejder på.",
       sections: [
         { h: "Privatliv er en del af servicen", p: "Ægte diskretion betyder, at dit hjem, din tidsplan og dit liv forbliver private. Det bør være indbygget i, hvordan en virksomhed ansætter, træner og arbejder, ikke tilføjet som en eftertanke." },
         { h: "Tillid opbygges i detaljerne", p: "Hvordan et team håndterer nøgler, adgang og dine ejendele fortæller dig alt. Små, konsekvente handlinger af omhu er det, der opbygger langvarig tillid." },
         { h: "Kontinuitet frem for udskiftning", p: "Et fast team, der vender tilbage til dit hjem, beskytter dit privatliv langt bedre end en konstant strøm af nye ansigter. Kontinuitet er i sig selv en form for diskretion." },
         { h: "Stille professionalisme", p: "De bedste udbydere er til stede, når du har brug for dem, og usynlige, når du ikke har. Den balance er kendetegnet for en service bygget til kræsne hjem." },
       ],
-      cta: "WiCare er bygget på diskretion, præcision og tillid og betjener Københavns nordlige forstæder. Ring til os for at starte en samtale.",
+      cta: "WiCare er bygget på diskretion, præcision og tillid og betjener København og omegn. Ring til os for at starte en samtale.",
     },
   },
   {
@@ -235,7 +235,7 @@ export const posts: BlogPost[] = [
     readingMins: 5,
     en: {
       title: "What does a private chef cost? What drives the price",
-      description: "Hiring a private chef north of Copenhagen: what's included and what drives the price – guests, courses, wine and date. The price is always agreed in advance.",
+      description: "Hiring a private chef in Greater Copenhagen: what's included and what drives the price – guests, courses, wine and date. The price is always agreed in advance.",
       intro: "What does a private chef cost? The honest answer is that it depends on your dinner: how many of you there are, how many courses you would like, which ingredients and wines go on the table, and which day it falls on. That is why we have no fixed packages or price lists. You tell us what you have in mind and receive a price agreed in advance, so you know exactly what it costs before you say yes. Here is what is included when you hire a private chef, what affects the price, and how to get an accurate quote.",
       sections: [
         { h: "What is included when you hire a private chef?", p: "A private chef comes to your home and cooks on site – unlike delivered catering, where the food arrives ready-made. With us it typically covers the whole evening: the menu is planned around your wishes, the season's produce and any allergies, the chef does the shopping, cooks in your kitchen and serves the courses to you and your guests. Wine pairing and extra serving staff can be arranged as needed, and afterwards the kitchen is cleaned up, so you are not left with the washing-up. At WiCare the cooking is done by our chef, Wiktoria R. She has 13+ years of experience in professional kitchens, including Michelin-starred restaurants and as sous-chef at the Danish Parliament (Folketinget)." },
@@ -243,7 +243,7 @@ export const posts: BlogPost[] = [
         { p: "Number of guests and courses: more guests means more ingredients, more preparation and often more hands in the kitchen and at the table. The same goes for the number of courses: a few courses is a different job from a long menu with many small servings." },
         { p: "Ingredients: the season's Danish vegetables, fish and meat from good suppliers are the foundation, but if you choose, say, lobster, scallops or special cuts, you will notice it in the price. Conversely, a menu built around the best of the season can deliver a high level without becoming needlessly expensive." },
         { p: "Wine and service: if you would like a wine pairing with each course, the wine and the work of putting it together are part of the price. If you would rather serve wine from your own cellar, the menu can be planned around it. A larger party may need extra serving staff." },
-        { p: "Date, location and equipment: in December, when Christmas lunches (julefrokost) are packed together, and on Friday and Saturday evenings, demand is highest, which can affect both the price and which dates are available. We work north of Copenhagen – in Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm and Allerød – and the address is part of the planning. If extra plates, glasses, tables or kitchen equipment need to be arranged, that is included in the quote as well." },
+        { p: "Date, location and equipment: in December, when Christmas lunches (julefrokost) are packed together, and on Friday and Saturday evenings, demand is highest, which can affect both the price and which dates are available. We work across Greater Copenhagen – from Indre By, Østerbro and Frederiksberg to Gentofte, Rudersdal and North Zealand – and the address is part of the planning. If extra plates, glasses, tables or kitchen equipment need to be arranged, that is included in the quote as well." },
         { h: "Private chef, restaurant or catering – which suits you?", p: "A restaurant is the obvious choice when you want to go out and nobody has to think about planning. In return, you order from a set menu, share the room with others and follow the restaurant's hours." },
         { p: "Traditional catering, where food is delivered ready-made, is practical for larger events where the food can sit on a buffet and may well be prepared in advance. Often you handle the plating, serving and clearing up yourselves." },
         { p: "A private chef brings the restaurant experience into your home: a menu created for your table, dishes cooked and served on the spot, and complete peace to be the hosts. It suits private dinners, birthdays and anniversaries, and companies that want to give clients or colleagues something special at the office. Which option gives you the most for your money depends on the size of the party and your level of ambition – which is why it makes sense to get a specific price before you decide." },
@@ -256,11 +256,11 @@ export const posts: BlogPost[] = [
         { h: "Can you cater for allergies and dietary requirements?", p: "Yes. Let us know about allergies, intolerances and, for example, vegetarian guests when you enquire, so the menu can be planned around them from the start." },
         { h: "How far in advance should we book?", p: "There is no fixed deadline, but the sooner the better – especially for December and for weekends. Give us a call to check whether your date is available." },
       ],
-      cta: "Would you like to know what your dinner will cost? Call +45 52 72 11 02 or send a WhatsApp enquiry with the occasion, date and number of guests. We will then agree the menu and the price with you – for private dinners and catering north of Copenhagen.",
+      cta: "Would you like to know what your dinner will cost? Call +45 52 72 11 02 or send a WhatsApp enquiry with the occasion, date and number of guests. We will then agree the menu and the price with you – for private dinners and catering in Greater Copenhagen.",
     },
     da: {
       title: "Hvad koster en privat kok? Det afgør prisen",
-      description: "Lej en privat kok nord for København: se, hvad der er med, og hvad der afgør prisen – gæster, retter, vin og dato. Prisen aftales altid på forhånd.",
+      description: "Lej en privat kok i København og omegn: se, hvad der er med, og hvad der afgør prisen – gæster, retter, vin og dato. Prisen aftales altid på forhånd.",
       intro: "Hvad koster en privat kok? Det ærlige svar er, at det afhænger af din middag: hvor mange I er, hvor mange retter I ønsker, hvilke råvarer og vine der skal på bordet, og hvilken dag det skal være. Derfor har vi ingen faste pakker eller prislister. Du fortæller, hvad du har i tankerne, og får en pris, der er aftalt på forhånd, så du ved, hvad det koster, før du siger ja. Her gennemgår vi, hvad der er med, når du lejer en privat kok, hvad der påvirker prisen, og hvordan du får et præcist tilbud.",
       sections: [
         { h: "Hvad er med, når du lejer en privat kok?", p: "En privat kok – eller kok ud af huset – kommer hjem til dig og laver maden på stedet. Det er noget andet end mad ud af huset, hvor maden leveres færdig. Hos os dækker det typisk hele aftenen: Menuen planlægges ud fra dine ønsker, sæsonens råvarer og eventuelle allergier, kokken køber ind, laver maden i dit køkken og serverer retterne for dig og dine gæster. Vinparring og ekstra serveringspersonale kan aftales efter behov, og bagefter bliver køkkenet ryddet op, så du ikke står med opvasken. Hos WiCare er det vores kok, Wiktoria R., der står for maden. Hun har 13+ års erfaring fra professionelle køkkener, bl.a. fra Michelin-restauranter og som souschef i Folketinget." },
@@ -268,7 +268,7 @@ export const posts: BlogPost[] = [
         { p: "Antal gæster og retter: Flere gæster betyder flere råvarer, mere forberedelse og ofte flere hænder i køkkenet og ved bordet. Det samme gælder antallet af retter: Få retter er en anden opgave end en lang menu med mange små serveringer." },
         { p: "Råvarerne: Sæsonens danske grøntsager, fisk og kød fra gode leverandører er grundlaget, men vælger du fx hummer, kammuslinger eller særlige udskæringer, kan det mærkes i prisen. Omvendt kan en menu bygget på sæsonens bedste råvarer give et højt niveau uden at blive unødigt dyr." },
         { p: "Vin og servering: Ønsker du vinparring til hver ret, indgår vinen og arbejdet med at sammensætte den i prisen. Vil du hellere servere vin fra egen kælder, kan menuen tænkes sammen med den. Til et større selskab kan der være brug for ekstra serveringspersonale." },
-        { p: "Dato, sted og udstyr: I december, hvor julefrokosterne ligger tæt, og på fredag- og lørdagsaftener er efterspørgslen størst, og det kan påvirke både prisen og hvilke datoer der er ledige. Vi arbejder nord for København – i Gentofte, Lyngby-Taarbæk, Rudersdal, Hørsholm og Allerød – og adressen indgår i planlægningen. Skal der skaffes ekstra service, glas, borde eller køkkenudstyr, kommer det også med i tilbuddet." },
+        { p: "Dato, sted og udstyr: I december, hvor julefrokosterne ligger tæt, og på fredag- og lørdagsaftener er efterspørgslen størst, og det kan påvirke både prisen og hvilke datoer der er ledige. Vi arbejder i hele København og omegn – fra Indre By, Østerbro og Frederiksberg til Gentofte, Rudersdal og Nordsjælland – og adressen indgår i planlægningen. Skal der skaffes ekstra service, glas, borde eller køkkenudstyr, kommer det også med i tilbuddet." },
         { h: "Privat kok, restaurant eller catering – hvad passer til dig?", p: "Restauranten er det oplagte valg, når I gerne vil ud, og ingen skal tænke på planlægning. Til gengæld vælger I fra et fast kort, deler lokalet med andre og følger restaurantens tider." },
         { p: "Traditionel catering – mad ud af huset – er praktisk til større arrangementer, hvor maden kan stå på en buffet og gerne må være lavet i forvejen. Ofte står I selv for anretning, servering og oprydning." },
         { p: "En privat kok giver restaurantoplevelsen hjemme hos jer: en menu lavet til netop jeres bord, retter tilberedt og serveret på stedet og fuld ro til at være værter. Det passer godt til private middage, fødselsdage og jubilæer og til virksomheder, der vil give kunder eller kolleger en særlig oplevelse i virksomheden. Hvad der giver mest for pengene, afhænger af selskabets størrelse og ambitionsniveau – derfor giver det mening at få en konkret pris, før I beslutter jer." },
@@ -281,7 +281,7 @@ export const posts: BlogPost[] = [
         { h: "Kan I tage hensyn til allergier og kostbehov?", p: "Ja. Fortæl om allergier, intolerancer og fx vegetariske gæster, når du forespørger, så menuen kan planlægges efter det fra starten." },
         { h: "Hvor langt i forvejen skal man booke?", p: "Der er ingen fast frist, men jo før, jo bedre – især i december og til weekender. Ring og hør, om din dato er ledig." },
       ],
-      cta: "Vil du vide, hvad din middag koster? Ring på +45 52 72 11 02, eller send en WhatsApp-forespørgsel med anledning, dato og antal gæster. Så aftaler vi menu og pris med dig – til private middage og catering nord for København.",
+      cta: "Vil du vide, hvad din middag koster? Ring på +45 52 72 11 02, eller send en WhatsApp-forespørgsel med anledning, dato og antal gæster. Så aftaler vi menu og pris med dig – til private middage og catering i København og omegn.",
     },
   },
 ];

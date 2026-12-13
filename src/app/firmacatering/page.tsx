@@ -2,16 +2,16 @@ import LandingPage from '@/components/LandingPage';
 import { hreflang } from '@/lib/i18n/routes';
 import { landingSchemas } from '@/lib/landingMeta';
 
-const title = 'Firmacatering nord for København – møder, receptioner & events | WiCare';
+const title = 'Firmacatering i København og omegn – møder & events | WiCare';
 const description =
-  'Firmacatering til møder, receptioner og kundearrangementer i Gentofte, Lyngby, Holte og Hørsholm. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.';
+  'Firmacatering til møder, receptioner og kundearrangementer i København og omegn. Kok med 13+ års erfaring, bl.a. fra Michelin-restauranter.';
 
 export const metadata = {
   title,
   description,
   keywords: [
     'firmacatering',
-    'firmacatering nord for København',
+    'firmacatering København og omegn',
     'catering til møder',
     'reception catering',
     'firmafrokost',
