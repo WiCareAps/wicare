@@ -4,9 +4,9 @@ import { areas } from '@/lib/areas';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wicare.vip';
 const url = `${siteUrl}/erhvervsrengoering/`;
-const title = 'Erhvervsrengøring & kontorrengøring nord for København | WiCare ApS';
+const title = 'Erhvervsrengøring i København og omegn | WiCare ApS';
 const description =
-  'Erhvervsrengøring af kontorer, klinikker og showrooms i Hellerup, Gentofte, Lyngby, Holte og Hørsholm. Fast team, uden for arbejdstid, pris aftales med jer. Ring +45 52 72 11 02.';
+  'Erhvervsrengøring og kontorrengøring i København og omegn: kontorer, klinikker og showrooms. Fast team, pris aftales med jer. Ring +45 52 72 11 02.';
 
 export const metadata = {
   title,
@@ -14,7 +14,7 @@ export const metadata = {
   keywords: [
     'erhvervsrengøring',
     'kontorrengøring',
-    'erhvervsrengøring nord for København',
+    'erhvervsrengøring København og omegn',
     'erhvervsrengøring Hellerup',
     'erhvervsrengøring Gentofte',
     'erhvervsrengøring Holte',
