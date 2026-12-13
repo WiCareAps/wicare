@@ -60,16 +60,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="da" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
       <head>
-        {/* Preload LCP hero image (responsive — mobile fetches the smaller variant) */}
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-chef.webp"
-          // @ts-expect-error responsive preload attributes
-          imagesrcset="/hero-chef-sm.webp 768w, /hero-chef.webp 1280w"
-          imagesizes="100vw"
-          fetchPriority="high"
-        />
+        {/* (Dec 2026) No hero-image preload any more: the new homepage's first screen is text over a CSS backdrop; the
+            3D scene loads after the page is idle / on the first interaction. */}
         {/* English twins live under /en/ — mark the document language before anything renders */}
         <script dangerouslySetInnerHTML={{ __html: "if(location.pathname==='/en'||location.pathname.indexOf('/en/')===0){document.documentElement.lang='en'}" }} />
         {/* Consent Mode v2 — deny non-essential storage until the visitor opts in (GDPR) */}

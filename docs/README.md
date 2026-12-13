@@ -1,10 +1,10 @@
 # WiCare – handbook (start here)
 
 Everything about the wicare.vip website in one place, so nothing gets forgotten.
-Last updated: 11 Dec 2026.
+Last updated: 13 Dec 2026 (new 3D homepage live).
 
 ## The business in one paragraph
-WiCare ApS (CVR 46213270) is a **private chef & catering business** north of Copenhagen. Main offers: private dinners at home, corporate catering, parties & celebrations, and Christmas lunches (julefrokost), cooked by our chef **Wiktoria R.** (13+ years incl. Michelin-starred restaurants and sous-chef at the Danish Parliament). Cleaning (homes & businesses) and garden & construction are **additional services**. No fixed prices – everything is agreed with the customer. Contact is call-first: **+45 52 72 11 02**, WhatsApp, **hello@wicare.vip**.
+WiCare ApS (CVR 46213270) is a **private chef & catering business** in Copenhagen and the surrounding area. Main offers: private dinners at home, corporate catering, parties & celebrations, and Christmas lunches (julefrokost), cooked by our chef **Wiktoria R.** (13+ years incl. Michelin-starred restaurants and sous-chef at the Danish Parliament). Cleaning (homes & businesses) and garden & construction are **additional services**. No fixed prices – everything is agreed with the customer. Contact is call-first: **+45 52 72 11 02**, WhatsApp, **hello@wicare.vip**.
 
 ## The documents
 | File | What's in it |
@@ -21,7 +21,7 @@ Older reports (July–Sept 2026 audits, growth plan, "get found locally" guide) 
 
 ## Key links
 - Live site: https://wicare.vip
-- Code: https://github.com/WiCareAps/wicare (branches: `main` = live, `dev` = work in progress, `redesign` = prototypes)
+- Code: https://github.com/WiCareAps/wicare (branches: `main` = live, `dev` = work in progress, `backup/live-2026-12-13` = the site before the new homepage, `demo` = where the new homepage was built, `redesign` = older prototypes)
 - Google Search Console: https://search.google.com/search-console?resource_id=sc-domain%3Awicare.vip
 - Bing Webmaster Tools: https://www.bing.com/webmasters/home?siteUrl=https://wicare.vip/
 - Google Analytics 4: https://analytics.google.com (property 543344539)

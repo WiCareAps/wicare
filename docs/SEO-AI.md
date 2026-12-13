@@ -20,12 +20,12 @@ Last updated: 11 Dec 2026.
 
 ## The rules we follow
 - **Page titles: keyword first, brand last.**
-  - Home: "Privat kok & catering nord for København | WiCare"
+  - Home: "Privat kok & catering i København og omegn | WiCare" (since 13 Dec 2026)
   - /privat-kok/: "Privat kok til middagen derhjemme | Private middage | WiCare"
   - Town pages: "Catering <town> – privat kok & mad ud af huset | WiCare" (since 11 Dec 2026; people search "catering <town>" most)
 - Every page has a unique Danish title + description, canonical URL, and structured data (LocalBusiness, Service, FAQ, Breadcrumb).
 - One topic per page – don't let two pages compete for the same search (that's why /privat-kok/ ≠ homepage).
-- 22 town pages each have their own unique text (never copy-paste between towns). 15 of them also have a longer local section + 3 FAQs (`areaDepth` in `src/lib/areas.ts`).
+- 45 area pages (index: /omraader/) each have their own unique text (never copy-paste between towns). 15 of them also have a longer local section + 3 FAQs (`areaDepth` in `src/lib/areas.ts`).
 - **English pages** live under `/en/` (home, private-chef, corporate-catering, parties, christmas-lunch). Each pair links to the other with hreflang (`da`, `en`, `x-default` = Danish). Danish stays the default; the English copy is for expats/embassies in Hellerup–Gentofte ("private chef copenhagen"). Pairs are defined in `src/lib/i18n/routes.ts` – add a pair there when a new English page is built.
 - Never link the old `/services/the-table/` – it only forwards to `/privat-kok/`.
 - After adding or renaming pages: request indexing in Search Console (~10/day limit) and submit in Bing (100/day).
@@ -34,7 +34,7 @@ Last updated: 11 Dec 2026.
 - **Cloudflare lets all AI crawlers in** (changed 18 Nov 2026): Security → Settings → "AI Crawler and Agent access policies" = Allow for search, training and agents; "Bot Preference Sync" OFF. Before this, Cloudflare blocked GPTBot, ClaudeBot, Gemini (Google-Extended), Apple, Meta, and ChatGPT/Perplexity browsing. **Don't turn blocking back on.**
 - `robots.txt` = allow everything + sitemap.
 - `/llms.txt` = plain summary of the business, services, towns and contact for AI tools.
-- Structured data names the chef (Wiktoria R.), all services and the 22 towns.
+- Structured data names the chef (Wiktoria R.), all services and the 45 areas.
 - Bing Webmaster Tools set up (ChatGPT search and Copilot use Bing's index). Its **AI Performance** report shows Copilot citations.
 - What AI assistants weigh most for "who should I hire": Google Business Profile + reviews, mentions on other sites (directories, articles), and clear facts on our own site. The first two are owner tasks.
 

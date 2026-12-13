@@ -1,11 +1,13 @@
 # Redesign demo – "Aftenen bliver til" (Dec 2026)
 
+> **Status 13 Dec 2026: approved and LIVE as the homepage** (/ and /en/). Code now lives in `src/components/home/`. Previous site backed up on branch `backup/live-2026-12-13` (+ zips). The sections below describe how it was built.
+
 **Preview (not live, noindex):** https://demo-wicare.rutkowska-wiktoria.workers.dev/demo/
 **Code:** branch `demo` (= `dev` + 3 commits) – `src/app/demo/` + package.json/package-lock.json.
 **Backup of the live site before any redesign:** branch `backup/live-2026-12-12` (= main `576b0d3`) and two zips in `~/Documents/Claude/WiCare/backups/` (source + ready-to-host static site).
 
 ## What the demo is
-A new homepage. A 3D place setting (navy charger, porcelain plate, silver cutlery, wine glass, candle, menu card) floats in candle-lit darkness and assembles itself as you scroll through the four real steps of a booking:
+A new homepage. A 3D place setting (navy charger with a brass rim, porcelain plate, silver cutlery, wine glass, candle, menu card) floats above a walnut dining table in a warm, candle-lit room and assembles itself as you scroll through the four real steps of a booking:
 1. **Menuen** – the WiCare menu card turns to the visitor.
 2. **Forberedelsen** – everything lands in place with "precision guides" (dashed lines), Michelin-style.
 3. **Aftenen** – wine is poured, a silver cloche comes down and lifts: seared scallops, steam.
@@ -13,6 +15,14 @@ A new homepage. A 3D place setting (navy charger, porcelain plate, silver cutler
 5. **Finale** – the setting moves aside for Ring / WhatsApp.
 
 Then the real sections follow: a proof strip (price agreed first · Danish quality produce · wine by arrangement · background-checked team), the 3 dining cards, Mød kokken, the coast map, the call section, one line for cleaning/garden, footer. Phones get a sticky "Ring | WhatsApp" bar instead of the floating button stack; the menu bar stays dark over the story and its button calls (tel:) instead of jumping to the bottom of the page.
+
+## v3 – "make it realistic, not fake and cold" (13 Dec 2026)
+- Warm light only: a 3000 K pendant over the table (soft, realistic shadows) + the candle (its own shadows on desktop) + tea lights in amber votives further down the table; reflections come from a warm "room" (lamps, other candles), not a blue studio.
+- Oiled **walnut table** generated in code (irregular grain, pores, plank seams) instead of the dark blue mirror.
+- Film-like colour (AgX tone mapping), contact shading (ambient occlusion), depth of field, soft bloom on flames.
+- Cutlery is bent like real flatware; the spoon has a real bowl; wax glows near the flame; brass candle holder and charger rim.
+- Page colours around the 3D are warm too: espresso black + champagne accents; the sections below stay navy (brand) with champagne accents.
+- Also synced with the live site's new 45 areas / coast map.
 
 ## How it's built (and why it stays fast and findable)
 - Next.js 15 (same site), **React Three Fiber 9 + drei 10 + three.js 0.170**, **GSAP ScrollTrigger** (one timeline scrubbed over the story) + **Lenis** smooth scroll.
