@@ -23,18 +23,18 @@ type Cfg = {
 const pages: Record<string, Cfg> = {
   'private-chef': {
     da: '/privat-kok/',
-    title: 'Private Chef for Dinner at Home in Copenhagen North | WiCare',
+    title: 'Private Chef for Dinner at Home in Copenhagen | WiCare',
     description:
-      'Hire a private chef for dinner at home north of Copenhagen. 13+ years of experience, incl. Michelin-starred restaurants and sous-chef at the Danish Parliament.',
+      'A private chef for dinner at home in Greater Copenhagen. 13+ years of experience, incl. Michelin-starred restaurants and sous-chef at the Danish Parliament.',
     keywords: ['private chef Copenhagen', 'private chef at home', 'private chef Hellerup', 'private chef Gentofte', 'hire a chef Copenhagen', 'private dinner chef', 'fine dining at home Copenhagen'],
     serviceName: 'Private chef for dinner at home',
     serviceType: 'Private chef',
   },
   'corporate-catering': {
     da: '/firmacatering/',
-    title: 'Corporate Catering North of Copenhagen | WiCare',
+    title: 'Corporate Catering in Greater Copenhagen | WiCare',
     description:
-      'Corporate catering north of Copenhagen – meeting lunches, receptions and client dinners cooked and served at your place. Price agreed with you.',
+      'Corporate catering in Greater Copenhagen – meeting lunches, receptions and client dinners cooked and served at your place. Price agreed with you.',
     keywords: ['corporate catering Copenhagen', 'office catering Lyngby', 'company lunch catering', 'reception catering Copenhagen', 'client dinner catering'],
     serviceName: 'Corporate catering',
     serviceType: 'Corporate catering',
@@ -44,7 +44,7 @@ const pages: Record<string, Cfg> = {
     da: '/selskaber/',
     title: 'Private Chef for Parties & Celebrations | WiCare',
     description:
-      'A private chef for birthdays, confirmations, weddings and garden parties north of Copenhagen – at your home or a venue. Menu and price agreed with you.',
+      'A private chef for birthdays, confirmations, weddings and garden parties in Greater Copenhagen – at your home or a venue. Menu and price agreed with you.',
     keywords: ['party catering Copenhagen', 'private chef for a party', 'birthday catering Copenhagen', 'wedding catering Copenhagen', 'garden party catering'],
     serviceName: 'Private chef for parties and celebrations',
     serviceType: 'Event catering',
@@ -54,7 +54,7 @@ const pages: Record<string, Cfg> = {
     da: '/julefrokost/',
     title: 'Danish Christmas Lunch (Julefrokost) with a Private Chef | WiCare',
     description:
-      'A company or family julefrokost north of Copenhagen, cooked at your place by our private chef. Menu and price agreed with you. Call +45 52 72 11 02.',
+      'A company or family julefrokost in Greater Copenhagen, cooked at your place by our private chef. Menu and price agreed with you. Call +45 52 72 11 02.',
     keywords: ['julefrokost catering', 'Danish Christmas lunch', 'company Christmas party Copenhagen', 'Christmas lunch catering Copenhagen', 'private chef Christmas'],
     serviceName: 'Danish Christmas lunch with a private chef',
     serviceType: 'Christmas lunch catering',
