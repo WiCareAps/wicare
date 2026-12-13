@@ -5,7 +5,10 @@ import { Phone, Menu, X } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 
-export default function Navbar() {
+// tone="dark": the 3D homepage — the header stays dark (transparent, then smoked glass once scrolled) over the
+// candle-lit story and the navy sections below it. Every other page uses the light default.
+export default function Navbar({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+  const dark = tone === 'dark';
   const { t, lh } = useLanguage();
   const navLinks = [
     // Private chef & catering is the main business (Nov 2026); other services sit under "Øvrige services".
@@ -16,6 +19,7 @@ export default function Navbar() {
     { label: t.nav.contact, href: '/#book' },
   ];
   const [scrolled, setScrolled] = useState(false);
+  const lightBar = scrolled && !dark; // white bar with navy text
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -25,27 +29,27 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? (dark ? 'bg-[#0e0a08]/75 backdrop-blur-md border-b border-white/10' : 'bg-white/95 backdrop-blur-md shadow-sm') : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={lh('/')} className="flex items-center" aria-label="WiCare ApS home">
-            <span className={`font-sans text-2xl md:text-[1.7rem] font-bold tracking-tight transition-colors duration-300 ${scrolled ? 'text-primary' : 'text-white'}`}>
-              Wi<span className={scrolled ? 'text-[#3E7CA6]' : 'text-[#6BA8CE]'}>Care</span>
+            <span className={`font-sans text-2xl md:text-[1.7rem] font-bold tracking-tight transition-colors duration-300 ${lightBar ? 'text-primary' : 'text-white'}`}>
+              Wi<span className={lightBar ? 'text-[#3E7CA6]' : 'text-[#6BA8CE]'}>Care</span>
             </span>
           </Link>
           <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
-              <Link key={link.href} href={lh(link.href)} className={`whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-300 ${scrolled ? 'text-primary hover:text-accent' : 'text-white/90 hover:text-white'}`}>{link.label}</Link>
+              <Link key={link.href} href={lh(link.href)} className={`whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-300 ${lightBar ? 'text-primary hover:text-accent' : 'text-white/90 hover:text-white'}`}>{link.label}</Link>
             ))}
           </nav>
           <div className="hidden lg:flex items-center gap-4">
-            <LanguageSwitcher />
-            <a href="tel:+4552721102" className={`flex items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors duration-300 ${scrolled ? 'text-primary hover:text-accent' : 'text-white/90 hover:text-white'}`}>
+            <LanguageSwitcher tone={dark ? 'dark' : 'light'} />
+            <a href="tel:+4552721102" className={`flex items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors duration-300 ${lightBar ? 'text-primary hover:text-accent' : 'text-white/90 hover:text-white'}`}>
               <Phone size={16} /><span>+45 52 72 11 02</span>
             </a>
-            <Link href={lh('/#book')} className="whitespace-nowrap bg-accent text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-accent-deep transition-colors duration-200 shadow-md">{t.nav.bookNow}</Link>
+            <Link href={lh('/#book')} className={`whitespace-nowrap text-sm font-medium px-6 py-2.5 rounded-full transition-colors duration-200 shadow-md ${dark ? 'bg-[#e6c590] text-[#1a120b] hover:bg-[#f1d7aa]' : 'bg-accent text-white hover:bg-accent-deep'}`}>{t.nav.bookNow}</Link>
           </div>
-          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} className={`lg:hidden transition-colors duration-300 ${scrolled ? 'text-primary' : 'text-white'}`}>
+          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} className={`lg:hidden transition-colors duration-300 ${lightBar ? 'text-primary' : 'text-white'}`}>
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
