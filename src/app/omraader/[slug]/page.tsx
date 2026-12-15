@@ -54,7 +54,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wicare.vip';
   const url = `${siteUrl}/omraader/${area.slug}/`;
   const depthFaq = areaDepth[area.slug]?.da.faq;
-  const serviceNames = ['Privat kok', 'Catering & firmacatering', 'Fester & selskaber', 'Julefrokost', 'Rengøring & erhvervsrengøring', 'Have & byggeri'];
+  const serviceNames = ['Privat kok', 'Mad ud af huset', 'Catering & firmacatering', 'Frokostordning', 'Fester & selskaber', 'Konfirmation', 'Julefrokost', 'Rengøring & erhvervsrengøring', 'Have & byggeri'];
 
   return (
     <>
@@ -84,8 +84,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-              { '@type': 'ListItem', position: 2, name: 'Områder', item: `${siteUrl}/#services` },
+              { '@type': 'ListItem', position: 1, name: 'Forside', item: `${siteUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Områder', item: `${siteUrl}/omraader/` },
               { '@type': 'ListItem', position: 3, name: area.name, item: url },
             ],
           }),
