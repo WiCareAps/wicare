@@ -1,8 +1,10 @@
 # WiCare – to-do list
 
-Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
+Last updated: 15 Dec 2026. Tick items off (or delete them) as they're done.
 
 ## Owner – biggest impact first
+- [ ] **Answer the 7 questions in the SEO report** (section 6 of "WiCare – SEO plan: what people search in our areas", 15 Dec 2026): prices ("fra … kr. pr. kuvert"?), booking lead time + minimum guests, invoice/EAN for companies, which occasions (weddings, receptions, birthdays, memorial gatherings), 3–4 sample menus from Wiktoria, does WiCare ever deliver food (e.g. frokostordning) or always cook on site, and whether to build separate erhvervsrengøring town pages. Step 2 of the SEO plan (standard town FAQ, price signal, menus, occasion pages) waits for these.
+- [ ] **Ask every caller "How did you find us?"** – GA4 only sees visitors who accept cookies, so this is the only sure way to know if SEO brings clients.
 - [ ] **Fix the CVR registration (virk.dk, MitID)**: WiCare ApS is registered with main industry **81.21.00 cleaning** and an address in **Karlslunde 2690**. Krak, De Gule Sider and Proff copy this, so the business shows up as a cleaning company south of Copenhagen. Add the secondary industry code **56.21.00 Event catering** (or make it the main one) and check the address. Then update the free Krak/De Gule Sider profile at opdater.krak.dk (category "Catering"/"Privat kok", website, phone).
 - [ ] **Join 2–3 marketplaces** (free profiles; they take a commission per booking but rank #1 for "privat kok København" and are what AI assistants quote): ChefMe (chefme.dk), Take a Chef (takeachef.com), Chefmade (chef.chefmade.dk). TasteOwl (tasteowl.dk/bliv-partner) for catering.
 - [ ] **Yelp + Trustpilot business profiles** (free). Yelp's "Top 10 Privat Kok Copenhagen" list has businesses with very few reviews – a few real reviews can get WiCare onto it.
@@ -26,7 +28,7 @@ Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
 - [x] ~~Is **/privat-kok/** indexed by Google yet?~~ Yes – indexed by 22 Nov 2026 (the old `/services/the-table/` never was).
 - [ ] **New homepage (live 13 Dec 2026)**: try it on a real iPhone (Safari) and an Android phone – scroll the whole story, tap Call/WhatsApp, switch EN/DK. Tell Claude anything that feels slow or odd.
 - [x] ~~Are the gallery photos from WiCare's own events?~~ Yes (owner, 13 Dec 2026) – captions now say "Fra vores arrangementer".
-- [ ] Do the "catering <town>" searches climb from page 2 (positions 11–25) to page 1?
+- [ ] **Mid-January 2027: re-check the SEO plan numbers** (Search Console, compare with the 15 Dec report): average position of the 16 "catering <town>" searches (today 9–38, only Jægersborg on page 1), "frokostordning <town>" (today 13–52), "privat kok københavn" (today ~37), clicks/month (today 8), first data for the 23 towns added 13 Dec.
 - [ ] "erhvervsrengøring <town>" impressions will drop (titles now lead with catering) – expected; decide if that's OK.
 - [ ] GA4 key event **generate_lead** (phone/WhatsApp/email clicks) – are real leads coming in? Ignore test leads with method = `test`.
 - [ ] Bing Webmaster Tools → **AI Performance**: is Copilot citing wicare.vip?
@@ -39,4 +41,3 @@ Last updated: 11 Dec 2026. Tick items off (or delete them) as they're done.
 - Real menu examples (only if Wiktoria wants – the old sample menu was removed on purpose).
 - Local press pitch: "Former Folketinget sous-chef cooks dinner in homes north of Copenhagen" (TV2 Kosmopol, Villabyerne, Lokalavisen Rudersdal/Lyngby) – one article = a strong backlink and something AI assistants cite.
 - English versions of more pages (town pages, FAQ, /konfirmation/) – today only home, private chef, corporate catering, parties and Christmas lunch have `/en/` URLs.
-- Deeper text (like the 5 towns done 22 Nov) for the other 15 town pages, once we see which ones get impressions.

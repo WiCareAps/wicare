@@ -9,14 +9,15 @@ import { privatKokFaqSchema } from '@/lib/privatKok';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wicare.vip';
 const url = `${siteUrl}/privat-kok/`;
 // Kept distinct from the homepage title so the two pages don't compete: this page = the private dinner at home.
-const title = 'Privat kok til middagen derhjemme | Private middage | WiCare';
+// Dec 2026: 'København' + 'lej en kok' added ("privat kok københavn" was at position ~37).
+const title = 'Privat kok i København – lej en kok til middagen | WiCare';
 const description =
-  'Privat kok til middagen derhjemme i København og omegn. Vores kok har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget.';
+  'Lej en privat kok i København og omegn. Vores kok laver middagen i jeres køkken og rydder op – 13+ års erfaring, bl.a. Michelin-restauranter og Folketinget.';
 
 export const metadata = {
   title,
   description,
-  keywords: ['privat kok', 'privat kok middag derhjemme', 'privat kok København', 'privat kok Frederiksberg', 'privat kok Hellerup', 'privat kok Gentofte', 'privat kok Rudersdal', 'kok til middag', 'kok ud af huset', 'fine dining hjemme', 'WiCare ApS'],
+  keywords: ['privat kok', 'privat kok København', 'lej en kok', 'lej en privat kok', 'privat kok middag derhjemme', 'privat kok Frederiksberg', 'privat kok Hellerup', 'privat kok Gentofte', 'privat kok Rudersdal', 'kok til middag', 'kok ud af huset', 'fine dining hjemme', 'WiCare ApS'],
   alternates: { canonical: '/privat-kok/', languages: hreflang('/privat-kok/') },
   openGraph: {
     title,

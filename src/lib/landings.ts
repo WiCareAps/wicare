@@ -51,7 +51,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/selskaber/', title: 'Fester & selskaber', desc: 'Fødselsdage, konfirmationer, bryllupper og havefester.' },
         { href: '/privat-kok/', title: 'Privat middag', desc: 'En privat kok til middagen derhjemme.' },
       ],
-      areasHeading: 'Vi kommer til jer i',
+      areasHeading: 'Julefrokost i dit område',
       faqHeading: 'Spørgsmål om julefrokost',
       faq: [
         { q: 'Hvornår skal vi booke julefrokosten?', a: 'Jo før, jo bedre. November og december er travle måneder, så ring gerne allerede nu, hvis I har en dato i tankerne.' },
@@ -87,7 +87,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/selskaber/', title: 'Parties & celebrations', desc: 'Birthdays, confirmations, weddings and garden parties.' },
         { href: '/privat-kok/', title: 'Private dinner', desc: 'A private chef for dinner at home.' },
       ],
-      areasHeading: 'We come to you in',
+      areasHeading: 'Christmas lunch in your area',
       faqHeading: 'Christmas lunch questions',
       faq: [
         { q: 'When should we book?', a: 'The sooner the better. November and December are busy, so call now if you have a date in mind.' },
@@ -207,7 +207,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/julefrokost/', title: 'Julefrokost 2026', desc: 'Julefrokost derhjemme eller i firmaet – book i god tid.' },
         { href: '/konfirmation/', title: 'Konfirmation 2027', desc: 'Konfirmationsfrokost eller -middag med privat kok.' },
       ],
-      areasHeading: 'Vi kommer til jer i',
+      areasHeading: 'Fester & selskaber i dit område',
       faqHeading: 'Spørgsmål om fester og selskaber',
       faq: [
         { q: 'Hvor mange gæster kan I lave mad til?', a: 'Vi tilpasser os jeres selskab – fra en middag for få gæster til den store fest. Fortæl os antallet af gæster, så finder vi en løsning.' },
@@ -246,7 +246,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/julefrokost/', title: 'Christmas lunch 2026', desc: 'A Christmas lunch at home or at the company – book early.' },
         { href: '/konfirmation/', title: 'Confirmation 2027', desc: 'A confirmation lunch or dinner with a private chef.' },
       ],
-      areasHeading: 'We come to you in',
+      areasHeading: 'Parties & celebrations in your area',
       faqHeading: 'Questions about parties and celebrations',
       faq: [
         { q: 'How many guests can you cook for?', a: 'We adapt to your party – from a dinner for a few guests to the big celebration. Tell us the number of guests and we will find a solution.' },
@@ -286,7 +286,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/selskaber/', title: 'Fester & selskaber', desc: 'Fødselsdage, jubilæer, bryllupper og havefester.' },
         { href: '/privat-kok/', title: 'Privat middag', desc: 'En privat kok til middagen derhjemme.' },
       ],
-      areasHeading: 'Vi kommer til jer i',
+      areasHeading: 'Konfirmation i dit område',
       faqHeading: 'Spørgsmål om konfirmation',
       faq: [
         { q: 'Hvornår skal vi booke kok til konfirmationen?', a: 'Jo før, jo bedre. Mange konfirmationer ligger de samme weekender i foråret, så ring gerne allerede nu, hvis I kender datoen.' },
@@ -322,7 +322,7 @@ export const landings: Record<LandingKey, { da: LandingCopy; en: LandingCopy }> 
         { href: '/selskaber/', title: 'Parties & celebrations', desc: 'Birthdays, anniversaries, weddings and garden parties.' },
         { href: '/privat-kok/', title: 'Private dinner', desc: 'A private chef for dinner at home.' },
       ],
-      areasHeading: 'We come to you in',
+      areasHeading: 'Confirmations in your area',
       faqHeading: 'Questions about confirmations',
       faq: [
         { q: 'When should we book a chef for the confirmation?', a: 'The sooner the better. Many confirmations fall on the same spring weekends, so call now if you know the date.' },

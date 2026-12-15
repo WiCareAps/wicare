@@ -16,7 +16,7 @@ type Copy = {
 
 export const privatKok: { da: Copy; en: Copy } = {
   da: {
-    h1: 'Privat kok til middagen derhjemme',
+    h1: 'Privat kok til middagen derhjemme i København og omegn',
     introHeading: 'Restaurantmiddag i dit eget hjem',
     intro: [
       'En privat kok kommer hjem til dig og laver hele middagen i dit eget køkken – så du kan være vært uden at stå ved komfuret. Det passer til alt fra en middag for to til et middagsselskab med familie, venner eller forretningsforbindelser.',
@@ -41,7 +41,7 @@ export const privatKok: { da: Copy; en: Copy } = {
     guide: { label: 'Læs guiden: Hvad koster en privat kok?', href: '/blog/hvad-koster-en-privat-kok/' },
   },
   en: {
-    h1: 'A private chef for dinner at home',
+    h1: 'Private chef for dinner at home in Greater Copenhagen',
     introHeading: 'A restaurant dinner in your own home',
     intro: [
       'A private chef comes to your home and cooks the whole dinner in your own kitchen – so you can host without standing at the stove. It suits anything from a dinner for two to a dinner party with family, friends or business contacts.',
