@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Sparkles, ChefHat, Wrench, Phone, MapPin, CheckCircle2, Building2, PartyPopper } from 'lucide-react';
+import { Sparkles, ChefHat, Wrench, Phone, MapPin, CheckCircle2, Building2, PartyPopper, Cake, TreePine, Salad, Gift } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
@@ -11,10 +11,19 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { waEnquiry } from '@/lib/whatsapp';
 
 // Private chef & catering is the main business (Nov 2026); cleaning + garden are additional services.
-const diningCards = [
-  { href: '/privat-kok/', Icon: ChefHat, da: 'Private middage', en: 'Private dinners' },
-  { href: '/firmacatering/', Icon: Building2, da: 'Firmacatering', en: 'Corporate catering' },
-  { href: '/selskaber/', Icon: PartyPopper, da: 'Fester & selskaber', en: 'Parties & celebrations' },
+// Dec 2026 (SEO step 1): the cards are named after what people search with the town name
+// ("catering / mad ud af huset / frokostordning / julefrokost <town>"), split into private hosts and companies.
+type Card = { href: string; Icon: typeof ChefHat; da: { t: string; d: string }; en: { t: string; d: string } };
+const privateCards: Card[] = [
+  { href: '/privat-kok/', Icon: ChefHat, da: { t: 'Privat kok & mad ud af huset', d: 'Middag i flere retter, lavet i jeres eget køkken.' }, en: { t: 'Private chef & dinner at home', d: 'A multi-course dinner cooked in your own kitchen.' } },
+  { href: '/selskaber/', Icon: PartyPopper, da: { t: 'Catering til fester & selskaber', d: 'Fødselsdage, jubilæer, bryllupper og havefester.' }, en: { t: 'Catering for parties & celebrations', d: 'Birthdays, anniversaries, weddings and garden parties.' } },
+  { href: '/konfirmation/', Icon: Cake, da: { t: 'Konfirmation', d: 'Konfirmationsfrokost eller\u00A0-middag derhjemme.' }, en: { t: 'Confirmation', d: 'A confirmation lunch or dinner at home.' } },
+  { href: '/julefrokost/', Icon: TreePine, da: { t: 'Julefrokost', d: 'Familiens julefrokost derhjemme.' }, en: { t: 'Christmas lunch', d: 'The family Christmas lunch at home.' } },
+];
+const businessCards: Card[] = [
+  { href: '/frokostordning/', Icon: Salad, da: { t: 'Frokostordning', d: 'Frokost til kontoret – ordningen aftales med jer.' }, en: { t: 'Office lunch scheme', d: 'Lunch for the office – the arrangement is agreed with you.' } },
+  { href: '/firmacatering/', Icon: Building2, da: { t: 'Firmacatering', d: 'Møder, receptioner og kundearrangementer.' }, en: { t: 'Corporate catering', d: 'Meetings, receptions and client events.' } },
+  { href: '/julefrokost/', Icon: Gift, da: { t: 'Firmajulefrokost', d: 'Julefrokost for hele virksomheden med privat kok.' }, en: { t: 'Company Christmas lunch', d: 'A Christmas lunch for the whole company with a private chef.' } },
 ];
 const extraCards = [
   { href: '/services/the-home/', Icon: Sparkles, da: 'Rengøring – hjem & erhverv', en: 'Cleaning – Homes & Businesses' },
@@ -31,22 +40,28 @@ export default function AreaLanding({ slug }: { slug: string }) {
   const wa = waEnquiry(locale, { town: area.name });
   const depth = areaDepth[area.slug]?.[locale === 'da' ? 'da' : 'en'];
   const nearby = area.nearby.map(getArea).filter(Boolean);
+  const nearbyNames = nearby.map((n) => n!.name);
   const biz = areaBusiness[area.slug]?.[locale === 'da' ? 'da' : 'en'];
   const dining = areaDining[area.slug]?.[locale === 'da' ? 'da' : 'en'] ?? c.intro;
 
   const L = da
     ? {
         h1a: 'Privat kok & catering i',
-        servicesHeading: 'Til enhver anledning i',
+        privBadge: 'Til private',
+        servicesHeading: 'Mad ud af huset og catering i',
+        servicesLead: 'Mad ud af huset hos WiCare betyder, at vores kok kommer til jer, laver maden i jeres køkken og rydder op bagefter – I skal bare være værter.',
+        dinBizBadge: 'Til virksomheder',
+        dinBizHeading: 'Frokostordning og firmacatering i',
+        dinBizText: (town: string) => `Til virksomheder i ${town} laver vi frokostordning til kontoret, catering til møder, receptioner og kundearrangementer og firmajulefrokost for hele virksomheden. Omfang, form og pris aftaler vi med jer – ingen faste pakker.`,
+        dinBizNearby: (list: string) => `Vi kommer også til virksomheder i ${list}.`,
+        and: 'og',
         whyHeading: 'Øvrige services i',
         ctaTitle: 'Planlægger du en middag eller et arrangement i',
         ctaDesc: 'Ring til os, så sammensætter vi en menu til din anledning.',
         learnMore: 'Læs mere',
         nearbyHeading: 'Vi betjener også',
         allAreas: 'Alle områder',
-        trust1: 'Kok med 13+ års erfaring',
-        trust2: 'Menu efter dine ønsker',
-        trust3: 'Også aftener og weekender',
+        trust: ['Kok med 13+ års erfaring', 'Maden laves hos jer', 'Vi rydder op bagefter', 'Også aftener og weekender'],
         bizBadge: 'Erhverv',
         bizHeading: 'Erhvervsrengøring i',
         bizMore: 'Læs mere om erhvervsrengøring',
@@ -54,16 +69,21 @@ export default function AreaLanding({ slug }: { slug: string }) {
       }
     : {
         h1a: 'Private Chef & Catering in',
-        servicesHeading: 'For every occasion in',
+        privBadge: 'For private hosts',
+        servicesHeading: 'Private chef and catering in',
+        servicesLead: 'With WiCare, our chef comes to you, cooks in your kitchen and cleans up afterwards – all you have to do is host.',
+        dinBizBadge: 'For companies',
+        dinBizHeading: 'Office lunch and corporate catering in',
+        dinBizText: (town: string) => `For companies in ${town} we provide office lunch schemes, catering for meetings, receptions and client events, and the company Christmas lunch. Scope, format and price are agreed with you – no fixed packages.`,
+        dinBizNearby: (list: string) => `We also serve companies in ${list}.`,
+        and: 'and',
         whyHeading: 'Additional services in',
         ctaTitle: 'Planning a dinner or an event in',
         ctaDesc: 'Call us and we will put together a menu for your occasion.',
         learnMore: 'Learn more',
         nearbyHeading: 'We also serve',
         allAreas: 'All areas',
-        trust1: 'Chef with 13+ years of experience',
-        trust2: 'Menu to your wishes',
-        trust3: 'Evenings and weekends too',
+        trust: ['Chef with 13+ years of experience', 'Cooked at your place', 'We clean up afterwards', 'Evenings and weekends too'],
         bizBadge: 'Business',
         bizHeading: 'Commercial cleaning in',
         bizMore: 'More about commercial cleaning',
@@ -94,38 +114,81 @@ export default function AreaLanding({ slug }: { slug: string }) {
               </a>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-8 text-white/70 text-sm">
-              <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-accent" />{L.trust1}</span>
-              <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-accent" />{L.trust2}</span>
-              <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-accent" />{L.trust3}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section className="py-16">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold text-center mb-10">
-              {L.servicesHeading} {area.name}
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {diningCards.map(({ href, Icon, da: nda, en: nen }) => (
-                <Link key={href} href={href} className="group bg-light rounded-2xl p-7 hover:shadow-lg transition-all">
-                  <div className="w-14 h-14 rounded-2xl bg-accent/15 flex items-center justify-center mb-5">
-                    <Icon size={28} className="text-accent-dark" />
-                  </div>
-                  <h3 className="font-serif text-xl text-primary font-semibold mb-2">{da ? nda : nen}</h3>
-                  <span className="text-accent-dark font-medium text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                    {L.learnMore} →
-                  </span>
-                </Link>
+              {L.trust.map((x) => (
+                <span key={x} className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-accent" />{x}</span>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Local depth (5 towns closest to page one, Nov 2026): unique local text + FAQ */}
+        {/* Private hosts: what people search with the town name (catering, mad ud af huset, konfirmation, julefrokost) */}
+        <section className="py-16">
+          <div className="max-w-6xl mx-auto px-6 lg:px-8">
+            <p className="text-accent-dark text-xs tracking-widest uppercase font-semibold mb-3 text-center">{L.privBadge}</p>
+            <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold text-center mb-4">
+              {L.servicesHeading} {area.name}
+            </h2>
+            <p className="text-gray-700 text-lg leading-relaxed text-center max-w-3xl mx-auto mb-10">{L.servicesLead}</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {privateCards.map(({ href, Icon, da: cda, en: cen }) => {
+                const x = da ? cda : cen;
+                return (
+                  <Link key={href} href={href} className="group flex gap-4 sm:block bg-light rounded-2xl p-5 sm:p-7 hover:shadow-lg transition-all">
+                    <div className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-xl sm:rounded-2xl bg-accent/15 flex items-center justify-center sm:mb-5">
+                      <Icon size={24} className="text-accent-dark sm:w-7 sm:h-7" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg sm:text-xl text-primary font-semibold mb-1 sm:mb-2">{x.t}</h3>
+                      <p className="text-gray-600 leading-relaxed mb-2 sm:mb-3">{x.d}</p>
+                      <span className="text-accent-dark font-medium text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        {L.learnMore} →
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Companies: frokostordning / firmacatering / firmajulefrokost <town> */}
+        <section data-loc="business-dining" className="py-16 bg-light">
+          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+            <p className="text-accent-dark text-xs tracking-widest uppercase font-semibold mb-3 text-center">{L.dinBizBadge}</p>
+            <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold text-center mb-4">
+              {L.dinBizHeading} {area.name}
+            </h2>
+            <p className="text-gray-700 text-lg leading-relaxed text-center max-w-3xl mx-auto">{L.dinBizText(area.name)}</p>
+            {nearbyNames.length > 0 && (
+              <p className="text-gray-600 leading-relaxed text-center max-w-3xl mx-auto mt-3">
+                {L.dinBizNearby(nearbyNames.length > 1 ? `${nearbyNames.slice(0, -1).join(', ')} ${L.and} ${nearbyNames.at(-1)}` : nearbyNames[0])}
+              </p>
+            )}
+            <div className="grid md:grid-cols-3 gap-4 md:gap-6 mt-10">
+              {businessCards.map(({ href, Icon, da: cda, en: cen }) => {
+                const x = da ? cda : cen;
+                return (
+                  <Link key={href + x.t} href={href} className="group flex gap-4 md:block bg-white rounded-2xl p-5 md:p-7 hover:shadow-lg transition-all">
+                    <div className="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-xl bg-accent/15 flex items-center justify-center md:mb-4">
+                      <Icon size={22} className="text-accent-dark" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg md:text-xl text-primary font-semibold mb-1 md:mb-2">{x.t}</h3>
+                      <p className="text-gray-600 leading-relaxed mb-2 md:mb-3">{x.d}</p>
+                      <span className="text-accent-dark font-medium text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        {L.learnMore} →
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Local depth: unique local text + FAQ (all 45 towns since Dec 2026) */}
         {depth && (
-          <section className="pb-16">
+          <section className="py-16">
             <div className="max-w-3xl mx-auto px-6 lg:px-8">
               <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold text-center mb-6">{depth.heading}</h2>
               {depth.text.map((para) => (
