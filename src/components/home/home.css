@@ -9,7 +9,10 @@ html.lenis body { height: auto; }
 .story { position: relative; background: #0e0a08; color: #fff; isolation: isolate; }
 
 /* ---- pinned stage (canvas + atmosphere) ---- */
-.story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; }
+/* Heights are capped at 16px per svh (100svh ≤ 1600px). Googlebot renders in a very tall viewport and then grows it to the
+   page height; with uncapped svh beats the page grew with every step (15k → 117k → 290k px) and Search Console's live test
+   and "Request indexing" failed for / and /en/ (Dec 2026). Real screens up to 1600px tall are unaffected. */
+.story-stage { position: sticky; top: 0; height: 100vh; height: min(100svh, 1600px); overflow: hidden; z-index: 0; }
 .stage-poster {
   position: absolute; inset: 0;
   background:
@@ -42,10 +45,10 @@ html.lenis body { height: auto; }
 }
 
 /* ---- text flow over the stage ---- */
-.story-flow { position: relative; z-index: 10; margin-top: -100vh; margin-top: -100svh; overflow-x: hidden; overflow-x: clip; }
+.story-flow { position: relative; z-index: 10; margin-top: -100vh; margin-top: max(-100svh, -1600px); overflow-x: hidden; overflow-x: clip; }
 .story-beat { position: relative; display: flex; align-items: center; }
-.story-hero { height: 100vh; height: 100svh; }
-.story-chapter, .story-finale { min-height: 120vh; min-height: 120svh; }
+.story-hero { height: 100vh; height: min(100svh, 1600px); }
+.story-chapter, .story-finale { min-height: 120vh; min-height: min(120svh, 1920px); }
 .story-col { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
 @media (min-width: 1024px) { .story-col { padding: 0 3.5rem; } }
 .hero-text { max-width: 44rem; }
@@ -150,7 +153,7 @@ html.lenis body { height: auto; }
 /* ---- phones: text sits low on a soft panel, the 3D floats above it ---- */
 @media (max-width: 767px) {
   .story-hero { align-items: flex-end; padding-bottom: 4.75rem; }
-  .story-chapter, .story-finale { align-items: flex-end; padding-bottom: 9vh; }
+  .story-chapter, .story-finale { align-items: flex-end; padding-bottom: 9vh; padding-bottom: min(9vh, 144px); }
   .chapter-text, .hero-text {
     margin: 0 -1.5rem; padding: 3rem 1.5rem 0;
     background: linear-gradient(180deg, rgba(14, 10, 8, 0) 0%, rgba(14, 10, 8, 0.82) 22%, rgba(14, 10, 8, 0.92) 100%);
