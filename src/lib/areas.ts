@@ -956,6 +956,189 @@ const baseDepth: Record<string, { da: DepthCopy; en: DepthCopy }> = {
       ],
     },
   },
+  // Dec 2026 (SEO step 1): local depth for the 7 original towns that had none. Landmarks web-checked 15 Dec 2026.
+  skovshoved: {
+    da: {
+      heading: 'Privat kok i Skovshoved – middag i den gamle fiskerlandsby',
+      text: [
+        'Skovshoved er den gamle fiskerlandsby ved Strandvejen, med Skovshoved Havn og Arne Jacobsens hvide tankstation, der stadig er i drift ved havnen. I husene i de smalle stræder og i villaerne langs kysten holdes der middage, sommerfester og fødselsdage, hvor værterne helst vil være sammen med gæsterne.',
+        'Vores kok, Wiktoria R., kommer hjem til jer i Skovshoved, laver maden i jeres køkken og serverer efter aftale. Menuen sammensættes efter jeres ønsker, sæsonens råvarer og eventuelle allergier, og vi rydder op bagefter.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Skovshoved?', a: 'Ja. Skovshoved er en del af vores faste område i Gentofte Kommune, ligesom Charlottenlund og Klampenborg. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Kan I lave mad til en sommerfest i haven?', a: 'Ja. Vi tilpasser formen til anledningen – fra en middag i flere retter til en buffet i haven – og aftaler omfanget med jer.' },
+        { q: 'Hvad koster en privat kok i Skovshoved?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Skovshoved – dinner in the old fishing village',
+      text: [
+        'Skovshoved is the old fishing village on Strandvejen, with Skovshoved Harbour and Arne Jacobsen\'s white petrol station, still in use by the harbour. In the houses along the narrow lanes and the villas on the coast, people host dinners, summer parties and birthdays – and would rather be with their guests than in the kitchen.',
+        'Our chef, Wiktoria R., comes to your home in Skovshoved, cooks in your kitchen and serves by arrangement. The menu is built around your wishes, seasonal produce and any allergies, and we clean up afterwards.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Skovshoved?', a: 'Yes. Skovshoved is part of our regular area in Gentofte Municipality, like Charlottenlund and Klampenborg. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Can you cook for a summer party in the garden?', a: 'Yes. We adapt the format to the occasion – from a multi-course dinner to a buffet in the garden – and agree the scope with you.' },
+        { q: 'What does a private chef cost in Skovshoved?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  ordrup: {
+    da: {
+      heading: 'Privat kok i Ordrup – middagsselskabet i villaen',
+      text: [
+        'Ordrup er villakvarteret ved Ordrup Krat og kunstmuseet Ordrupgaard, tæt på Jægersborg Dyrehave. Her inviteres der ofte til middag derhjemme – til den runde fødselsdag, jubilæet eller et middagsselskab med venner.',
+        'Vores kok, Wiktoria R., har 13+ års erfaring fra professionelle køkkener, bl.a. som souschef i Folketinget og i Michelin-restauranter. Hun sammensætter menuen med jer, laver maden på stedet og står for servering og vin efter aftale.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Ordrup?', a: 'Ja. Ordrup hører til vores faste område i Gentofte Kommune sammen med Charlottenlund og Jægersborg. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Kan I tage hensyn til børn og allergier?', a: 'Ja. Menuen tilpasses gæsterne – også børnene, allergier og andre kostbehov. Fortæl os om det, når vi aftaler menuen.' },
+        { q: 'Hvad koster en privat kok i Ordrup?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Ordrup – the dinner party at the villa',
+      text: [
+        'Ordrup is the villa neighbourhood by Ordrup Krat and the Ordrupgaard art museum, close to the Jægersborg Dyrehave deer park. Many hosts here invite guests to dinner at home – for a milestone birthday, an anniversary or a dinner party with friends.',
+        'Our chef, Wiktoria R., has 13+ years in professional kitchens, including as sous-chef at the Danish Parliament and in Michelin-starred restaurants. She plans the menu with you, cooks on site and takes care of service and wine by arrangement.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Ordrup?', a: 'Yes. Ordrup is part of our regular area in Gentofte Municipality, together with Charlottenlund and Jægersborg. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Can you cater for children and allergies?', a: 'Yes. The menu is adapted to the guests – children included – and to allergies and other dietary needs. Just tell us when we plan the menu.' },
+        { q: 'What does a private chef cost in Ordrup?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  sorgenfri: {
+    da: {
+      heading: 'Privat kok i Sorgenfri – havefesten ved Mølleåen',
+      text: [
+        'Sorgenfri ligger i Lyngby-Taarbæk Kommune omkring Sorgenfri Slot, Mølleåen og Frilandsmuseet ved Kongevejen. Mange bor i villaer med store, grønne haver – gode rammer for havefesten, sommerfesten eller familiens fødselsdag.',
+        'Vores kok, Wiktoria R., kommer til jer, laver maden i jeres køkken og serverer efter aftale – en middag i flere retter eller en buffet i haven. Menu, omfang og pris aftales med jer på forhånd, og vi rydder op bagefter.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Sorgenfri?', a: 'Ja. Sorgenfri er en del af vores faste område sammen med Kongens Lyngby og Virum. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Kan I lave mad til en havefest?', a: 'Ja. Til havefester og sommerfester sammensætter vi en menu med sæsonens råvarer – som buffet eller serveret middag, alt efter anledningen.' },
+        { q: 'Hvad koster en privat kok i Sorgenfri?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Sorgenfri – a garden party by the Mølleå',
+      text: [
+        'Sorgenfri lies in Lyngby-Taarbæk Municipality around Sorgenfri Palace, the Mølleå river and the Open Air Museum on Kongevejen. Many live in villas with large, green gardens – a fine setting for a garden party, a summer party or a family birthday.',
+        'Our chef, Wiktoria R., comes to you, cooks in your kitchen and serves by arrangement – a multi-course dinner or a buffet in the garden. Menu, scope and price are agreed with you in advance, and we clean up afterwards.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Sorgenfri?', a: 'Yes. Sorgenfri is part of our regular area, together with Kongens Lyngby and Virum. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Can you cook for a garden party?', a: 'Yes. For garden and summer parties we put together a menu with seasonal produce – as a buffet or a served dinner, depending on the occasion.' },
+        { q: 'What does a private chef cost in Sorgenfri?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  taarbaek: {
+    da: {
+      heading: 'Privat kok i Taarbæk – mellem Dyrehaven og Øresund',
+      text: [
+        'Taarbæk er den lille havneby mellem Dyrehaven og Øresund, med Taarbæk Havn fra 1865 og Taarbæk Strandvej langs vandet. Fra byen går man direkte ind i Dyrehaven – og efter en tur i skoven eller en dag ved vandet er en middag derhjemme med familie og venner en god afslutning.',
+        'Vores kok, Wiktoria R., laver maden i jeres køkken – stort eller lille – og planlægger menuen efter sæsonen og jeres gæster. Vin og servering efter aftale, og vi rydder op, inden vi går.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Taarbæk?', a: 'Ja. Taarbæk er en del af vores faste område i Lyngby-Taarbæk Kommune, ligesom Klampenborg og Kongens Lyngby. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Hvad hvis vores køkken er lille?', a: 'Som regel er et almindeligt hjemmekøkken nok. Vi gennemgår køkkenet og eventuelt behov for ekstra udstyr med jer, når vi aftaler menuen.' },
+        { q: 'Hvad koster en privat kok i Taarbæk?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Taarbæk – between the Deer Park and the Øresund',
+      text: [
+        'Taarbæk is the small harbour village between Dyrehaven and the Øresund, with Taarbæk Harbour from 1865 and Taarbæk Strandvej along the water. From the village you walk straight into the Deer Park – and after a walk in the woods or a day by the water, dinner at home with family and friends is a fine way to end the day.',
+        'Our chef, Wiktoria R., cooks in your kitchen – large or small – and plans the menu around the season and your guests. Wine and service by arrangement, and we clean up before we leave.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Taarbæk?', a: 'Yes. Taarbæk is part of our regular area in Lyngby-Taarbæk Municipality, like Klampenborg and Kongens Lyngby. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'What if our kitchen is small?', a: 'An ordinary home kitchen is usually enough. We go through the kitchen and any need for extra equipment with you when we plan the menu.' },
+        { q: 'What does a private chef cost in Taarbæk?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  soelleroed: {
+    da: {
+      heading: 'Privat kok i Søllerød – fest i den gamle landsby',
+      text: [
+        'Søllerød er den gamle landsby på bakken ved Søllerød Sø, med Søllerød Kirke fra middelalderen og Søllerød Kro fra 1677 langs Søllerødvej. Omkring landsbyen ligger både historiske huse og moderne villaer, hvor der fejres fødselsdage, jubilæer og konfirmationer.',
+        'Vores kok, Wiktoria R., har 13+ års erfaring fra professionelle køkkener, herunder Michelin-restauranter og Folketinget, hvor hun var souschef. Hun laver maden i jeres hjem, serverer efter aftale og rydder op bagefter – så I kan være sammen med gæsterne.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Søllerød?', a: 'Ja. Søllerød hører til vores faste område i Rudersdal Kommune sammen med Holte og Nærum. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Kan I lave mad til en konfirmation?', a: 'Ja. Vi laver konfirmationsfrokost eller -middag derhjemme, så familien kan fejre dagen uden at stå i køkkenet. Menuen aftales med jer.' },
+        { q: 'Hvad koster en privat kok i Søllerød?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Søllerød – a celebration in the old village',
+      text: [
+        'Søllerød is the old village on the hill by Lake Søllerød, with the medieval Søllerød Church and Søllerød Kro from 1677 along Søllerødvej. Around the village are historic houses and modern villas alike, where families celebrate birthdays, anniversaries and confirmations.',
+        'Our chef, Wiktoria R., has 13+ years in professional kitchens, including Michelin-starred restaurants and the Danish Parliament, where she was sous-chef. She cooks in your home, serves by arrangement and cleans up afterwards – so you can be with your guests.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Søllerød?', a: 'Yes. Søllerød is part of our regular area in Rudersdal Municipality, together with Holte and Nærum. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Can you cook for a confirmation?', a: 'Yes. We cook a confirmation lunch or dinner at home, so the family can celebrate without standing in the kitchen. The menu is agreed with you.' },
+        { q: 'What does a private chef cost in Søllerød?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  vedbaek: {
+    da: {
+      heading: 'Privat kok i Vedbæk – middag ved kysten',
+      text: [
+        'Vedbæk ligger ved Strandvejen i Rudersdal Kommune, med Vedbæk Havn, stranden og Enrum – det største og ældste landsted ved Vedbækkysten – ved Enrum Skov. Villaerne langs kysten er rammen om mange middagsselskaber og sommerfester.',
+        'Vores kok, Wiktoria R., kommer hjem til jer, laver maden i jeres køkken og står for servering og vin efter aftale. Til virksomheder i Vedbæk laver vi også firmacatering og frokostordning – omfang og pris aftales altid med jer på forhånd.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Vedbæk?', a: 'Ja. Vedbæk er en del af vores faste område langs kysten, ligesom Skodsborg og Rungsted. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Laver I også catering til virksomheder i Vedbæk?', a: 'Ja. Vi laver catering til møder, receptioner og kundearrangementer, frokostordning og firmajulefrokost. Omfang og pris aftales med jer.' },
+        { q: 'Hvad koster en privat kok i Vedbæk?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Vedbæk – dinner on the coast',
+      text: [
+        'Vedbæk lies on Strandvejen in Rudersdal Municipality, with Vedbæk Harbour, the beach and Enrum – the largest and oldest country house on the Vedbæk coast – by Enrum Forest. The villas along the coast are the setting for many dinner parties and summer parties.',
+        'Our chef, Wiktoria R., comes to your home, cooks in your kitchen and takes care of service and wine by arrangement. For companies in Vedbæk we also provide corporate catering and office lunch schemes – scope and price are always agreed with you in advance.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Vedbæk?', a: 'Yes. Vedbæk is part of our regular area along the coast, like Skodsborg and Rungsted. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Do you also cater for companies in Vedbæk?', a: 'Yes. We cater for meetings, receptions and client events, and provide office lunch schemes and company Christmas lunches. Scope and price are agreed with you.' },
+        { q: 'What does a private chef cost in Vedbæk?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
+  rungsted: {
+    da: {
+      heading: 'Privat kok i Rungsted – middag ved Øresund',
+      text: [
+        'Rungsted ligger i Hørsholm Kommune ved Rungsted Strandvej og Rungsted Havn, hvor også Karen Blixens hjem Rungstedlund – i dag Karen Blixen Museet – ligger. Langs kysten bor mange i villaer og lejligheder tæt på vandet og inviterer til middag, jubilæum eller sommerfest derhjemme.',
+        'Vores kok, Wiktoria R., laver fine dining i jeres køkken og tilpasser menuen til gæsterne og sæsonen. Hun har 13+ års erfaring, bl.a. fra Michelin-restauranter og som souschef i Folketinget. Vin, servering og oprydning efter aftale.',
+      ],
+      faq: [
+        { q: 'Kommer jeres kok hjem til os i Rungsted?', a: 'Ja. Rungsted og Rungsted Kyst hører til vores faste område sammen med Hørsholm og Vedbæk. Kokken laver maden i jeres køkken og rydder op bagefter.' },
+        { q: 'Kan vi få vin til maden?', a: 'Ja. Vi kan sammensætte en vinmenu til maden og stå for serveringen efter aftale.' },
+        { q: 'Hvad koster en privat kok i Rungsted?', a: 'Det afhænger af menu, antal gæster, og om I ønsker vin og servering. Vi har ingen faste pakker og aftaler altid prisen med jer på forhånd.' },
+      ],
+    },
+    en: {
+      heading: 'Private chef in Rungsted – dinner by the Øresund',
+      text: [
+        'Rungsted lies in Hørsholm Municipality on Rungsted Strandvej and Rungsted Harbour, also home to Karen Blixen\'s house Rungstedlund – today the Karen Blixen Museum. Along the coast, many live in villas and apartments close to the water and host dinners, anniversaries or summer parties at home.',
+        'Our chef, Wiktoria R., cooks fine dining in your kitchen and adapts the menu to your guests and the season. She has 13+ years of experience, including Michelin-starred restaurants and as sous-chef at the Danish Parliament. Wine, service and cleanup by arrangement.',
+      ],
+      faq: [
+        { q: 'Will your chef come to our home in Rungsted?', a: 'Yes. Rungsted and Rungsted Kyst are part of our regular area, together with Hørsholm and Vedbæk. The chef cooks in your kitchen and cleans up afterwards.' },
+        { q: 'Can we have wine with the food?', a: 'Yes. We can put together a wine pairing for the menu and take care of the service by arrangement.' },
+        { q: 'What does a private chef cost in Rungsted?', a: 'It depends on the menu, the number of guests and whether you would like wine and service. We have no fixed packages and always agree the price with you in advance.' },
+      ],
+    },
+  },
 };
 
 // ---- Dec 2026: Copenhagen + the wealthy suburbs around it (regional files in src/lib/towns/) ----
