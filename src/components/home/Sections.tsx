@@ -177,7 +177,7 @@ export function ChefEditorial() {
             <div className="sx-chef-media sx-unveil">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/services/dining-team.webp"
+                src="/services/dining-team-v2.webp"
                 alt={c.alt}
                 width={1000}
                 height={1465}
@@ -226,7 +226,7 @@ const MOMENTS = [
   { src: '/services/dining-event.webp', w: 1000, h: 1463, v: 'a' },
   { src: '/services/dining-spread.webp', w: 1200, h: 747, v: 'b' },
   { src: '/services/dining-seafood.webp', w: 1000, h: 1460, v: 'c' },
-  { src: '/services/dining-team.webp', w: 1000, h: 1465, v: 'd' },
+  { src: '/services/dining-team-v2.webp', w: 1000, h: 1465, v: 'd' },
 ];
 // Two identical halves (each = the four photos twice, so one half is wider than any screen) → seamless -50% loop.
 const LOOP = [...MOMENTS, ...MOMENTS, ...MOMENTS, ...MOMENTS];
