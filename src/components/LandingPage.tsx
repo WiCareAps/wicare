@@ -29,7 +29,7 @@ const visuals: Record<LandingKey, { img: string; alt: { da: string; en: string }
     icons: [Cake, Sparkles, Heart, Sun],
   },
   konfirmation: {
-    img: '/services/dining-team.webp',
+    img: '/services/dining-team-v2.webp',
     alt: { da: 'Kokke der anretter mad til en fest', en: 'Chefs plating food for a celebration' },
     icons: [UtensilsCrossed, Users, Wine, Sparkles],
   },
