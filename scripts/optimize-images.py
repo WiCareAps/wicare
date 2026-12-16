@@ -37,7 +37,7 @@ STANDARD = [
     ("dining-event.jpg",  "public/services/dining-event.webp",  1000, 60),  # the-table gallery (real event photos)
     ("dining-spread.jpg", "public/services/dining-spread.webp", 1200, 62),
     ("dining-seafood.jpg","public/services/dining-seafood.webp",1000, 62),
-    ("dining-team.jpg",   "public/services/dining-team.webp",   1000, 60),
+    ("dining-team-clean.jpg", "public/services/dining-team-v2.webp", 1000, 60),  # retouched 16 Dec 2026: stains on the chef's light trousers removed (original dining-team.jpg kept)
     ("Garden.png",    "public/services/garden-detail-v2.webp",1100, 64, 0.635),  # top only: hides the dog (dog walking is not offered)
     ("car.png",       "public/services/van.webp",          1200, 66),
     ("customer_service.png", "public/careers.webp",        1200, 66),
