@@ -173,17 +173,20 @@ export default function Scene(props: SceneProps) {
 
 // Frame-rate governor: measures fps in 1-second windows while the story is on screen and steps the quality down when
 // it stays under 45 fps (two windows in a row). A level change gets two windows of grace (shaders recompile, render
-// targets are rebuilt). Below 25 fps it jumps straight to the lite path; at the lite levels, under 20 fps twice → give
+// targets are rebuilt; the first mount gets four). Below 25 fps it jumps straight to the lite path; at the lite levels, under 20 fps twice → give
 // up (poster). If a step down doesn't raise the frame rate and it's ≥ 26 fps, the browser is capping it (e.g. 30 fps
 // in battery-saver mode) — then it stops stepping down instead of throwing quality away.
 function Governor({ level, onChange }: { level: number; onChange: (next: number) => void }) {
-  const st = useRef({ t: 0, n: 0, max: 0, grace: 2, low: 0, slow: 0, prev: 0, capped: false, huge: 0 });
+  // First mount: 4 windows of grace (shaders compile, the environment map is rendered, the canvas fades in);
+  // after a level change: 2.
+  const st = useRef({ t: 0, n: 0, max: 0, grace: 4, low: 0, slow: 0, prev: 0, capped: false, huge: 0, first: true });
   useEffect(() => {
     const s = st.current;
     s.t = 0;
     s.n = 0;
     s.max = 0;
-    s.grace = 2;
+    s.grace = s.first ? 4 : 2;
+    s.first = false;
     s.low = 0;
     s.slow = 0;
   }, [level]);
