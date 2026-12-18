@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, PerformanceMonitor, RoundedBox, SoftShadows } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, RoundedBox, SoftShadows } from '@react-three/drei';
 import { EffectComposer, Bloom, DepthOfField, Vignette, ToneMapping, N8AO } from '@react-three/postprocessing';
 import { ShaderPass, ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing';
 import gsap from 'gsap';
@@ -78,14 +78,52 @@ function qa(name: string) {
   return new URLSearchParams(window.location.search).get(name);
 }
 
-export type SceneProps = { sectionRef: RefObject<HTMLElement | null>; mobile: boolean; reduced: boolean; locale?: string; onReady: () => void };
-type SettingProps = SceneProps & { focus: THREE.Vector3 };
+export type SceneProps = {
+  sectionRef: RefObject<HTMLElement | null>;
+  mobile: boolean;
+  reduced: boolean;
+  /** Start on the cheaper rendering path (weak GPU, see gpu.ts). */
+  lite?: boolean;
+  locale?: string;
+  onReady: () => void;
+  /** Called whenever the quality level changes (3 = everything … 0 = lowest). */
+  onQuality?: (level: number) => void;
+  /** Still too slow at the lowest level: the page falls back to the still poster. */
+  onFail?: () => void;
+};
+type SettingProps = Pick<SceneProps, 'sectionRef' | 'mobile' | 'reduced' | 'locale' | 'onReady'> & { focus: THREE.Vector3; lite: boolean };
+
+// Quality levels (Dec 2026, "the 3D is slow on some computers"). The governor below steps down while the frame rate
+// is low; each level is cheaper than the one above:
+//   3  everything: contact occlusion (N8AO) + focus pulls (DoF), soft PCSS shadows, candle shadows, glass/wine
+//      transmission, 4× MSAA
+//   2  no AO/DoF, cheaper soft shadows, 2× MSAA
+//   1  lite = the phone rendering path: no transmission, no PCSS/candle shadows (contact shadows instead), 1K shadow
+//      map, 1K wood texture, no MSAA
+//   0  lite at a lower resolution
+//   below 0 → onFail (the still poster stays)
+// Resolution follows a pixel budget per level instead of a fixed pixel ratio, so big/4K monitors don't render
+// 3–6 million pixels through the post-processing chain, and 1× screens are no longer supersampled.
+const BUDGET = [0.9e6, 1.4e6, 2.1e6, 2.1e6];
+const MAX_DPR_DESKTOP = [0.85, 1, 1.25, 1.25];
+const MAX_DPR_PHONE = [1, 1.25, 1.25, 1.25];
+function dprFor(level: number, mobile: boolean) {
+  if (typeof window === 'undefined') return 1;
+  const w = window.innerWidth;
+  const h = Math.min(window.innerHeight, 1600);
+  const max = (mobile ? MAX_DPR_PHONE : MAX_DPR_DESKTOP)[level];
+  const device = Math.max(1, window.devicePixelRatio || 1);
+  return Math.max(0.5, Math.min(max, device, Math.sqrt(BUDGET[level] / (w * h))));
+}
 
 export default function Scene(props: SceneProps) {
-  const [dpr, setDpr] = useState(1.25); // ≈ Retina 2× capped: the post-processing chain is fill-rate bound
-  const [hq, setHq] = useState(!props.mobile);
+  const fixed = qa('hq') === '1'; // QA/poster renders: never step down (swiftshader is slow); ?3d=lite&hq=1 = lite, fixed
+  const start = props.mobile || props.lite ? 1 : 3;
+  const [level, setLevel] = useState(start);
+  const [dpr, setDpr] = useState(() => dprFor(start, props.mobile));
   const [running, setRunning] = useState(true);
   const focus = useMemo(() => new THREE.Vector3(0.05, 0.22, -0.08), []);
+  const { onQuality, onFail, mobile } = props;
   useEffect(() => {
     const el = props.sectionRef.current;
     if (!el) return;
@@ -93,6 +131,17 @@ export default function Scene(props: SceneProps) {
     io.observe(el);
     return () => io.disconnect();
   }, [props.sectionRef]);
+  useEffect(() => {
+    const upd = () => setDpr(dprFor(level, mobile));
+    upd();
+    window.addEventListener('resize', upd);
+    return () => window.removeEventListener('resize', upd);
+  }, [level, mobile]);
+  useEffect(() => {
+    onQuality?.(level);
+    (window as Window & { __wc3dLevel?: number }).__wc3dLevel = level; // read by the QA scripts
+  }, [level, onQuality]);
+  const lite = level <= 1 || mobile;
   return (
     <Canvas
       dpr={dpr}
@@ -105,26 +154,86 @@ export default function Scene(props: SceneProps) {
         gl.toneMapping = THREE.NoToneMapping; // tone mapping happens in the post-processing chain
       }}
     >
-      <PerformanceMonitor
-        bounds={() => [48, 60]}
-        onDecline={() => {
-          if (qa('hq') === '1') return; // QA/poster renders: keep full quality on slow software GPUs
-          setDpr(1);
-          setHq(false);
-        }}
-        onIncline={() => setDpr(1.4)}
-      />
-      {!props.mobile && <SoftShadows size={26} samples={10} focus={0.3} />}
-      <Setting {...props} focus={focus} />
-      <Effects hq={hq} mobile={props.mobile} focus={focus} />
+      {!fixed && (
+        <Governor
+          level={level}
+          onChange={(next) => {
+            if (next < 0) onFail?.();
+            else setLevel(next);
+          }}
+        />
+      )}
+      {!lite && <SoftShadows size={26} samples={level >= 3 ? 10 : 6} focus={0.3} />}
+      <Setting {...props} lite={lite} focus={focus} />
+      <Effects hq={level >= 3} msaa={mobile || level <= 1 ? 0 : level === 2 ? 2 : 4} mobile={mobile} focus={focus} />
     </Canvas>
   );
+}
+
+// Frame-rate governor: measures fps in 1-second windows while the story is on screen and steps the quality down when
+// it stays under 45 fps (two windows in a row). A level change gets two windows of grace (shaders recompile, render
+// targets are rebuilt). Below 25 fps it jumps straight to the lite path; at the lite levels, under 20 fps twice → give
+// up (poster). If a step down doesn't raise the frame rate and it's ≥ 26 fps, the browser is capping it (e.g. 30 fps
+// in battery-saver mode) — then it stops stepping down instead of throwing quality away.
+function Governor({ level, onChange }: { level: number; onChange: (next: number) => void }) {
+  const st = useRef({ t: 0, n: 0, grace: 2, low: 0, slow: 0, prev: 0, capped: false, huge: 0 });
+  useEffect(() => {
+    const s = st.current;
+    s.t = 0;
+    s.n = 0;
+    s.grace = 2;
+    s.low = 0;
+    s.slow = 0;
+  }, [level]);
+  useFrame((_, dt) => {
+    const s = st.current;
+    if (dt > 2) {
+      // tab was hidden or the scene was paused off-screen: start a fresh window. Several multi-second frames in a row
+      // with the tab visible mean the machine can't render this at all.
+      s.t = 0;
+      s.n = 0;
+      s.huge = document.hidden ? 0 : s.huge + 1;
+      if (s.huge >= 3) onChange(-1);
+      return;
+    }
+    s.huge = 0;
+    s.t += dt;
+    s.n += 1;
+    if (s.t < 1) return;
+    const fps = s.n / s.t;
+    s.t = 0;
+    s.n = 0;
+    if (s.grace > 0) {
+      s.grace -= 1;
+      return;
+    }
+    if (fps >= 45) {
+      s.low = 0;
+      s.slow = 0;
+      return;
+    }
+    if (level <= 1 && fps < 20) {
+      s.slow += 1;
+      if (s.slow >= 2) onChange(-1);
+      return;
+    }
+    if (s.capped) return;
+    if (s.prev && fps >= 26 && fps <= s.prev + 3) {
+      s.capped = true; // stepping down didn't help: a frame-rate cap, not the GPU
+      return;
+    }
+    s.low += 1;
+    if (s.low < 2) return;
+    s.prev = fps;
+    onChange(fps < 25 && level > 1 ? 1 : level - 1);
+  });
+  return null;
 }
 
 // Cinematic finish: focus pulls (desktop), candle bloom, vignette, filmic tone mapping.
 // Photographic finish: contact occlusion, focus pulls (desktop), candle bloom, vignette, AgX tone mapping (soft,
 // film-like highlight roll-off — candle flames go to warm white instead of clipping to flat yellow).
-function Effects({ hq, mobile, focus }: { hq: boolean; mobile: boolean; focus: THREE.Vector3 }) {
+function Effects({ hq, msaa, mobile, focus }: { hq: boolean; msaa: number; mobile: boolean; focus: THREE.Vector3 }) {
   const dof = useRef<DepthOfFieldEffect>(null);
   useFrame(() => {
     if (dof.current && dof.current.target !== focus) dof.current.target = focus;
@@ -160,7 +269,7 @@ function Effects({ hq, mobile, focus }: { hq: boolean; mobile: boolean; focus: T
     <Vignette key="vig" offset={0.22} darkness={0.75} />,
     <ToneMapping key="tm" mode={mode} />,
   ].filter(Boolean) as React.JSX.Element[];
-  return <EffectComposer multisampling={mobile ? 0 : 4}>{fx}</EffectComposer>;
+  return <EffectComposer multisampling={msaa}>{fx}</EffectComposer>;
 }
 
 function backdropTexture() {
@@ -189,7 +298,7 @@ function backdropTexture() {
   return t;
 }
 
-function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }: SettingProps) {
+function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus, lite }: SettingProps) {
   const { gl, scene, camera, size } = useThree();
   const cam = camera as THREE.PerspectiveCamera;
 
@@ -289,7 +398,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
     const porcelain = new THREE.MeshPhysicalMaterial({ color: '#f5f0e7', roughness: 0.38, clearcoat: 0.9, clearcoatRoughness: 0.07, envMapIntensity: 0.85 });
     const navy = new THREE.MeshPhysicalMaterial({ color: '#1e2e50', roughness: 0.34, metalness: 0.02, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.2 });
     const navyLine = new THREE.MeshStandardMaterial({ color: '#1B2B4A', roughness: 0.4 });
-    const glass = mobile
+    const glass = lite
       ? new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.04, transparent: true, opacity: 0.14, clearcoat: 1, clearcoatRoughness: 0.06, depthWrite: false, envMapIntensity: 0.9 })
       : new THREE.MeshPhysicalMaterial({
           color: '#ffffff', roughness: 0.015, transmission: 1, thickness: 0.004, ior: 1.5, clearcoat: 1, specularIntensity: 1,
@@ -297,7 +406,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
         });
     const wine = new THREE.MeshPhysicalMaterial({
       color: '#5c0a17', roughness: 0.06, clearcoat: 1, clippingPlanes: [clip],
-      transmission: mobile ? 0 : 0.4, thickness: 0.05, attenuationColor: new THREE.Color('#4a0613'), attenuationDistance: 0.035,
+      transmission: lite ? 0 : 0.4, thickness: 0.05, attenuationColor: new THREE.Color('#4a0613'), attenuationDistance: 0.035,
     });
     const wineSurface = new THREE.MeshPhysicalMaterial({ color: '#3a0710', roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide });
     // Ivory wax that glows from inside near the flame (emissive driven per frame by the flicker).
@@ -331,7 +440,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
     const guideDash = new THREE.LineDashedMaterial({ color: '#e2c48f', dashSize: 0.006, gapSize: 0.004, transparent: true, opacity: 0, depthWrite: false });
     const guideLine = new THREE.LineBasicMaterial({ color: '#e2c48f', transparent: true, opacity: 0, depthWrite: false });
     // Oiled walnut table (procedural grain; desktop gets a 2K tile).
-    const w = woodTextures(mobile);
+    const w = woodTextures(lite);
     const wood = new THREE.MeshPhysicalMaterial({
       map: w.map, roughnessMap: w.roughnessMap, bumpMap: w.bumpMap, bumpScale: 0.3, roughness: 1,
       clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.4,
@@ -340,7 +449,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
       silver, silverDouble, brass, porcelain, navy, navyLine, glass, wine, wineSurface, wax, wick, linen, paper, menuFace, scallop, sear, sauce, oil,
       leaf, guideDash, guideLine, cloth, jus, caviar, violet, petalWhite, yolk, poolMat, votivePool, votiveGlass, wood,
     };
-  }, [mobile, clip]);
+  }, [lite, clip]);
 
   const guides = useMemo(() => {
     const c = new THREE.LineLoop(geo.circleGuide, mat.guideDash);
@@ -352,6 +461,21 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
   }, [geo, mat]);
 
   const tex = useMemo(() => ({ glow: glowTexture(), flame: flameTexture(), steam: steamTexture(), backdrop: backdropTexture() }), []);
+
+  // Materials are rebuilt when the quality governor switches to the lite path: free the old ones (and their textures).
+  useEffect(
+    () => () => {
+      Object.values(mat).forEach((m) => {
+        const mm = m as unknown as THREE.Material & Record<string, unknown>;
+        ['map', 'roughnessMap', 'bumpMap', 'emissiveMap'].forEach((k) => {
+          const t = mm[k];
+          if (t instanceof THREE.Texture && t !== tex.glow && t !== tex.flame) t.dispose();
+        });
+        mm.dispose();
+      });
+    },
+    [mat, tex],
+  );
 
   // Menu card face uses the site's fonts once they're loaded.
   useEffect(() => {
@@ -655,7 +779,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
         pool.current.position.z = candleWorld.z;
       }
     }
-    mat.poolMat.opacity = (mobile ? 0.22 : 0.1) * ig * f * wv;
+    mat.poolMat.opacity = (mobile ? 0.22 : lite ? 0.14 : 0.1) * ig * f * wv;
     const px = state.gl.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
     atmos.dm.uniforms.uTime.value = t;
     atmos.dm.uniforms.uPx.value = px;
@@ -739,6 +863,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
       <hemisphereLight args={['#4d3524', '#070403', 0.2]} />
       {/* Key: a warm 3000 K pendant above the table, casting soft contact-hardening shadows. */}
       <spotLight
+        key={lite ? 'key-lite' : 'key-full'}
         position={[-0.5, 1.75, 0.5]}
         angle={0.44}
         penumbra={1}
@@ -747,7 +872,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
         distance={6}
         decay={2}
         castShadow={qa('sp') !== '0'}
-        shadow-mapSize={mobile ? [1024, 1024] : [2048, 2048]}
+        shadow-mapSize={lite ? [1024, 1024] : [2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.003}
         shadow-camera-near={0.6}
@@ -860,7 +985,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
             intensity={0.7}
             distance={1.8}
             decay={2}
-            castShadow={!mobile && qa('cs') !== '0'}
+            castShadow={!lite && qa('cs') !== '0'}
             shadow-mapSize={[512, 512]}
             shadow-radius={3}
             shadow-bias={-0.004}
@@ -909,7 +1034,7 @@ function Setting({ sectionRef, mobile, reduced, locale = 'da', onReady, focus }:
       ))}
 
       <points geometry={atmos.b} material={atmos.bm} frustumCulled={false} />
-      {mobile && qa('ct') !== '0' && <ContactShadows position={[0, -0.0004, 0]} scale={1.4} far={0.5} blur={2.4} opacity={0.7} resolution={256} color="#0a0503" />}
+      {lite && qa('ct') !== '0' && <ContactShadows position={[0, -0.0004, 0]} scale={1.4} far={0.5} blur={2.4} opacity={0.7} resolution={256} color="#0a0503" />}
       </group>
     </>
   );
