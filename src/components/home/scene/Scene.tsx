@@ -97,7 +97,7 @@ type SettingProps = Pick<SceneProps, 'sectionRef' | 'mobile' | 'reduced' | 'loca
 // is low; each level is cheaper than the one above:
 //   3  everything: contact occlusion (N8AO) + focus pulls (DoF), soft PCSS shadows, candle shadows, glass/wine
 //      transmission, 4× MSAA
-//   2  no AO/DoF, cheaper soft shadows, 2× MSAA
+//   2  no AO/DoF, 2× MSAA (only the post-processing changes, so stepping 3 → 2 doesn't stall)
 //   1  lite = the phone rendering path: no transmission, no PCSS/candle shadows (contact shadows instead), 1K shadow
 //      map, 1K wood texture, no MSAA
 //   0  lite at a lower resolution
@@ -163,7 +163,8 @@ export default function Scene(props: SceneProps) {
           }}
         />
       )}
-      {!lite && <SoftShadows size={26} samples={level >= 3 ? 10 : 6} focus={0.3} />}
+      {/* PCSS stays identical at levels 3 and 2: changing it recompiles every material in one go (~0.5 s freeze) */}
+      {!lite && <SoftShadows size={26} samples={10} focus={0.3} />}
       <Setting {...props} lite={lite} focus={focus} />
       <Effects hq={level >= 3} msaa={mobile || level <= 1 ? 0 : level === 2 ? 2 : 4} mobile={mobile} focus={focus} />
     </Canvas>
@@ -176,11 +177,12 @@ export default function Scene(props: SceneProps) {
 // up (poster). If a step down doesn't raise the frame rate and it's ≥ 26 fps, the browser is capping it (e.g. 30 fps
 // in battery-saver mode) — then it stops stepping down instead of throwing quality away.
 function Governor({ level, onChange }: { level: number; onChange: (next: number) => void }) {
-  const st = useRef({ t: 0, n: 0, grace: 2, low: 0, slow: 0, prev: 0, capped: false, huge: 0 });
+  const st = useRef({ t: 0, n: 0, max: 0, grace: 2, low: 0, slow: 0, prev: 0, capped: false, huge: 0 });
   useEffect(() => {
     const s = st.current;
     s.t = 0;
     s.n = 0;
+    s.max = 0;
     s.grace = 2;
     s.low = 0;
     s.slow = 0;
@@ -192,6 +194,7 @@ function Governor({ level, onChange }: { level: number; onChange: (next: number)
       // with the tab visible mean the machine can't render this at all.
       s.t = 0;
       s.n = 0;
+      s.max = 0;
       s.huge = document.hidden ? 0 : s.huge + 1;
       if (s.huge >= 3) onChange(-1);
       return;
@@ -199,10 +202,14 @@ function Governor({ level, onChange }: { level: number; onChange: (next: number)
     s.huge = 0;
     s.t += dt;
     s.n += 1;
+    s.max = Math.max(s.max, dt);
     if (s.t < 1) return;
-    const fps = s.n / s.t;
+    // Leave out the window's single longest frame: a one-off stall (a shader compiling the first time a dish appears)
+    // shouldn't cost quality; a machine that is slow all the time is still slow without it.
+    const fps = s.n > 1 ? (s.n - 1) / Math.max(1e-3, s.t - s.max) : s.n / s.t;
     s.t = 0;
     s.n = 0;
+    s.max = 0;
     if (s.grace > 0) {
       s.grace -= 1;
       return;
