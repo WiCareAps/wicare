@@ -5,7 +5,7 @@ import { Phone, Menu, X } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 
-// tone="dark": the 3D homepage — the header stays dark (transparent, then smoked glass once scrolled) over the
+// tone="dark": the 3D homepage — the header stays dark (transparent, then a near-opaque dark bar once scrolled; no blur, it would be redone every frame) over the
 // candle-lit story and the navy sections below it. Every other page uses the light default.
 export default function Navbar({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark';
@@ -29,7 +29,7 @@ export default function Navbar({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? (dark ? 'bg-[#0e0a08]/75 backdrop-blur-md border-b border-white/10' : 'bg-white/95 backdrop-blur-md shadow-sm') : 'bg-transparent'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? (dark ? 'bg-[#0e0a08]/90 border-b border-white/10' : 'bg-white/95 backdrop-blur-md shadow-sm') : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={lh('/')} className="flex items-center" aria-label="WiCare ApS home">
