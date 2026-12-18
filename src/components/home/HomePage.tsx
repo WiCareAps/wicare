@@ -64,7 +64,7 @@ function QuickActions() {
       <div className={`hidden md:block transition-opacity duration-500 ${floating ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} aria-hidden={!floating || undefined}>
         <FloatingActions />
       </div>
-      <div className={`demo-callbar ${bar ? 'on' : ''} md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0e0a08]/92 backdrop-blur-md border-t border-white/10`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <div className={`demo-callbar ${bar ? 'on' : ''} md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0e0a08]/95 border-t border-white/10`} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className="grid grid-cols-2 gap-2 p-2.5">
           <a href="tel:+4552721102" data-loc="callbar" className="flex items-center justify-center gap-2 rounded-full bg-[#e6c590] text-[#1a120b] font-semibold py-3">
             <Phone size={18} aria-hidden="true" /> {c.call}

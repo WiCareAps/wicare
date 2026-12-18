@@ -12,6 +12,7 @@ import { waEnquiry } from '@/lib/whatsapp';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { seasonalCopy, useInSeason } from '@/components/sections/SeasonalBanner';
 import { pickCopy } from './copy';
+import { probeGpu, remember3d, type Gpu3D } from './scene/gpu';
 
 const Scene = dynamic(() => import('./scene/Scene'), { ssr: false });
 
@@ -33,22 +34,21 @@ export default function Story() {
   const [mount, setMount] = useState(false);
   const [ready, setReady] = useState(false);
   const [env, setEnv] = useState({ mobile: false, reduced: false });
+  const [gpu, setGpu] = useState<Gpu3D>('full');
   const [active, setActive] = useState(0);
   const [inStory, setInStory] = useState(true);
   const wa = waEnquiry(locale);
 
-  // Load the 3D only where WebGL exists, after the text has painted. Desktop: when the browser is idle (or on the
-  // first interaction). Phones: on the first interaction (scroll/touch), so the first screen stays light and fast.
+  // Load the 3D only where a real GPU can run it (gpu.ts), after the text has painted. Desktop: when the browser is
+  // idle (or on the first interaction). Phones: on the first interaction (scroll/touch), so the first screen stays
+  // light and fast. Weak GPUs get the cheaper 'lite' rendering; software rendering keeps the still poster.
   useEffect(() => {
     const mobile = window.matchMedia('(max-width: 767px)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setEnv({ mobile, reduced });
-    let webgl = false;
-    try {
-      const c = document.createElement('canvas');
-      webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch {}
-    if (!webgl) return;
+    const g = probeGpu();
+    if (g === 'off') return;
+    setGpu(g);
     let done = false;
     const evs = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     const go = () => {
@@ -149,7 +149,23 @@ export default function Story() {
         </div>
         {mount && (
           <div className={`stage-canvas ${ready ? 'on' : ''}`}>
-            <Scene sectionRef={ref} mobile={env.mobile} reduced={env.reduced} locale={locale} onReady={() => setReady(true)} />
+            <Scene
+              sectionRef={ref}
+              mobile={env.mobile}
+              reduced={env.reduced}
+              lite={gpu === 'lite'}
+              locale={locale}
+              onReady={() => setReady(true)}
+              onQuality={(level) => {
+                if (level <= 1) remember3d('lite');
+              }}
+              onFail={() => {
+                // Still too slow at the lowest quality: fade back to the still poster and stop the 3D for this visit.
+                remember3d('off');
+                setReady(false);
+                window.setTimeout(() => setMount(false), 1700);
+              }}
+            />
           </div>
         )}
         <div className="stage-glow" />
